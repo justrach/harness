@@ -1250,7 +1250,7 @@ async fn a_quit_while_idle_with_nothing_running_resumes_nothing() {
 struct ResolvesCwd<H>(H);
 
 #[async_trait]
-impl<H: Harness> CodeGraff for ResolvesCwd<H> {
+impl<H: Harness> Harness for ResolvesCwd<H> {
     fn id(&self) -> HarnessId {
         self.0.id()
     }

@@ -1,5 +1,5 @@
 //! Read-only model discovery using the same resolver and protocol as the picker.
-use harness_adapters::{CodexHarness, CodeGraff};
+use harness_adapters::{CodexHarness, Harness};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {

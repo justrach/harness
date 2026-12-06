@@ -29,14 +29,14 @@
 			containerPortal = A1000000000000000000PJ01 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = A1000000000000000000T001;
-			remoteInfo = CodeGraff;
+			remoteInfo = Harness;
 		};
 		A3000000000000000000X001 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = A1000000000000000000PJ01 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = A1000000000000000000T001;
-			remoteInfo = CodeGraff;
+			remoteInfo = Harness;
 		};
 		A4000000000000000000X001 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -108,14 +108,14 @@
 			);
 			target = AEBE4543C72514F058D31F39 /* HarnessWidgets */;
 		};
-		050E2CD472AA6B5CC79F87B8 /* Exceptions for "HarnessWidgets" folder in "CodeGraff" target */ = {
+		050E2CD472AA6B5CC79F87B8 /* Exceptions for "HarnessWidgets" folder in "Harness" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				SessionActivityAttributes.swift,
 			);
-			target = A1000000000000000000T001 /* CodeGraff */;
+			target = A1000000000000000000T001 /* Harness */;
 		};
-		13F0799F6C34AAD8E1B2B457 /* Exceptions for "CodeGraff" folder in "HarnessWidgets" target */ = {
+		13F0799F6C34AAD8E1B2B457 /* Exceptions for "Harness" folder in "HarnessWidgets" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Theme/BrandMarks.swift,
@@ -123,12 +123,12 @@
 			);
 			target = AEBE4543C72514F058D31F39 /* HarnessWidgets */;
 		};
-		A100000000000000000000E1 /* Exceptions for "CodeGraff" folder in "CodeGraff" target */ = {
+		A100000000000000000000E1 /* Exceptions for "Harness" folder in "Harness" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = A1000000000000000000T001 /* CodeGraff */;
+			target = A1000000000000000000T001 /* Harness */;
 		};
 		A4000000000000000000E001 /* Exceptions for "HarnessWatch" folder in "HarnessWatch" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -137,13 +137,13 @@
 			);
 			target = A4000000000000000000T001 /* HarnessWatch */;
 		};
-		A4000000000000000000E002 /* Exceptions for "HarnessWatch" folder in "CodeGraff" target */ = {
+		A4000000000000000000E002 /* Exceptions for "HarnessWatch" folder in "Harness" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Shared/HarnessMarkShape.swift,
 				Shared/WatchLink.swift,
 			);
-			target = A1000000000000000000T001 /* CodeGraff */;
+			target = A1000000000000000000T001 /* Harness */;
 		};
 		A4000000000000000000E003 /* Exceptions for "HarnessWatch" folder in "HarnessWatchWidgets" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -160,7 +160,7 @@
 			);
 			target = A5000000000000000000T001 /* HarnessWatchWidgets */;
 		};
-		A4000000000000000000E004 /* Exceptions for "CodeGraff" folder in "HarnessWatch" target */ = {
+		A4000000000000000000E004 /* Exceptions for "Harness" folder in "HarnessWatch" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Fonts/Geist-Medium.ttf,
@@ -177,19 +177,19 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				037506436D522EE9B4146B27 /* Exceptions for "HarnessWidgets" folder in "HarnessWidgets" target */,
-				050E2CD472AA6B5CC79F87B8 /* Exceptions for "HarnessWidgets" folder in "CodeGraff" target */,
+				050E2CD472AA6B5CC79F87B8 /* Exceptions for "HarnessWidgets" folder in "Harness" target */,
 			);
 			path = HarnessWidgets;
 			sourceTree = "<group>";
 		};
-		A1000000000000000000G001 /* CodeGraff */ = {
+		A1000000000000000000G001 /* Harness */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				A100000000000000000000E1 /* Exceptions for "CodeGraff" folder in "CodeGraff" target */,
-				13F0799F6C34AAD8E1B2B457 /* Exceptions for "CodeGraff" folder in "HarnessWidgets" target */,
-				A4000000000000000000E004 /* Exceptions for "CodeGraff" folder in "HarnessWatch" target */,
+				A100000000000000000000E1 /* Exceptions for "Harness" folder in "Harness" target */,
+				13F0799F6C34AAD8E1B2B457 /* Exceptions for "Harness" folder in "HarnessWidgets" target */,
+				A4000000000000000000E004 /* Exceptions for "Harness" folder in "HarnessWatch" target */,
 			);
-			path = CodeGraff;
+			path = Harness;
 			sourceTree = "<group>";
 		};
 		A2000000000000000000G001 /* HarnessTests */ = {
@@ -210,7 +210,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				A4000000000000000000E001 /* Exceptions for "HarnessWatch" folder in "HarnessWatch" target */,
-				A4000000000000000000E002 /* Exceptions for "HarnessWatch" folder in "CodeGraff" target */,
+				A4000000000000000000E002 /* Exceptions for "HarnessWatch" folder in "Harness" target */,
 				A4000000000000000000E003 /* Exceptions for "HarnessWatch" folder in "HarnessWatchWidgets" target */,
 			);
 			path = HarnessWatch;
@@ -281,7 +281,7 @@
 		A1000000000000000000G000 = {
 			isa = PBXGroup;
 			children = (
-				A1000000000000000000G001 /* CodeGraff */,
+				A1000000000000000000G001 /* Harness */,
 				17E920BF97A87A03629DE7D2 /* HarnessWidgets */,
 				A4000000000000000000G001 /* HarnessWatch */,
 				A5000000000000000000G001 /* HarnessWatchWidgets */,
@@ -308,9 +308,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A1000000000000000000T001 /* CodeGraff */ = {
+		A1000000000000000000T001 /* Harness */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A1000000000000000000C001 /* Build configuration list for PBXNativeTarget "CodeGraff" */;
+			buildConfigurationList = A1000000000000000000C001 /* Build configuration list for PBXNativeTarget "Harness" */;
 			buildPhases = (
 				A1000000000000000000S001 /* Sources */,
 				A1000000000000000000F001 /* Frameworks */,
@@ -325,15 +325,15 @@
 				A4000000000000000000D001 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				A1000000000000000000G001 /* CodeGraff */,
+				A1000000000000000000G001 /* Harness */,
 			);
-			name = CodeGraff;
+			name = Harness;
 			packageProductDependencies = (
 				A1000000000000000000P002 /* Loro */,
 				A1000000000000000000P004 /* Markdown */,
 				A1000000000000000000P006 /* CLuau */,
 			);
-			productName = CodeGraff;
+			productName = Harness;
 			productReference = A1000000000000000000PR01 /* Harness.app */;
 			productType = "com.apple.product-type.application";
 		};
@@ -452,7 +452,7 @@
 					};
 				};
 			};
-			buildConfigurationList = A1000000000000000000C000 /* Build configuration list for PBXProject "CodeGraff" */;
+			buildConfigurationList = A1000000000000000000C000 /* Build configuration list for PBXProject "Harness" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -471,7 +471,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A1000000000000000000T001 /* CodeGraff */,
+				A1000000000000000000T001 /* Harness */,
 				A2000000000000000000T001 /* HarnessTests */,
 				A3000000000000000000T001 /* HarnessUITests */,
 				AEBE4543C72514F058D31F39 /* HarnessWidgets */,
@@ -566,12 +566,12 @@
 		};
 		A2000000000000000000D001 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = A1000000000000000000T001 /* CodeGraff */;
+			target = A1000000000000000000T001 /* Harness */;
 			targetProxy = A2000000000000000000X001 /* PBXContainerItemProxy */;
 		};
 		A3000000000000000000D001 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = A1000000000000000000T001 /* CodeGraff */;
+			target = A1000000000000000000T001 /* Harness */;
 			targetProxy = A3000000000000000000X001 /* PBXContainerItemProxy */;
 		};
 		A4000000000000000000D001 /* PBXTargetDependency */ = {
@@ -686,7 +686,7 @@
 				DEVELOPMENT_TEAM = WWP9DLJ27P;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = CodeGraff/Info.plist;
+				INFOPLIST_FILE = Harness/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -714,7 +714,7 @@
 				DEVELOPMENT_TEAM = WWP9DLJ27P;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = CodeGraff/Info.plist;
+				INFOPLIST_FILE = Harness/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -745,7 +745,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Harness.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CodeGraff";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Harness.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Harness";
 			};
 			name = Debug;
 		};
@@ -763,7 +763,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Harness.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CodeGraff";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Harness.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Harness";
 			};
 			name = Release;
 		};
@@ -780,7 +780,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = CodeGraff;
+				TEST_TARGET_NAME = Harness;
 			};
 			name = Debug;
 		};
@@ -797,7 +797,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = CodeGraff;
+				TEST_TARGET_NAME = Harness;
 			};
 			name = Release;
 		};
@@ -945,7 +945,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A1000000000000000000C000 /* Build configuration list for PBXProject "CodeGraff" */ = {
+		A1000000000000000000C000 /* Build configuration list for PBXProject "Harness" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A1000000000000000000BC01 /* Debug */,
@@ -954,7 +954,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A1000000000000000000C001 /* Build configuration list for PBXNativeTarget "CodeGraff" */ = {
+		A1000000000000000000C001 /* Build configuration list for PBXNativeTarget "Harness" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A1000000000000000000BC03 /* Debug */,

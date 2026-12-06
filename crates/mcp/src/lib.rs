@@ -25,7 +25,7 @@ mod harness;
 pub use jsonrpc::serve_stdio;
 pub use tools::{ToolDef, Tools};
 pub use transcript::{RenderOptions, RenderedMessage, render_entries};
-pub use harness::{Origin, CodeGraff};
+pub use harness::{Origin, Harness};
 
 /// How `harness mcp` finds the engine and who it speaks for.
 #[derive(Debug, Clone)]

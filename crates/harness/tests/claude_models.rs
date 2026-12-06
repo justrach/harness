@@ -1,7 +1,7 @@
 #![cfg(unix)]
 use serde_json::json;
 use std::os::unix::fs::PermissionsExt;
-use harness_adapters::{ClaudeHarness, CodeGraff};
+use harness_adapters::{ClaudeHarness, Harness};
 use harness_proto::ReasoningLevel;
 
 fn fixture(response: serde_json::Value) -> (tempfile::TempDir, ClaudeHarness) {

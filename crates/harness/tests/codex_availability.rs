@@ -3,7 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
-use harness_adapters::{CodexHarness, CodeGraff};
+use harness_adapters::{CodexHarness, Harness};
 
 #[test]
 fn availability_child() {

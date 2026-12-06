@@ -100,19 +100,19 @@ test "restart notices: historical update error parts are neutral while failures 
     try h.init();
     defer h.deinit();
     try h.show("graff-here", failed(
-        \\{"kind":"error","id":"e","message":"CodeGraff updated to v0.2.190 — picking this run back up"}
+        \\{"kind":"error","id":"e","message":"Harness updated to v0.2.190 — picking this run back up"}
     ));
     h.snap("restart-update-before-or-after");
     try h.expectText("Update");
     try testing.expect(!h.t.hasText("Error"));
     try testing.expect(!h.t.hasText("Log in"));
     try h.show("graff-here", failed(
-        \\{"kind":"error","id":"e","message":"CodeGraff restarted — picking this run back up"}
+        \\{"kind":"error","id":"e","message":"Harness restarted — picking this run back up"}
     ));
     try h.expectText("Restart");
     try testing.expect(!h.t.hasText("Error"));
     try h.show("graff-here", failed(
-        \\{"kind":"error","id":"e","message":"CodeGraff restarted — answer the question to pick this run back up"}
+        \\{"kind":"error","id":"e","message":"Harness restarted — answer the question to pick this run back up"}
     ));
     try h.expectText("Restart");
     try testing.expect(!h.t.hasText("Error"));
