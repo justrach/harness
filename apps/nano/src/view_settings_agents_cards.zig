@@ -128,7 +128,7 @@ pub fn deviceMenu(c: *ui.Context, a: *App, k: theme.Colors, at: ui.Rect) void {
 // The cards around the list.
 
 /// Screen Recording for agents (`render_screen_access`): agents run under
-/// Harness, so their screenshots use its macOS grant.
+/// CodeGraff, so their screenshots use its macOS grant.
 pub fn screenAccess(c: *ui.Context, a: *App, k: theme.Colors) void {
     if (comptime @import("builtin").os.tag != .macos) return;
     const p = &a.view.agents;
@@ -138,13 +138,13 @@ pub fn screenAccess(c: *ui.Context, a: *App, k: theme.Colors) void {
     const after = !granted and p.screen_requested;
     var controls_w = badgeW(c, status);
     if (allow) controls_w += 8 + actionW(c, "Allow");
-    if (after) controls_w += 8 + actionW(c, "Open System Settings") + 8 + actionW(c, "Restart Harness");
+    if (after) controls_w += 8 + actionW(c, "Open System Settings") + 8 + actionW(c, "Restart CodeGraff");
     const description = if (granted)
         "Agents can take screenshots, for example to check a UI they built."
     else if (p.screen_requested)
-        "Turn on Harness under Screen Recording, then restart Harness. Running agents stop on restart; your chats are kept."
+        "Turn on CodeGraff under Screen Recording, then restart CodeGraff. Running agents stop on restart; your chats are kept."
     else
-        "Lets agents take screenshots, for example to check a UI they built. macOS asks once, and the change applies after Harness restarts.";
+        "Lets agents take screenshots, for example to check a UI they built. macOS asks once, and the change applies after CodeGraff restarts.";
     const inner = cardInner();
     // The words take what the controls leave, at least 200; less, and
     // the controls wrap under them.
@@ -173,7 +173,7 @@ pub fn screenAccess(c: *ui.Context, a: *App, k: theme.Colors) void {
         };
         if (after) {
             if (shots.action(c, k, "Open System Settings")) _ = nanoui.shell.openUrl("x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture");
-            if (shots.action(c, k, "Restart Harness")) a.setNotice("Restarting isn't in Harness Nano yet: quit and open it again.");
+            if (shots.action(c, k, "Restart CodeGraff")) a.setNotice("Restarting isn't in CodeGraff Nano yet: quit and open it again.");
         }
     }
     set.space(c, 4);
@@ -218,7 +218,7 @@ pub fn botsCard(c: *ui.Context, a: *App, k: theme.Colors) void {
             const col = ui.div(c).column().w(w);
             defer col.end();
             title(c, k, "Experimental: Bots", w);
-            subtitleIn(c, k, "Standing roles with one job, their own memory, and routines that start by themselves while Harness is open. They appear under your chats. Turning this off keeps every bot and runs nothing.", w);
+            subtitleIn(c, k, "Standing roles with one job, their own memory, and routines that start by themselves while CodeGraff is open. They appear under your chats. Turning this off keeps every bot and runs nothing.", w);
         }
         ui.key(c, "bots-enabled");
         if (toggle(c, k, ready and b.enabled, ready and !b.busy)) bots.act(a, .{ .action = if (b.enabled) "disable" else "enable" });
@@ -265,7 +265,7 @@ pub fn autonomyCard(c: *ui.Context, a: *App, k: theme.Colors) void {
         }
         const note: []const u8 = switch (p.autonomy) {
             .ready => if (p.autonomy_chosen) p.autonomy_level.blurb() else c.print("{s} The default until you pick one.", .{p.autonomy_level.blurb()}),
-            .failed => "Update Harness on that computer to set this.",
+            .failed => "Update CodeGraff on that computer to set this.",
             else => "",
         };
         if (note.len > 0) {

@@ -1,5 +1,5 @@
 //! A native window is disposable; the engine, workspace and unsent drafts
-//! belong to the long-lived Harness App, including while no window is open.
+//! belong to the long-lived CodeGraff App, including while no window is open.
 const std = @import("std");
 const builtin = @import("builtin");
 const nanoui = @import("nanoui");
@@ -22,7 +22,7 @@ pub const Lifecycle = struct {
 
     pub fn options(self: *Lifecycle) nanoui.AppOptions {
         return .{
-            .name = "Harness",
+            .name = "CodeGraff",
             // Other desktops keep their existing last-window quit behavior.
             .quit_on_last_window_closed = builtin.os.tag != .macos,
             .ctx = self,
@@ -34,12 +34,12 @@ pub const Lifecycle = struct {
 
     fn reopen(ctx: ?*anyopaque) void {
         const self: *Lifecycle = @ptrCast(@alignCast(ctx orelse return));
-        self.open() catch |err| std.log.err("Could not reopen Harness window: {s}", .{@errorName(err)});
+        self.open() catch |err| std.log.err("Could not reopen CodeGraff window: {s}", .{@errorName(err)});
     }
 
     fn showExternal(ctx: *anyopaque) void {
         const self: *Lifecycle = @ptrCast(@alignCast(ctx));
-        self.open() catch |err| std.log.err("Could not open Harness window: {s}", .{@errorName(err)});
+        self.open() catch |err| std.log.err("Could not open CodeGraff window: {s}", .{@errorName(err)});
     }
 
     fn openURLs(ctx: ?*anyopaque, urls: []const []const u8) void {
@@ -151,7 +151,7 @@ pub const Lifecycle = struct {
     pub fn windowOptions(self: *Lifecycle) nanoui.WindowOptions {
         const size = self.state.settings.windowSize();
         return .{
-            .title = "Harness",
+            .title = "CodeGraff",
             .width = size.width,
             .height = size.height,
             .min_width = 760,

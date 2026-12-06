@@ -3,7 +3,7 @@ name = "harness-tui-bridge"
 version = "0.1.0"
 edition = "2024"
 publish = false
-description = "Serves Codex's app-server protocol on top of Harness's agent adapters, so the Codex TUI can drive any agent the Harness GUI can."
+description = "Serves Codex's app-server protocol on top of CodeGraff's agent adapters, so the Codex TUI can drive any agent the CodeGraff GUI can."
 
 [[bin]]
 name = "harness-tui-bridge"

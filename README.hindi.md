@@ -1,29 +1,30 @@
-<p align="center"><img src="docs/brand/harness-icon.png" alt="Harness ऐप आइकन" width="112"></p>
+<p align="center"><img src="docs/brand/harness-icon.png" alt="CodeGraff ऐप आइकन" width="112"></p>
 
-<h1 align="center">Harness</h1>
+<h1 align="center">CodeGraff</h1>
+<p align="center">by Standard Harness</p>
 
 <p align="center">आपकी मशीनों पर चलने वाले कोडिंग एजेंटों के लिए एक नेटिव कार्यक्षेत्र।</p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · हिन्दी · <a href="README.thai.md">ไทย</a> · <a href="README.indo.md">Bahasa Indonesia</a> · <a href="README.malay.md">Bahasa Melayu</a></p>
 
-Harness एक डेस्कटॉप इंटरफ़ेस में **CodeGraff (graff)**, Claude Code, Codex,
+CodeGraff ऐप एक डेस्कटॉप इंटरफ़ेस में **graff**, Claude Code, Codex,
 Cursor, Devin, Grok, Hermes, Pi, OpenCode और Antigravity को साथ लाता है। बिना
 बिना खाते के स्थानीय रूप से शुरू करें। जब ज़रूरत हो, तभी भरोसेमंद डिवाइसों पर
 सत्र सिंक करें।
 
-## Harness के अंदर
+## CodeGraff के अंदर
 
 | एजेंट चुनें | graff के साथ काम करें |
 | :---: | :---: |
-| <img src="docs/media/readme/codegraff-agents-dark.png" alt="Codegraff Dark थीम में Harness की वर्तमान एजेंट सेटिंग" width="520"> | <img src="docs/media/readme/codegraff-chat-dark.png" alt="Codegraff Dark थीम में graff का नमूना संवाद" width="520"> |
+| <img src="docs/media/readme/codegraff-agents-dark.png" alt="CodeGraff Dark थीम में CodeGraff की वर्तमान एजेंट सेटिंग" width="520"> | <img src="docs/media/readme/codegraff-chat-dark.png" alt="CodeGraff Dark थीम में graff का नमूना संवाद" width="520"> |
 
 मॉडल चुनें, बातचीत के साथ बदलाव जाँचें और ऐप में ही फ़ाइलें व ब्राउज़र खोलें।
 डेस्कटॉप ऐप Rust/GPUI पर बना है; iOS साथी ऐप SwiftUI में सिंक हुए सत्र दिखाता है।
 
-### CodeGraff के साथ
+### graff के साथ
 
-Harness में [CodeGraff](https://github.com/justrach/codegraff) का विशेष एडाप्टर है।
-नीचे का प्रतीक और चित्र CodeGraff से हैं; श्रेय [तृतीय-पक्ष सूचनाओं](THIRD_PARTY_NOTICES.md)
+CodeGraff ऐप में [graff](https://github.com/justrach/codegraff) का विशेष एडाप्टर है।
+नीचे का प्रतीक और चित्र graff से हैं; श्रेय [तृतीय-पक्ष सूचनाओं](THIRD_PARTY_NOTICES.md)
 में दिया गया है।
 
 <p align="center"><img src="docs/brand/codegraff-emblem.png" alt="CodeGraff प्रतीक" width="92"> <img src="docs/brand/codegraff-workshop.png" alt="CodeGraff कार्यशाला चित्र" width="188"></p>
@@ -64,7 +65,7 @@ harness daemon start
 
 ## लाइसेंस
 
-Harness [संशोधित GNU Affero General Public License, संस्करण 3](LICENSE)
+CodeGraff [संशोधित GNU Affero General Public License, संस्करण 3](LICENSE)
 (AGPL-3.0 और अतिरिक्त शर्तें) के अंतर्गत उपलब्ध है, जिसकी बनावट
 [CodeGraff](https://github.com/justrach/codegraff) के लाइसेंस जैसी है। नेटवर्क पर
 उपयोग से धारा 13 लागू होती है। Standard Harness Pte. Ltd., Rach Pradhan
@@ -77,7 +78,7 @@ AGPL लाइसेंस तब तक स्थायी है जब तक
 
 **कंपनियों को व्यावसायिक लाइसेंस चाहिए।** v0.2.108 के बाद के हर संस्करण में एक
 अतिरिक्त शर्त है। आपके संगठन को, उन संगठनों के साथ मिलाकर गिनने पर जो उसे नियंत्रित करते हैं, जिन पर
-उसका नियंत्रण है, या जो उसके साथ समान नियंत्रण में हैं, Harness के किसी
+उसका नियंत्रण है, या जो उसके साथ समान नियंत्रण में हैं, CodeGraff के किसी
 भी उपयोग के लिए (अपनी मशीनों, क्लाउड, CI और नेटवर्क पर भी) व्यावसायिक लाइसेंस
 चाहिए, यदि वह इनमें से **कोई एक** शर्त पूरी करता है:
 
@@ -87,7 +88,7 @@ AGPL लाइसेंस तब तक स्थायी है जब तक
   **US$100k** से अधिक रहा है।
 
 कोई सीमा पार करने वाली कंपनी को 5 कार्य दिवसों के भीतर हमसे संपर्क करना होगा।
-व्यक्ति अपनी आय चाहे जितनी हो, Harness हमेशा AGPL के अंतर्गत उपयोग करते हैं; वे
+व्यक्ति अपनी आय चाहे जितनी हो, CodeGraff हमेशा AGPL के अंतर्गत उपयोग करते हैं; वे
 संगठन भी, जो इनमें से कोई शर्त पूरी नहीं करते। v0.2.108 तक के संस्करण उसी
 लाइसेंस के अंतर्गत रहते हैं जिसके साथ वे जारी हुए थे। संदेह हो तो स्वयं को इसके
 दायरे में मानें और [rach@standardharness.com](mailto:rach@standardharness.com) पर संपर्क करें।

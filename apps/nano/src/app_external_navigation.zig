@@ -61,7 +61,7 @@ pub const State = struct {
 
     pub fn openURL(s: *State, a: *App, url: []const u8) void {
         const link = parse(a.gpa, url) catch {
-            a.setSidebarNotice("Not a valid Harness conversation link", null);
+            a.setSidebarNotice("Not a valid CodeGraff conversation link", null);
             return;
         };
         defer a.gpa.free(link.chat);

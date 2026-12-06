@@ -1,4 +1,4 @@
-//! The newest Harness release, from the manifest its release job attaches
+//! The newest CodeGraff release, from the manifest its release job attaches
 //! to every GitHub release (crates/update/src/lib.rs: `{base}/manifest.json`).
 //! The UI owns an hourly wall-clock schedule, independent of engine updates.
 //! nanoui.http uses the native system client on macOS and a bounded portable

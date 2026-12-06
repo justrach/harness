@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# An isolated, synthetic chat using the production Harness shell and visual renderer.
+# An isolated, synthetic chat using the production CodeGraff shell and visual renderer.
 # Does not replace the installed app or connect to its data/IPC port.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -8,7 +8,7 @@ cd "$ROOT"
 APP="$ROOT/target/visuals-dev/Harness Visuals Dev.app"
 CONTENTS="$APP/Contents"
 if pgrep -f -x "$CONTENTS/MacOS/harness-visuals" >/dev/null 2>&1; then
-  echo "Harness Visuals Dev is already open; quit that dev app before rebuilding." >&2
+  echo "CodeGraff Visuals Dev is already open; quit that dev app before rebuilding." >&2
   exit 1
 fi
 cargo build -p harness-ui --example visuals-fixture --features appshots-fixture -j "${CARGO_BUILD_JOBS:-6}"
@@ -21,8 +21,8 @@ version = re.search(r'^version = "([^"]+)"', pathlib.Path('Cargo.toml').read_tex
 with open(sys.argv[1], 'wb') as output:
     plistlib.dump({
         'CFBundleIdentifier': 'harness.codegraff.visuals.dev',
-        'CFBundleName': 'Harness Visuals Dev',
-        'CFBundleDisplayName': 'Harness Visuals Dev',
+        'CFBundleName': 'CodeGraff Visuals Dev',
+        'CFBundleDisplayName': 'CodeGraff Visuals Dev',
         'CFBundleExecutable': 'harness-visuals',
         'CFBundlePackageType': 'APPL',
         'CFBundleShortVersionString': version,
@@ -33,4 +33,4 @@ PY
 codesign --force --sign - --identifier harness.codegraff.visuals.dev "$APP"
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP" 2>/dev/null || true
 open -n --env "HARNESS_VISUALS_DATA=$ROOT/target/visuals-dev/data" "$APP" --args "$@"
-echo "Opened Harness Visuals Dev — synthetic data, isolated from the installed app."
+echo "Opened CodeGraff Visuals Dev — synthetic data, isolated from the installed app."

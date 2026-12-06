@@ -1,4 +1,4 @@
-// Harness brand marks — the exact SVG path data the desktop bundles
+// CodeGraff brand marks — the exact SVG path data the desktop bundles
 // (crates/ui/assets/icons/{graff,claude,openai,cursor}-mark.svg), rendered natively
 // via a small SVG path-data parser → SwiftUI Path. Marks tint with the
 // foreground style like any glyph; Claude keeps its brand orange (#D97757) at

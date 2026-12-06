@@ -1,4 +1,4 @@
-//! The connection to a Harness engine: the daemon (or `harness headless`)
+//! The connection to a CodeGraff engine: the daemon (or `harness headless`)
 //! on `ws://127.0.0.1:{HARNESS_IPC_PORT|27664}`.
 //!
 //! A thread of its own dials and reads; each message reaches the UI thread

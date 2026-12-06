@@ -1,5 +1,5 @@
 //! Engine-mode request handlers: Codex thread and turn methods answered
-//! from Harness chats (see `engine.rs`). Thread ids are chat ids.
+//! from CodeGraff chats (see `engine.rs`). Thread ids are chat ids.
 
 use std::sync::Arc;
 

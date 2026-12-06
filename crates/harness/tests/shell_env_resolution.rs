@@ -9,7 +9,7 @@
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 
-use harness_adapters::{AcpHarness, Harness as _};
+use harness_adapters::{AcpHarness, CodeGraff as _};
 
 fn write_executable(path: &Path, body: &str) {
     std::fs::write(path, body).unwrap();

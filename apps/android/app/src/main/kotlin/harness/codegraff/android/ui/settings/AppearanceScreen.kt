@@ -74,7 +74,7 @@ internal fun AppearanceContent() {
         VariantSection(store, ThemeAppearance.Dark, "Dark theme")
         VariantSection(store, ThemeAppearance.Light, "Light theme")
         Text(
-            "The same themes as Harness on your desktop.", style = sans(12.5f), color = p.textFaint,
+            "The same themes as CodeGraff on your desktop.", style = sans(12.5f), color = p.textFaint,
             modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
     }
@@ -153,7 +153,7 @@ private fun ThemeSwatch(variant: ThemeVariant) {
     }
 }
 
-/** A miniature Harness transcript painted in [variant]'s colors: prompt bubble, reply with inline code, a code block, and status dots. */
+/** A miniature CodeGraff transcript painted in [variant]'s colors: prompt bubble, reply with inline code, a code block, and status dots. */
 @Composable
 private fun ThemePreviewCard(variant: ThemeVariant) {
     val c = variant.colors

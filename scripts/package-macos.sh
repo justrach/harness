@@ -282,7 +282,7 @@ import dmgbuild
 app = os.environ["APP"]
 dmgbuild.build_dmg(
     filename=os.environ["DMG"],
-    volume_name="Harness",
+    volume_name="CodeGraff",
     settings={
         "format": "UDZO",
         "files": [app],

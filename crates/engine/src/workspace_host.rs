@@ -932,7 +932,7 @@ impl WorkspaceHost {
     }
 
     /// [`create_chat`](Self::create_chat) recording the creating chat
-    /// (`parentChatId`) — the Harness MCP's orchestration link.
+    /// (`parentChatId`) — the CodeGraff MCP's orchestration link.
     pub fn create_chat_with_parent(
         &self,
         chat_id: &str,
@@ -1200,7 +1200,7 @@ impl WorkspaceHost {
         }
         if self.peer_liveness(device_id) == harness_rpc::PeerLiveness::Live {
             return Err(EngineError::Other(
-                "That device is online. Quit Harness on it first.".into(),
+                "That device is online. Quit CodeGraff on it first.".into(),
             ));
         }
         Ok(self.mutate(|doc| doc.forget_device(device_id))?)

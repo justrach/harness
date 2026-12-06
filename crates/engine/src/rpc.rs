@@ -681,7 +681,7 @@ enum MutateParams {
         /// Cwd override (isolated-worktree path); default = the space's folder.
         #[serde(default)]
         cwd: Option<String>,
-        /// The chat whose agent is creating this one (Harness MCP); recorded
+        /// The chat whose agent is creating this one (CodeGraff MCP); recorded
         /// on the row as `parentChatId` for orchestration trees.
         #[serde(default)]
         parent_chat_id: Option<String>,
@@ -2056,7 +2056,7 @@ impl RpcService for EngineRpc {
             }
             methods::BROWSE_LINK_STATUS => {
                 let link = crate::browse_link::BrowseLink::shared(self.repos.data_dir());
-                // Scopes changed in browse, or Harness revoked there, show now.
+                // Scopes changed in browse, or CodeGraff revoked there, show now.
                 link.refresh().await;
                 RpcReply::value(&link.status())
             }

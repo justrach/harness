@@ -1,4 +1,4 @@
-// The Harness mark: the ring, `</>` and the trailing pixels. Shared by the
+// The CodeGraff mark: the ring, `</>` and the trailing pixels. Shared by the
 // iPhone app (HarnessMark in SignInView), the Watch app and its complication.
 
 import SwiftUI

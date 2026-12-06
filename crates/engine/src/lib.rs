@@ -138,7 +138,7 @@ pub struct EngineConfig {
     pub edge_token: Option<String>,
     /// Localhost IPC port for the UI.
     pub ipc_port: u16,
-    /// Harness for doc-command runs on chats without a workspace `config` row.
+    /// CodeGraff for doc-command runs on chats without a workspace `config` row.
     pub default_harness: HarnessId,
     /// Workspace-doc org (`ws/{orgId}` room). `None` = `$HARNESS_ORG_ID` or the dev default.
     /// In CodeGraff mode the signed-in session's org wins.
@@ -1178,7 +1178,7 @@ pub async fn terminal_sign_in(auth: &Auth) -> Result<(), EngineError> {
                 if stdin_reader.is_none() {
                     auth.ensure_secure_transport()?;
                     let url = auth.start_headless_sign_in();
-                    println!("Sign in to Harness:\n\n  {url}\n");
+                    println!("Sign in to CodeGraff:\n\n  {url}\n");
                     println!("Then paste the code shown in the browser here and press enter.");
                     let auth = auth.clone();
                     stdin_reader = Some(tokio::spawn(async move {
@@ -1235,7 +1235,7 @@ async fn run_org_onboarding(auth: Auth) {
         Ok(orgs) => orgs,
         Err(err) => {
             println!(
-                "Could not list workspaces ({err}) — create or select one from the Harness UI to continue."
+                "Could not list workspaces ({err}) — create or select one from the CodeGraff UI to continue."
             );
             return;
         }

@@ -16,7 +16,7 @@ final class HomeFilterTests: XCTestCase {
         chat("d", title: "New session", device: "studio"),
     ]
 
-    private let projects = ["harness": "Harness", "site": "Website"]
+    private let projects = ["harness": "CodeGraff", "site": "Website"]
     private let devices = ["studio": "Mac Studio", "laptop": "MacBook"]
 
     private func apply(_ query: String) -> [String] {

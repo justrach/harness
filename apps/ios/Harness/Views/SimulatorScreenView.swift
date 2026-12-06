@@ -205,7 +205,7 @@ struct SimulatorScreenView: View {
                 guard !Task.isCancelled else { return }
                 if case RelayError.rpc(let message) = error {
                     status = message.contains("unknown method")
-                        ? "Update Harness on \(model.deviceName(deviceId)) to view its simulators."
+                        ? "Update CodeGraff on \(model.deviceName(deviceId)) to view its simulators."
                         : message
                 } else {
                     status = "Reconnecting…"

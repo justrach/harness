@@ -22,7 +22,7 @@
  },
  "binaries": {
   "gpui": "crates/ui/examples/macos-resource-profile.rs (app-dev, mimalloc)",
-  "nano": "apps/nano/src/profile.zig (ReleaseFast, growing image atlas, transactional transcript recovery, build-time compiled Harness file-icon manifest and weighted text fields)"
+  "nano": "apps/nano/src/profile.zig (ReleaseFast, growing image atlas, transactional transcript recovery, build-time compiled CodeGraff file-icon manifest and weighted text fields)"
  },
  "means": {
   "gpui": {

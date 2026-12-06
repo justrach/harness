@@ -145,10 +145,10 @@ fn menu(c: *ui.Context, a: *App, k: theme.Colors) void {
             if (row(c, k, .@"alt-arrow-left", "Back", k.muted, k.text.alpha(0.9), false)) m.page = .root;
             separator(c, k, w);
             if (copyPath(ch)) |path| if (row(c, k, .copy, "Path", k.muted, k.text.alpha(0.9), false)) return copied(c, a, path, "Path copied");
-            if (row(c, k, .copy, "Harness conversation link", k.muted, k.text.alpha(0.9), false)) {
+            if (row(c, k, .copy, "CodeGraff conversation link", k.muted, k.text.alpha(0.9), false)) {
                 var buf: [512]u8 = undefined;
                 const link = a.external_navigation.conversationLink(&buf, a, ch.id) orelse return close(a);
-                return copied(c, a, link, "Harness conversation link copied");
+                return copied(c, a, link, "CodeGraff conversation link copied");
             }
             if (ch.harness_session_id) |sid| if (std.mem.trim(u8, sid, " ").len > 0) {
                 if (ch.harness) |hn| if (std.mem.eql(u8, hn, "codex")) {
@@ -156,7 +156,7 @@ fn menu(c: *ui.Context, a: *App, k: theme.Colors) void {
                     if (row(c, k, .copy, "Codex conversation link", k.muted, k.text.alpha(0.9), false))
                         return copied(c, a, std.fmt.bufPrint(&buf, "codex://threads/{s}", .{encode(c, std.mem.trim(u8, sid, " "))}) catch return, "Codex conversation link copied");
                 };
-                if (row(c, k, .copy, "Harness session ID", k.muted, k.text.alpha(0.9), false)) return copied(c, a, std.mem.trim(u8, sid, " "), "Harness session ID copied");
+                if (row(c, k, .copy, "CodeGraff session ID", k.muted, k.text.alpha(0.9), false)) return copied(c, a, std.mem.trim(u8, sid, " "), "CodeGraff session ID copied");
             };
         },
     }

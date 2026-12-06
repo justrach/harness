@@ -173,8 +173,8 @@ class DemoDataset(
                         > The curve is `1 − (1−p)^1.6` — fast attack, soft landing.
                     """.trimIndent()),
                     tool("tool1", "readFile", "path" to "crates/ui/src/markdown/veil.rs"),
-                    tool("tool2", "editFile", "path" to "Harness/Transcript/Veil.swift"),
-                    tool("tool3", "exec", "command" to "xcodebuild -scheme Harness build"),
+                    tool("tool2", "editFile", "path" to "CodeGraff/Transcript/Veil.swift"),
+                    tool("tool3", "exec", "command" to "xcodebuild -scheme CodeGraff build"),
                     MessagePart.Text("t1", """
                         Implementation lands in `Veil.swift`:
 

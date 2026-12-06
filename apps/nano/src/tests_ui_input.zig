@@ -621,7 +621,7 @@ test "the theme picker opens and applies a palette without an unrelated input" {
     const alternate = for (@import("themes.zig").all()) |v| {
         if (!v.dark and !std.mem.eql(u8, v.id, "codegraff-light")) break v;
     } else return error.NoAlternateLightTheme;
-    try h.t.clickText("Codegraff Light");
+    try h.t.clickText("CodeGraff Light");
     try testing.expect(h.a.view.theme_menu != null);
     h.snap("theme-picker-open");
     try testing.expect(h.t.hasText(alternate.name));

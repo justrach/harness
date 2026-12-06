@@ -1,4 +1,4 @@
-//! Interactive Harness member card: 20 original Codegraff × Ensō layered
+//! Interactive CodeGraff member card: 20 original Codegraff × Ensō layered
 //! Japanese artworks paired with 8 composable Ensō brushstrokes, 5 holographic
 //! finishes (including Kumiko star-lattice foil), and 8 Hanko seals
 //! (`card_scenes_data` — 128,000 unique combinations; 3,200 1-of-1 three-layer

@@ -647,7 +647,7 @@ struct OnboardingView: View {
                 } catch {
                     let name = model.deviceName(deviceId)
                     if case RelayError.rpc(let message) = error, message.contains("unknown method") {
-                        self.error = "Update Harness on \(name) to set this from your phone."
+                        self.error = "Update CodeGraff on \(name) to set this from your phone."
                     } else {
                         self.error = "Couldn't reach \(name). Try again, or skip and set it in Settings."
                     }

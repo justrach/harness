@@ -229,12 +229,12 @@ final class ThemeStore {
     }
 
     /// The desktop's fallback rule: an unknown id, or one of the wrong
-    /// appearance, resolves to the Harness variant for that appearance.
+    /// appearance, resolves to the CodeGraff variant for that appearance.
     private static func variant(in catalog: ThemeCatalog, id: String, appearance: ThemeAppearance) -> ThemeVariant {
         if let variant = catalog.variant(id), variant.appearance == appearance { return variant }
         let fallback = appearance == .dark ? fallbackDark : fallbackLight
         guard let variant = catalog.variant(fallback) else {
-            preconditionFailure("the catalog always contains both Harness variants")
+            preconditionFailure("the catalog always contains both CodeGraff variants")
         }
         return variant
     }

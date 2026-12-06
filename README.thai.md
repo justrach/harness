@@ -1,28 +1,29 @@
-<p align="center"><img src="docs/brand/harness-icon.png" alt="ไอคอนแอป Harness" width="112"></p>
+<p align="center"><img src="docs/brand/harness-icon.png" alt="ไอคอนแอป CodeGraff" width="112"></p>
 
-<h1 align="center">Harness</h1>
+<h1 align="center">CodeGraff</h1>
+<p align="center">by Standard Harness</p>
 
 <p align="center">พื้นที่ทำงานแบบเนทีฟสำหรับเอเจนต์เขียนโค้ดบนเครื่องของคุณ</p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.hindi.md">हिन्दी</a> · ไทย · <a href="README.indo.md">Bahasa Indonesia</a> · <a href="README.malay.md">Bahasa Melayu</a></p>
 
-Harness รวม **CodeGraff (graff)**, Claude Code, Codex, Cursor, Devin, Grok,
+แอป CodeGraff รวม **graff**, Claude Code, Codex, Cursor, Devin, Grok,
 Hermes, Pi, OpenCode และ Antigravity ไว้ในแอปเดสก์ท็อปเดียว เริ่มใช้งานบนเครื่อง
 ได้โดยไม่ต้องมีบัญชี แล้วค่อยเปิดการซิงก์เมื่อต้องการติดตามเซสชันจากอุปกรณ์ที่เชื่อถือ
 
-## ภายใน Harness
+## ภายใน CodeGraff
 
 | เลือกเอเจนต์ | ทำงานกับ graff |
 | :---: | :---: |
-| <img src="docs/media/readme/codegraff-agents-dark.png" alt="การตั้งค่าเอเจนต์ปัจจุบันของ Harness ในธีม Codegraff Dark" width="520"> | <img src="docs/media/readme/codegraff-chat-dark.png" alt="บทสนทนาตัวอย่างกับ graff ในธีม Codegraff Dark" width="520"> |
+| <img src="docs/media/readme/codegraff-agents-dark.png" alt="การตั้งค่าเอเจนต์ปัจจุบันของ CodeGraff ในธีม CodeGraff Dark" width="520"> | <img src="docs/media/readme/codegraff-chat-dark.png" alt="บทสนทนาตัวอย่างกับ graff ในธีม CodeGraff Dark" width="520"> |
 
 เลือกโมเดล ตรวจการเปลี่ยนแปลงข้างบทสนทนา และเปิดไฟล์หรือเบราว์เซอร์ในแอปได้เลย
 แอปเดสก์ท็อปใช้ Rust/GPUI ส่วนแอป iOS ใช้ SwiftUI เพื่อดูเซสชันที่ซิงก์
 
-### ทำงานร่วมกับ CodeGraff
+### ทำงานร่วมกับ graff
 
-Harness มีอะแดปเตอร์สำหรับ [CodeGraff](https://github.com/justrach/codegraff)
-โดยเฉพาะ สัญลักษณ์และภาพด้านล่างมาจากโครงการ CodeGraff ดูที่มาและสิทธิ์ได้ใน
+แอป CodeGraff มีอะแดปเตอร์สำหรับ [graff](https://github.com/justrach/codegraff)
+โดยเฉพาะ สัญลักษณ์และภาพด้านล่างมาจากโครงการ graff ดูที่มาและสิทธิ์ได้ใน
 [ประกาศซอฟต์แวร์ภายนอก](THIRD_PARTY_NOTICES.md)
 
 <p align="center"><img src="docs/brand/codegraff-emblem.png" alt="สัญลักษณ์ CodeGraff" width="92"> <img src="docs/brand/codegraff-workshop.png" alt="ภาพเวิร์กช็อป CodeGraff" width="188"></p>
@@ -63,7 +64,7 @@ harness daemon start
 
 ## สัญญาอนุญาต
 
-Harness เผยแพร่ภายใต้ [GNU Affero General Public License รุ่น 3 ฉบับแก้ไข](LICENSE)
+CodeGraff เผยแพร่ภายใต้ [GNU Affero General Public License รุ่น 3 ฉบับแก้ไข](LICENSE)
 (AGPL-3.0 พร้อมข้อกำหนดเพิ่มเติม) ซึ่งมีโครงสร้างเดียวกับสัญญาอนุญาตของ
 [CodeGraff](https://github.com/justrach/codegraff) การใช้งานผ่านเครือข่ายจะทำให้
 มาตรา 13 มีผล Standard Harness Pte. Ltd., Rach Pradhan (justrach) และ Yu Xi Lim
@@ -75,7 +76,7 @@ Harness เผยแพร่ภายใต้ [GNU Affero General Public Licen
 
 **บริษัทต้องมีสัญญาอนุญาตเชิงพาณิชย์** ทุกเวอร์ชันหลัง v0.2.108 มีข้อกำหนดเพิ่ม
 หนึ่งข้อ องค์กรของคุณ เมื่อนับรวมองค์กรที่ควบคุมองค์กรนี้ ถูกองค์กรนี้ควบคุม หรืออยู่ภายใต้การควบคุมเดียวกัน ต้องมีสัญญาอนุญาตเชิงพาณิชย์สำหรับ
-การใช้ Harness ทุกรูปแบบ (รวมถึงบนเครื่อง คลาวด์ CI และเครือข่ายของตนเอง) หากเข้า
+การใช้ CodeGraff ทุกรูปแบบ (รวมถึงบนเครื่อง คลาวด์ CI และเครือข่ายของตนเอง) หากเข้า
 เงื่อนไข**ข้อใดข้อหนึ่ง**ต่อไปนี้
 
 - ระดมทุนจากนักลงทุนหรือผู้ให้กู้รวมกันเกิน **500,000 ดอลลาร์สหรัฐ**
@@ -83,6 +84,6 @@ Harness เผยแพร่ภายใต้ [GNU Affero General Public Licen
 - รายได้รวมในปีบัญชีล่าสุด หรือในช่วง 12 เดือนใดก็ตาม เกิน
   **100,000 ดอลลาร์สหรัฐ**
 
-บริษัทที่เข้าเงื่อนไขข้อใดข้อหนึ่งต้องติดต่อเราภายใน 5 วันทำการ บุคคลธรรมดาใช้ Harness ภายใต้ AGPL เสมอ ไม่ว่าจะมีรายได้เท่าใด เช่นเดียวกับองค์กรที่ไม่เข้าเงื่อนไข
+บริษัทที่เข้าเงื่อนไขข้อใดข้อหนึ่งต้องติดต่อเราภายใน 5 วันทำการ บุคคลธรรมดาใช้ CodeGraff ภายใต้ AGPL เสมอ ไม่ว่าจะมีรายได้เท่าใด เช่นเดียวกับองค์กรที่ไม่เข้าเงื่อนไข
 ข้อใดเลย เวอร์ชันจนถึง v0.2.108 ยังคงใช้สัญญาอนุญาตที่มาพร้อมตอนเผยแพร่ หากไม่แน่ใจ
 ให้ถือว่าคุณเข้าเงื่อนไขและติดต่อ [rach@standardharness.com](mailto:rach@standardharness.com)

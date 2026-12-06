@@ -297,7 +297,7 @@ async fn graff_provider_sign_ins_end_to_end() {
     assert!(accounts.poll_login(&start.login_id).await.is_err());
 
     // Claude Agent: no link; graff's answer comes back at once. With no
-    // Claude Code login, Harness's own Claude Code sign-in takes over (the
+    // Claude Code login, CodeGraff's own Claude Code sign-in takes over (the
     // pasted code finishes it, then graff records the choice), and nothing
     // is recorded yet.
     std::fs::write(home.join("no-claude-login"), "").unwrap();

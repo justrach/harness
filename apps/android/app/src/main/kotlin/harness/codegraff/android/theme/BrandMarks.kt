@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.min
 
 /**
- * Harness brand marks: the exact SVG path data the desktop bundles, parsed once
+ * CodeGraff brand marks: the exact SVG path data the desktop bundles, parsed once
  * and drawn aspect-fit. Marks tint with the caller's color like any glyph; Claude
  * keeps its brand orange (BrandMarks.swift).
  */
@@ -90,7 +90,7 @@ fun BrandMarkIcon(mark: BrandMark, size: Dp, color: Color, modifier: Modifier = 
 }
 
 /**
- * Harness brand mark for a harness id. Claude keeps its orange even on the mono
+ * CodeGraff brand mark for a harness id. Claude keeps its orange even on the mono
  * surface; others take [neutral] (HarnessBadge in Loaders.swift).
  */
 @Composable
@@ -105,7 +105,7 @@ fun HarnessBadge(
     BrandMarkIcon(BrandMark.forHarness(harness), size, tint, modifier)
 }
 
-/** The compact CodeGraff-aligned Harness mark used on sign-in and the new-session canvas. */
+/** The compact CodeGraff-aligned CodeGraff mark used on sign-in and the new-session canvas. */
 @Composable
 fun HarnessMark(size: Dp, color: Color = Theme.palette.text, modifier: Modifier = Modifier) {
     Canvas(modifier.size(size)) {

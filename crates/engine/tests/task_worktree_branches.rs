@@ -1,4 +1,4 @@
-//! Synthetic, non-Harness repositories: naming is task-derived, while cleanup
+//! Synthetic, non-CodeGraff repositories: naming is task-derived, while cleanup
 //! authority comes from local ownership metadata rather than a branch prefix.
 
 use std::path::Path;

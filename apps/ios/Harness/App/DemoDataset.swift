@@ -409,13 +409,13 @@ final class DemoDataset {
                 todo(1),
             ], createdAt: now - 228_000, deviceId: "dev-mac", status: .complete, continuationOf: nil),
             MessageEntry(id: "aw-3", role: .assistant, parts: [
-                .tool(id: "aw-curve", call: RenderToolCall(tag: "editFile", fields: ["path": "Harness/Transcript/Veil.swift", RenderToolCall.outputBytesKey: Int64(6_200)]),
+                .tool(id: "aw-curve", call: RenderToolCall(tag: "editFile", fields: ["path": "CodeGraff/Transcript/Veil.swift", RenderToolCall.outputBytesKey: Int64(6_200)]),
                       isError: false, resolved: true),
                 todo(2),
                 spawn("aw-agent-1", "Agent: audit veil timing on iPad", status: "running",
                       tail: "Comparing fade curves at 120 Hz"),
                 spawn("aw-agent-2", "Agent: check the reduced motion path", status: "done"),
-                .tool(id: "aw-edit", call: RenderToolCall(tag: "editFile", fields: ["path": "Harness/Transcript/TranscriptRows.swift"]),
+                .tool(id: "aw-edit", call: RenderToolCall(tag: "editFile", fields: ["path": "CodeGraff/Transcript/TranscriptRows.swift"]),
                       isError: false, resolved: true),
                 .tool(id: "aw-test", call: RenderToolCall(tag: "exec", fields: ["command": "xcodebuild test -only-testing:VeilTests", RenderToolCall.outputBytesKey: Int64(54_000)]),
                       isError: false, resolved: false),
@@ -452,8 +452,8 @@ final class DemoDataset {
                     > The curve is `1 − (1−p)^1.6` — fast attack, soft landing.
                     """),
                     .tool(id: "tool1", call: RenderToolCall(tag: "readFile", fields: ["path": "crates/ui/src/markdown/veil.rs"]), isError: false, resolved: true),
-                    .tool(id: "tool2", call: RenderToolCall(tag: "editFile", fields: ["path": "Harness/Transcript/Veil.swift", "additions": Int64(42), "deletions": Int64(9)]), isError: false, resolved: true),
-                    .tool(id: "tool3", call: RenderToolCall(tag: "exec", fields: ["command": "xcodebuild -scheme Harness build"]), isError: false, resolved: true),
+                    .tool(id: "tool2", call: RenderToolCall(tag: "editFile", fields: ["path": "CodeGraff/Transcript/Veil.swift", "additions": Int64(42), "deletions": Int64(9)]), isError: false, resolved: true),
+                    .tool(id: "tool3", call: RenderToolCall(tag: "exec", fields: ["command": "xcodebuild -scheme CodeGraff build"]), isError: false, resolved: true),
                     .text(id: "t1", text: """
                     Implementation lands in `Veil.swift`:
 

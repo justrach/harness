@@ -31,7 +31,7 @@ struct AgentReauthenticationSheet: View {
                 VStack(alignment: .leading, spacing: 20) {
                     Text("Reconnect \(provider.providerDisplayName)")
                         .font(Theme.sans(22, weight: .semibold))
-                    Text("Credentials will be saved on \(hostName), where this session runs. This does not sign you out of Harness.")
+                    Text("Credentials will be saved on \(hostName), where this session runs. This does not sign you out of CodeGraff.")
                         .font(Theme.sans(14))
                         .foregroundStyle(Theme.textMuted)
                     switch recovery.phase {

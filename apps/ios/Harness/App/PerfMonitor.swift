@@ -336,7 +336,7 @@ final class Perf: @unchecked Sendable {
         let resource = resources.snapshot()
         let writes = fileWrites.snapshot()
         var lines = [
-            "Harness performance · iOS \(version) · \(UIDevice.current.model) · \(UIDevice.current.systemVersion)",
+            "CodeGraff performance · iOS \(version) · \(UIDevice.current.model) · \(UIDevice.current.systemVersion)",
             "Startup: \(startupMs.map { "\($0) ms to first frame" } ?? "not measured this run")",
             String(format: "Main thread: %d turns, slow %d (%.1f%%), frozen %d; median %.1f ms, 95th %.1f ms, worst %.0f ms",
                    t.turns, t.slow, t.slowPercent, t.frozen, t.p50, t.p95, t.worst),

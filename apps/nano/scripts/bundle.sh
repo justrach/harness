@@ -16,7 +16,7 @@ version=$(awk '
     }
 ' ../../Cargo.toml)
 if [ -z "$version" ]; then
-    echo "Cannot package Harness Nano: missing workspace version in Cargo.toml" >&2
+    echo "Cannot package CodeGraff Nano: missing workspace version in Cargo.toml" >&2
     exit 1
 fi
 app="zig-out/Harness Nano.app/Contents"
@@ -28,7 +28,7 @@ cat > "$app/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleName</key><string>Harness Nano</string>
+<key>CFBundleName</key><string>CodeGraff Nano</string>
 <key>CFBundleIdentifier</key><string>com.justrach.harness-nano</string>
 <key>CFBundleExecutable</key><string>harness-nano</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>

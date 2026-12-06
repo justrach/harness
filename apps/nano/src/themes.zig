@@ -2,7 +2,7 @@
 //! apps/nano/themes.json, which crates/theme's
 //! `desktop_catalog_matches_nano_bundle` keeps in lockstep with the Rust
 //! desktop registry, then the custom ones the theme library holds
-//! (`theme-library.json` in Harness's data folder, which either app's Add
+//! (`theme-library.json` in CodeGraff's data folder, which either app's Add
 //! theme writes). Each variant is made nano's `theme.Colors` as
 //! crates/ui/src/theme.rs derives its roles, a custom one's words made
 //! readable as `harden_model_foreground` makes them.
@@ -289,11 +289,11 @@ test "every built-in variant is offered, Codegraff among them" {
         light += 1;
     };
     try testing.expect(light >= 10);
-    try testing.expectEqualStrings("Codegraff Dark", find("codegraff-dark").?.name);
+    try testing.expectEqualStrings("CodeGraff Dark", find("codegraff-dark").?.name);
 }
 
 test "a custom theme from the library joins the built-ins, its words made readable" {
-    // A made-up family: Codegraff Dark's roles, renamed, with grey text on
+    // A made-up family: CodeGraff Dark's roles, renamed, with grey text on
     // its near-black grounds that wouldn't read.
     const doc = try json.parseFromSlice(json.Value, testing.allocator, @import("themes_json").json, .{});
     defer doc.deinit();
@@ -309,7 +309,7 @@ test "a custom theme from the library joins the built-ins, its words made readab
     try edited.appendSlice(testing.allocator, variant);
     for ([_][2][]const u8{
         .{ "\"id\":\"codegraff-dark\"", "\"id\":\"custom-dim-dark\"" },
-        .{ "\"name\":\"Codegraff Dark\"", "\"name\":\"Dim Dark\"" },
+        .{ "\"name\":\"CodeGraff Dark\"", "\"name\":\"Dim Dark\"" },
         .{ "\"text\":\"#f2ece2\"", "\"text\":\"#3a3a3a\"" },
     }) |r| {
         const at = std.mem.indexOf(u8, edited.items, r[0]) orelse return error.NoField;

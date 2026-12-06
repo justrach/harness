@@ -1,6 +1,6 @@
 //! An engine when none answers: `harness headless`, started as a person
 //! would start it from a terminal, with this app's environment (so its
-//! `HARNESS_IPC_PORT` and `HARNESS_DATA_DIR`), its output in Harness's logs
+//! `HARNESS_IPC_PORT` and `HARNESS_DATA_DIR`), its output in CodeGraff's logs
 //! folder (`harness-nano-engine.log`).
 //!
 //! No engine is ever stopped from here, the one started here included: it
@@ -340,8 +340,8 @@ fn setStatus(a: *App, status: Status) void {
     const text = switch (status) {
         .idle => "",
         .starting => "Starting the engine…",
-        .missing => "Harness isn't installed: install it, or start an engine with `harness headless`",
-        .failed => std.fmt.bufPrint(&s.message, "The engine didn't start: see {s} in {s}/logs", .{ log_name, a.settings.dataDir() orelse "Harness's data folder" }) catch "The engine didn't start",
+        .missing => "CodeGraff isn't installed: install it, or start an engine with `harness headless`",
+        .failed => std.fmt.bufPrint(&s.message, "The engine didn't start: see {s} in {s}/logs", .{ log_name, a.settings.dataDir() orelse "CodeGraff's data folder" }) catch "The engine didn't start",
     };
     if (text.ptr != @as([*]const u8, &s.message)) @memcpy(s.message[0..text.len], text);
     s.message_len = text.len;
@@ -409,7 +409,7 @@ test "Windows portable Nano finds its sibling and PATH harness executables" {
     var env = Map.init(testing.allocator);
     defer env.deinit();
     try env.put("HOME", "/synthetic-home");
-    try env.put("PATH", "C:\\tools;D:\\Harness");
+    try env.put("PATH", "C:\\tools;D:\\CodeGraff");
     const got = try candidatesFor(testing.allocator, &env, "/portable/harness-nano.exe", .windows);
     defer {
         for (got) |p| testing.allocator.free(p);
@@ -419,7 +419,7 @@ test "Windows portable Nano finds its sibling and PATH harness executables" {
     defer testing.allocator.free(sibling);
     const path_first = try std.fs.path.join(testing.allocator, &.{ "C:\\tools", "harness.exe" });
     defer testing.allocator.free(path_first);
-    const path_second = try std.fs.path.join(testing.allocator, &.{ "D:\\Harness", "harness.exe" });
+    const path_second = try std.fs.path.join(testing.allocator, &.{ "D:\\CodeGraff", "harness.exe" });
     defer testing.allocator.free(path_second);
     try testing.expectEqual(@as(usize, 5), got.len);
     try testing.expectEqualStrings(sibling, got[0]);

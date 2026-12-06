@@ -19,7 +19,7 @@ struct CodegraffSandbox: Decodable, Equatable, Identifiable {
     var state: String = ""
     /// RFC 3339 text or unix seconds.
     var expiresAt: JSONValue?
-    /// Harness was set up in it, so it can show up as a device.
+    /// CodeGraff was set up in it, so it can show up as a device.
     var harness: Bool = false
     /// The name its device registers under; the gateway gives fleet sandboxes no name.
     var deviceName: String?
@@ -114,7 +114,7 @@ struct PersonalSize: Decodable, Equatable, Identifiable {
     }
 }
 
-/// `enabled: false` means the computer's Harness doesn't offer cloud sandboxes.
+/// `enabled: false` means the computer's CodeGraff doesn't offer cloud sandboxes.
 struct CodegraffSandboxes: Decodable, Equatable {
     var enabled: Bool = false
     var sandboxes: [CodegraffSandbox] = []
@@ -161,13 +161,13 @@ struct CloudRunningSummary: Equatable {
 /// Pure row text and button rules (crates/ui/src/codegraff_sandboxes.rs).
 enum CloudSandboxRules {
     /// What a create says it costs, under the size choice.
-    static let createCopy = "Keeps running until you turn it off. Billed per second from your Codegraff credit."
+    static let createCopy = "Keeps running until you turn it off. Billed per second from your CodeGraff credit."
     /// The create row's description.
-    static let createDescription = "A machine that runs Harness for you and shows up in your devices. \(createCopy)"
+    static let createDescription = "A machine that runs CodeGraff for you and shows up in your devices. \(createCopy)"
     /// The turn-off button's label, its in-progress label, and what it does.
     static let turnOff = (label: "Turn off", busy: "Turning off…")
     static let turnOffHint = "Pauses it. Memory and files are kept; billing stops."
-    static let keepRunningHint = "Keep it running until you turn it off, billed per second from your Codegraff credit."
+    static let keepRunningHint = "Keep it running until you turn it off, billed per second from your CodeGraff credit."
     static let billed = "Billed per second until you turn it off"
 
     /// An hourly price: "$0.10/h", "$0.125/h", "$1.50/h".
@@ -236,8 +236,8 @@ enum CloudSandboxRules {
             .first { !$0.isEmpty } ?? "Cloud sandbox"
     }
 
-    /// Only our own (fleet) sandboxes have Harness set up in them: a paused one is started, and a
-    /// running one that never got Harness (a create that half-failed) is set up again.
+    /// Only our own (fleet) sandboxes have CodeGraff set up in them: a paused one is started, and a
+    /// running one that never got CodeGraff (a create that half-failed) is set up again.
     static func canStart(_ sandbox: CodegraffSandbox) -> Bool {
         sandbox.provider == "fleet"
             && (sandbox.state == "paused" || (sandbox.state == "running" && !sandbox.harness))
@@ -245,7 +245,7 @@ enum CloudSandboxRules {
 
     /// The start button's label and its in-progress label.
     static func startLabels(_ sandbox: CodegraffSandbox) -> (label: String, busy: String) {
-        sandbox.state == "running" ? ("Set up Harness", "Setting up…") : ("Start", "Starting…")
+        sandbox.state == "running" ? ("Set up CodeGraff", "Setting up…") : ("Start", "Starting…")
     }
 
     static func canStop(_ sandbox: CodegraffSandbox) -> Bool {
@@ -284,7 +284,7 @@ enum CloudSandboxRules {
         return lease
     }
 
-    /// "Running · Harness ready · keeps running until you turn it off".
+    /// "Running · CodeGraff ready · keeps running until you turn it off".
     static func detail(_ sandbox: CodegraffSandbox, now: Date) -> String {
         var parts: [String]
         switch sandbox.state {
@@ -300,11 +300,11 @@ enum CloudSandboxRules {
         if sandbox.state == "running" {
             let spec = machineSpec(cpu: sandbox.cpu, memoryGiB: sandbox.memoryGiB)
             let rate = sandbox.pricePerHourMicroUsd.map(formatRate)
-            // With its machine and rate to say, a ready sandbox goes without "Harness ready".
+            // With its machine and rate to say, a ready sandbox goes without "CodeGraff ready".
             if !sandbox.harness {
-                parts.append("Harness not set up")
+                parts.append("CodeGraff not set up")
             } else if spec == nil && rate == nil {
-                parts.append("Harness ready")
+                parts.append("CodeGraff ready")
             }
             if let spec { parts.append(spec) }
             if let rate { parts.append(rate) }

@@ -1,7 +1,7 @@
 # Native source-control surfaces
 
 Open a session, open a surface panel's New tab picker, and select **Git
-history** or **GitHub**. These are native Harness views, inspired by Zeron's
+history** or **GitHub**. These are native CodeGraff views, inspired by Zeron's
 Git/GitHub integrations—not installed plugins or a port of its Luau host.
 No interpreter, plugin loader, new process launcher or dependency is added.
 
@@ -96,10 +96,10 @@ validated canonical URL for the selected item.
 
 ### Transcript PR and issue links
 
-**Settings → General → Links & browsing → Open GitHub links in Harness**
+**Settings → General → Links & browsing → Open GitHub links in CodeGraff**
 controls the default click destination (on by default, saved per desktop).
 Turn it off to use the default browser. The link menu's explicit **Open in
-Harness** still opens the native panel regardless of the preference. Search
+CodeGraff** still opens the native panel regardless of the preference. Search
 Settings for `GitHub links` or `external PR` to find this control.
 
 With the preference on, clicking a canonical `https://github.com/<owner>/<repo>/pull/<number>` or
@@ -155,9 +155,9 @@ is labelled rather than presenting a partial patch as complete.
 The reusable piece is a domain-neutral, stateless timeline row in
 `nanoui.kit`: connector rail and marker geometry, with ordinary native text
 and controls supplied by the caller. Git parsing, GitHub state, host routing,
-merge authorization and repository ownership remain in Harness. The component
+merge authorization and repository ownership remain in CodeGraff. The component
 is proposed upstream in [NanoUI PR #177](https://github.com/justrach/nanoui/pull/177);
-only its implementation and exports are cherry-picked into Harness's vendor
+only its implementation and exports are cherry-picked into CodeGraff's vendor
 package, with provenance recorded there.
 
 ## Verification

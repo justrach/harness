@@ -64,7 +64,7 @@ pub(super) fn extract(archive: &Path, directory: &Path) -> anyhow::Result<()> {
     Ok(())
 }
 
-/// Migrate a portable install's `harness-update.json` from the legacy Harness
+/// Migrate a portable install's `harness-update.json` from the legacy CodeGraff
 /// release feed to `justrach/nanoharness`, preserving custom overrides.
 pub(super) fn migrate_config_file(directory: &Path, config_name: &str) -> anyhow::Result<()> {
     let path = directory.join(config_name);

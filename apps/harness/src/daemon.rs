@@ -46,7 +46,7 @@ const CAPTURED_ENV: &[&str] = &[
 ];
 
 pub fn install(data_dir: &Path) -> anyhow::Result<()> {
-    let exe = std::env::current_exe().context("resolving the Harness executable path")?;
+    let exe = std::env::current_exe().context("resolving the CodeGraff executable path")?;
     let env = captured_env();
     if cfg!(target_os = "macos") {
         let plist = launchd_plist_path()?;
@@ -77,7 +77,7 @@ pub fn install(data_dir: &Path) -> anyhow::Result<()> {
             "For start-at-boot without an active login session (VPS): loginctl enable-linger $USER"
         );
     } else {
-        bail!("Harness daemon is only supported on macOS (launchd) and Linux (systemd)");
+        bail!("CodeGraff daemon is only supported on macOS (launchd) and Linux (systemd)");
     }
     println!(
         "Without a saved account the engine stays local-only; sign-in and restart are optional for sync."
@@ -118,7 +118,7 @@ pub fn uninstall() -> anyhow::Result<()> {
             Err(err) => return Err(err.into()),
         }
     } else {
-        bail!("Harness daemon is only supported on macOS (launchd) and Linux (systemd)");
+        bail!("CodeGraff daemon is only supported on macOS (launchd) and Linux (systemd)");
     }
     Ok(())
 }
@@ -139,7 +139,7 @@ pub fn start() -> anyhow::Result<()> {
     } else if cfg!(target_os = "linux") {
         run("systemctl", &["--user", "start", SYSTEMD_UNIT])?;
     } else {
-        bail!("Harness daemon is only supported on macOS (launchd) and Linux (systemd)");
+        bail!("CodeGraff daemon is only supported on macOS (launchd) and Linux (systemd)");
     }
     println!("Started.");
     Ok(())
@@ -152,7 +152,7 @@ pub fn stop() -> anyhow::Result<()> {
     } else if cfg!(target_os = "linux") {
         run("systemctl", &["--user", "stop", SYSTEMD_UNIT])?;
     } else {
-        bail!("Harness daemon is only supported on macOS (launchd) and Linux (systemd)");
+        bail!("CodeGraff daemon is only supported on macOS (launchd) and Linux (systemd)");
     }
     println!("Stopped.");
     Ok(())
@@ -176,7 +176,7 @@ pub fn restart() -> anyhow::Result<()> {
         println!("Restarted.");
         Ok(())
     } else {
-        bail!("Harness daemon is only supported on macOS (launchd) and Linux (systemd)");
+        bail!("CodeGraff daemon is only supported on macOS (launchd) and Linux (systemd)");
     }
 }
 
@@ -219,7 +219,7 @@ pub fn status() -> anyhow::Result<()> {
             .context("running systemctl")?;
         Ok(())
     } else {
-        bail!("Harness daemon is only supported on macOS (launchd) and Linux (systemd)");
+        bail!("CodeGraff daemon is only supported on macOS (launchd) and Linux (systemd)");
     }
 }
 
@@ -236,7 +236,7 @@ fn captured_env() -> Vec<(String, String)> {
 
 fn render_systemd_unit(exe: &Path, env: &[(String, String)]) -> String {
     let mut unit = String::from(
-        "[Unit]\nDescription=Harness headless engine\nAfter=network-online.target\nStartLimitIntervalSec=60\nStartLimitBurst=5\n\n[Service]\n",
+        "[Unit]\nDescription=CodeGraff headless engine\nAfter=network-online.target\nStartLimitIntervalSec=60\nStartLimitBurst=5\n\n[Service]\n",
     );
     for (key, value) in env {
         // systemd unquotes the value; escape the characters it treats specially.

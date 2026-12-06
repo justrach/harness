@@ -6,7 +6,7 @@ license-file.workspace = true
 publish.workspace = true
 
 # Reads graff's trace files from outside the graff process. The library is for
-# Harness surfaces; `graff-observe` is the standalone CLI.
+# CodeGraff surfaces; `graff-observe` is the standalone CLI.
 [[bin]]
 name = "graff-observe"
 path = "src/main.rs"

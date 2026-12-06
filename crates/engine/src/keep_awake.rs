@@ -80,7 +80,7 @@ mod platform {
     impl Assertion {
         pub fn acquire() -> Option<Self> {
             let kind = CFString::from_static_string("PreventUserIdleSystemSleep");
-            let name = CFString::from_static_string("Harness: agents are working");
+            let name = CFString::from_static_string("CodeGraff: agents are working");
             let mut id = 0;
             // SAFETY: both CFStrings outlive the call; `id` is a valid out-pointer.
             let status = unsafe {
@@ -273,7 +273,7 @@ mod tests {
             let me = format!("pid {}(", std::process::id());
             String::from_utf8_lossy(&out.stdout)
                 .lines()
-                .any(|line| line.contains(&me) && line.contains("Harness: agents are working"))
+                .any(|line| line.contains(&me) && line.contains("CodeGraff: agents are working"))
         };
         let held = platform::Assertion::acquire().expect("assertion");
         assert!(listed());

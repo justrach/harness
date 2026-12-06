@@ -4,7 +4,7 @@
 //! bounded SDP signaling, controls and level meters cross this pipe, as
 //! big-endian length-prefixed JSON frames.
 //!
-//! Harness never ships this runtime: it uses the one inside the device's own
+//! CodeGraff never ships this runtime: it uses the one inside the device's own
 //! Codex installation (a standalone install, or the npm package's platform
 //! payload), resolved from the `codex` executable.
 //!

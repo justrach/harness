@@ -1,4 +1,4 @@
-// Harness's paint and layout tokens. Paint comes from the active desktop theme
+// CodeGraff's paint and layout tokens. Paint comes from the active desktop theme
 // variant (ThemeStore, fed by the desktop's own registry in themes.json), so
 // every surface and accent lands on the same sRGB values the desktop paints.
 // **Numbers drive layout, colors are paint**: layout constants are plain

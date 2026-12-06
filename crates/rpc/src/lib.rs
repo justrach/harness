@@ -169,7 +169,7 @@ pub mod methods {
     pub const CODEGRAFF_USAGE: &str = "CodegraffUsage";
     pub const CODEGRAFF_SIGN_OUT: &str = "CodegraffSignOut";
     /// `{cwd?, limit?}` → conversations from Claude Code, Codex and graff found on this
-    /// device that Harness doesn't have yet, newest first.
+    /// device that CodeGraff doesn't have yet, newest first.
     pub const EXTERNAL_HISTORY_LIST: &str = "ExternalHistoryList";
     /// `{sessions?: [{source, id}], cwd?}` → import those (or, without `sessions`, every
     /// one the list shows for `cwd`) as chats. Returns `{imported, skipped, errors, chatIds}`.
@@ -185,11 +185,11 @@ pub mod methods {
     pub const CODEGRAFF_CANCEL_JOB: &str = "CodegraffCancelJob";
     /// The account's cloud sandboxes (`GET /v1/sandboxes`); `enabled: false` hides the card.
     pub const CODEGRAFF_SANDBOXES: &str = "CodegraffSandboxes";
-    /// `{size?}` → create the account's Harness cloud sandbox (fleet, persistent, kept running),
+    /// `{size?}` → create the account's CodeGraff cloud sandbox (fleet, persistent, kept running),
     /// `size` a personal size id from the list's `sizes` (default size when absent).
     pub const CODEGRAFF_CREATE_SANDBOX: &str = "CodegraffCreateSandbox";
     /// `{}` → a temporary API/tool sandbox (`auto`, ephemeral, 30 minutes). Fleet first with
-    /// Daytona fallback, no Harness device setup, personal size or keep-running renewal.
+    /// Daytona fallback, no CodeGraff device setup, personal size or keep-running renewal.
     pub const CODEGRAFF_CREATE_TEMPORARY_SANDBOX: &str = "CodegraffCreateTemporarySandbox";
     /// `{id, action}` on one sandbox: `start` (wake, kept running), `stop` (pause), `delete`,
     /// or `keep-running-on` / `keep-running-off` (whether the gateway renews its window).

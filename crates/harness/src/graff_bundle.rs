@@ -200,7 +200,7 @@ fn install_file(source: &Path, target: &Path) -> std::io::Result<()> {
 }
 
 /// Move `staged` over `target`. Windows refuses to replace an executable
-/// that is running (Harness keeps `graff acp` processes alive), but it lets
+/// that is running (CodeGraff keeps `graff acp` processes alive), but it lets
 /// one be renamed: move it aside first, put it back if the swap fails, and
 /// clear older moved-aside copies once they are no longer in use.
 fn replace_file(staged: &Path, target: &Path) -> std::io::Result<()> {
@@ -335,7 +335,7 @@ pub fn managed_updates_allowed() -> bool {
 
 /// A Windows package installed from the release zip: `harness-update.json`
 /// beside `harness.exe` marks it as following the release feed (the same
-/// test Harness's own updater uses). It ships no graff, so the app keeps its
+/// test CodeGraff's own updater uses). It ships no graff, so the app keeps its
 /// own copy current, as the macOS app does.
 fn windows_managed_install() -> bool {
     cfg!(windows)

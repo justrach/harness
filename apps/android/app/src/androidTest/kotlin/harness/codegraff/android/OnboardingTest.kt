@@ -36,7 +36,7 @@ class OnboardingTest {
     fun noComputerExplainsWhatToDoAndOffersTheLink() {
         launch("onboarding-nocomputer")
         rule.onNodeWithText("Bring in your agent").assertExists()
-        rule.onNodeWithText("Get Harness on your computer").assertExists()
+        rule.onNodeWithText("Get CodeGraff on your computer").assertExists()
         rule.onNodeWithTag("onboarding-share-link").assertExists()
         rule.onNodeWithTag("onboarding-copy-link").assertExists()
         for (id in listOf("graff", "claude-code", "codex")) {
@@ -48,7 +48,7 @@ class OnboardingTest {
     fun aComputerWithNoAgentReadySaysWhatIsMissingOnIt() {
         launch("onboarding-noagent")
         rule.onNodeWithText("Bring in your agent").assertExists()
-        rule.onNodeWithText("Get Harness on your computer").assertDoesNotExist()
+        rule.onNodeWithText("Get CodeGraff on your computer").assertDoesNotExist()
         rule.onNodeWithTag("onboarding-agent-graff").assertTextContains("Switched off on MacBook Pro", substring = true)
         rule.onNodeWithTag("onboarding-agent-claude-code").assertTextContains("Not installed on MacBook Pro", substring = true)
         rule.onNodeWithTag("onboarding-agent-codex").assertTextContains("Not found on MacBook Pro", substring = true)

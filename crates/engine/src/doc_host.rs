@@ -237,7 +237,7 @@ impl harness_sync::UrlProvider for EdgeRoomUrl {
 #[derive(Debug, Clone)]
 pub struct DocHostConfig {
     pub device_id: String,
-    /// Harness for doc-command runs on chats without a workspace `config` row.
+    /// CodeGraff for doc-command runs on chats without a workspace `config` row.
     pub default_harness: HarnessId,
     /// When present, each opened chat joins its edge session room. `None` = fully
     /// offline operation (local snapshots only).
@@ -6629,7 +6629,7 @@ mod source_context_tests {
         let repo = dir.path().join("repo");
         std::fs::create_dir(&repo).unwrap();
         git(&repo, &["init", "-b", "feature/captured"]);
-        git(&repo, &["config", "user.name", "Harness Test"]);
+        git(&repo, &["config", "user.name", "CodeGraff Test"]);
         git(&repo, &["config", "user.email", "harness@example.com"]);
         std::fs::write(repo.join("README.md"), "capture\n").unwrap();
         git(&repo, &["add", "README.md"]);

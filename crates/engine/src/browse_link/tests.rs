@@ -6,7 +6,7 @@
 //! The fake never panics on what it receives. Anything else on the machine
 //! may connect to a loopback port (a dev-server scanner sending `HEAD /`, for
 //! one); browse answers that and carries on, and so does the fake. What
-//! Harness itself gets wrong is collected in `faults` and asserted by the
+//! CodeGraff itself gets wrong is collected in `faults` and asserted by the
 //! test.
 
 use std::collections::HashSet;
@@ -33,10 +33,10 @@ struct Seen {
     nonces: HashSet<String>,
     mcp: Vec<serde_json::Value>,
     closed: Vec<String>,
-    /// What browse would refuse from Harness: unsigned, badly signed,
+    /// What browse would refuse from CodeGraff: unsigned, badly signed,
     /// stale, replayed, or from a web page. Must stay empty.
     faults: Vec<String>,
-    /// Requests that weren't Harness's, answered as browse answers them.
+    /// Requests that weren't CodeGraff's, answered as browse answers them.
     strangers: usize,
 }
 
@@ -45,7 +45,7 @@ struct Behaviour {
     forge: Option<SigningKey>,
     /// Answer everything with a signed 401 unknown_client (revoked).
     revoked: bool,
-    /// What the user allows Harness, as `/pair/status` reports it.
+    /// What the user allows CodeGraff, as `/pair/status` reports it.
     scopes: Vec<&'static str>,
     /// The user's answer to a pairing so far: `/pair/status` before it's
     /// recorded (`pending`, `paired`, `declined`).
@@ -199,7 +199,7 @@ fn answer(
         let offers_protocol = request["protocol"]
             .as_array()
             .is_some_and(|p| p.iter().any(|v| v == wire::PROTOCOL));
-        if request["name"] != "Harness" || !offers_protocol {
+        if request["name"] != "CodeGraff" || !offers_protocol {
             seen.faults.push(format!("/pair {request}"));
             return (
                 400,
@@ -511,7 +511,7 @@ async fn the_full_flow_against_a_fake_browse() {
     .await;
     assert_eq!(
         tool_text(&body),
-        "the user didn't allow Harness to use their tabs in browse"
+        "the user didn't allow CodeGraff to use their tabs in browse"
     );
 
     // Two requests over one kept-alive connection (graff's client reuses it).
@@ -612,7 +612,7 @@ async fn the_full_flow_against_a_fake_browse() {
         body["error"]["message"]
             .as_str()
             .unwrap()
-            .contains("no longer knows Harness"),
+            .contains("no longer knows CodeGraff"),
         "{body}"
     );
     assert!(!link.status().paired);

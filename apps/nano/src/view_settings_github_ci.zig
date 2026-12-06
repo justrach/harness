@@ -327,7 +327,7 @@ pub fn page(c: *ui.Context, a: *App, k: theme.Colors) void {
         ui.spacer(c);
         if (ghost(c, k, .{ .label = "Refresh", .icon = .refresh, .bordered = true, .dim = p.phase == .loading })) load(a);
     }
-    set.subtitle(c, k, "Run GitHub Actions jobs on Codegraff sandboxes, billed per second from your Codegraff credit.", false);
+    set.subtitle(c, k, "Run GitHub Actions jobs on CodeGraff sandboxes, billed per second from your CodeGraff credit.", false);
     if (p.notice.items.len > 0) if (errorStrip(c, k, p.notice.items)) p.notice.clearRetainingCapacity();
     switch (p.phase) {
         .idle, .loading => {
@@ -349,7 +349,7 @@ pub fn page(c: *ui.Context, a: *App, k: theme.Colors) void {
                     defer cd.end();
                     const r = set.row(c, k, true, false);
                     defer r.end();
-                    quiet(c, k, "Sign in with Codegraff from the account menu to run GitHub Actions on Codegraff.", rowInner());
+                    quiet(c, k, "Sign in with CodeGraff from the account menu to run GitHub Actions on CodeGraff.", rowInner());
                 },
                 .unavailable, .coming_soon, .not_connected => |which| intro(c, a, k, rs.?, which),
                 .connected => connected(c, a, k, rs.?),
@@ -440,12 +440,12 @@ fn intro(c: *ui.Context, a: *App, k: theme.Colors, rs: *const runners.Runners, w
         else => if (p.connect_until != null) "Waiting for GitHub…" else "Connect GitHub",
     };
     const note: ?[]const u8 = switch (which) {
-        .unavailable => "GitHub CI isn't available on Codegraff yet. This page fills in once it is.",
-        .coming_soon => "GitHub CI is coming soon to your Codegraff account.",
+        .unavailable => "GitHub CI isn't available on CodeGraff yet. This page fills in once it is.",
+        .coming_soon => "GitHub CI is coming soon to your CodeGraff account.",
         else => if (p.connect_until != null)
-            "Finish installing the Codegraff app on GitHub in your browser. This page updates when you come back."
+            "Finish installing the CodeGraff GitHub app in your browser. This page updates when you come back."
         else if (url == null)
-            "Codegraff didn't send an install link. Try Refresh."
+            "CodeGraff didn't send an install link. Try Refresh."
         else
             null,
     };
@@ -461,7 +461,7 @@ fn intro(c: *ui.Context, a: *App, k: theme.Colors, rs: *const runners.Runners, w
         {
             const col = ui.div(c).column().w(w).gap(4);
             defer col.end();
-            title(c, k, "Run GitHub Actions on Codegraff", w);
+            title(c, k, "Run GitHub Actions on CodeGraff", w);
             quiet(c, k, runners.explainer, w);
             if (note) |n| {
                 const nb = ui.div(c).column().w(w).pt(4);
@@ -488,7 +488,7 @@ fn snippet(c: *ui.Context, a: *App, k: theme.Colors, inside: bool) void {
     {
         const col = ui.div(c).column().w(w).gap(6);
         defer col.end();
-        quiet(c, k, "In a workflow, run a job on Codegraff:", w);
+        quiet(c, k, "In a workflow, run a job on CodeGraff:", w);
         const code = ui.div(c).column().wFull().px(13).py(9).rounded(8).bg(k.ink(0.04)).border(k.border).borderW(1);
         defer code.end();
         var lines = std.mem.splitScalar(u8, std.mem.trimEnd(u8, runners.yaml_snippet, "\n"), '\n');
@@ -546,7 +546,7 @@ fn installation(c: *ui.Context, a: *App, k: theme.Colors, rs: *const runners.Run
     if (inst.repos.len == 0) {
         const r = set.row(c, k, false, false);
         defer r.end();
-        quiet(c, k, "No repositories yet. Choose them in the Codegraff app's settings on GitHub.", rowInner());
+        quiet(c, k, "No repositories yet. Choose them in the CodeGraff GitHub app's settings.", rowInner());
     }
     for (inst.repos) |*repo| repoRow(c, a, k, inst, repo, rs.sizes);
 }

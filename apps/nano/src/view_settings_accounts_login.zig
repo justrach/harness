@@ -440,7 +440,7 @@ fn pasteBody(c: *ui.Context, a: *App, k: theme.Colors, f: *Flow) void {
     body(c, k, if (anthropic)
         "A browser window opened. Sign in to your Anthropic Console account and pick a workspace, then paste the code Anthropic shows you below. graff will run Claude models on that workspace's API credits."
     else if (relayed)
-        "A browser window opened on this computer. Sign in to ChatGPT there; Harness catches the page it returns to and finishes the sign-in on the computer shown above, which keeps the login. If the browser instead shows a page that can't load (127.0.0.1…), copy its address and paste it below."
+        "A browser window opened on this computer. Sign in to ChatGPT there; CodeGraff catches the page it returns to and finishes the sign-in on the computer shown above, which keeps the login. If the browser instead shows a page that can't load (127.0.0.1…), copy its address and paste it below."
     else
         "A browser window opened. Sign in to the account you want to add, approve access, then paste the code Anthropic shows you below. Your current login is untouched until you switch.");
     urlLink(c, k, "Reopen the authorization page", start.url);
@@ -483,7 +483,7 @@ fn browserBody(c: *ui.Context, a: *App, k: theme.Colors, f: *Flow) void {
         "Complete sign-in in the browser on the execution device shown above. ChatGPT's local callback must finish on that desktop. Your failed turn will not be sent again automatically."
     else switch (f.harness) {
         .cursor => "Finish signing in to Cursor in your browser. This mints a harness-named API key you can revoke any time from Cursor's dashboard — it is separate from `cursor-agent login`.",
-        .graff => c.print("Finish signing in to {s} in your browser. graff saves the login itself, so nothing is copied into Harness.", .{accounts.graffProviderName(f.provider)}),
+        .graff => c.print("Finish signing in to {s} in your browser. graff saves the login itself, so nothing is copied into CodeGraff.", .{accounts.graffProviderName(f.provider)}),
         .codex => if (f.reauthenticate)
             "Finish signing in to ChatGPT in your browser. The renewed login replaces the expired Codex login on this device. Your failed turn will not be sent again automatically."
         else

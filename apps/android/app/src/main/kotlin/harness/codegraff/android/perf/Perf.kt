@@ -255,7 +255,7 @@ object Perf {
     fun report(context: Context, version: String): String = buildString {
         val f = frames.snapshot()
         val m = memory()
-        appendLine("Harness performance · Android $version · ${Build.MODEL} · API ${Build.VERSION.SDK_INT} · ${refreshHz.toInt()} Hz")
+        appendLine("CodeGraff performance · Android $version · ${Build.MODEL} · API ${Build.VERSION.SDK_INT} · ${refreshHz.toInt()} Hz")
         appendLine("Startup: ${startupMs?.let { "$it ms to first frame" } ?: "not measured this run"}")
         appendLine("Frames: ${f.frames}, slow ${f.slow} (${"%.1f".format(f.slowPercent)}%), frozen ${f.frozen}; median ${"%.1f".format(f.p50)} ms, 95th ${"%.1f".format(f.p95)} ms, worst ${"%.0f".format(f.worst)} ms")
         if (f.slowFramesBlamedOn.isNotEmpty()) {

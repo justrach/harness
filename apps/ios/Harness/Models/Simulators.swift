@@ -76,7 +76,7 @@ enum SimulatorHosts {
     static func failure(_ error: Error, deviceName: String) -> String {
         if case RelayError.rpc(let message) = error {
             if message.contains("unknown method") {
-                return "Update Harness on \(deviceName) to use its simulators from your phone."
+                return "Update CodeGraff on \(deviceName) to use its simulators from your phone."
             }
             return message
         }

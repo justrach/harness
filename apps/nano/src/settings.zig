@@ -1,5 +1,5 @@
 //! The Settings page's sections (crates/ui/src/shell.rs `SettingsSection`),
-//! and Nano's own settings file in Harness's data folder. Older Nano builds
+//! and Nano's own settings file in CodeGraff's data folder. Older Nano builds
 //! shared `ui-settings.json` with the GPUI app; the first open copies those
 //! preferences into `nano-ui-settings.json` once, so the two apps can keep
 //! different sidebar and display choices without either rewriting the other.
@@ -357,7 +357,7 @@ pub fn camel(comptime name: []const u8) []const u8 {
 /// The pin profile of a local workspace (`sidebar_pin_profile_key`).
 const pin_profile = "local";
 
-/// Nano's preferences live beside Harness's, not inside them.
+/// Nano's preferences live beside CodeGraff's, not inside them.
 const settings_file = "nano-ui-settings.json";
 /// The file older Nano builds shared with the GPUI app.
 const legacy_settings_file = "ui-settings.json";
@@ -416,7 +416,7 @@ pub const Store = struct {
         } else s.write("accent", .{ .string = "themeDefault" });
     }
 
-    /// Harness's data folder, where the settings file is.
+    /// CodeGraff's data folder, where the settings file is.
     pub fn dataDir(s: *const Store) ?[]const u8 {
         return std.fs.path.dirname(s.path orelse return null);
     }
@@ -651,7 +651,7 @@ pub const Store = struct {
         s.doc.put(a, k, v) catch {};
     }
 
-    /// The file in Harness's data folder: `HARNESS_DATA_DIR`, else
+    /// The file in CodeGraff's data folder: `HARNESS_DATA_DIR`, else
     /// `~/.harness`.
     pub fn open(gpa: Allocator, io: std.Io, env: *const std.process.Environ.Map) Store {
         if (env.get("HARNESS_DATA_DIR")) |dir| return openIn(gpa, io, dir);
@@ -665,7 +665,7 @@ pub const Store = struct {
 
     /// Opens Nano's own file in `dir`. On first run after the split, adopts
     /// the old shared document once, but starts its own grouping at the
-    /// current default instead of inheriting Harness's flat/collapsed choice.
+    /// current default instead of inheriting CodeGraff's flat/collapsed choice.
     fn openIn(gpa: Allocator, io: std.Io, dir: []const u8) Store {
         var s: Store = .{ .gpa = gpa, .io = io };
         s.path = std.fs.path.join(gpa, &.{ dir, settings_file }) catch return s;
@@ -1108,7 +1108,7 @@ pub fn merged(a: Allocator, text: []const u8, key: []const u8, value: json.Value
 
 const testing = std.testing;
 
-test "Nano keeps its own settings and starts by project without rewriting Harness's file" {
+test "Nano keeps its own settings and starts by project without rewriting CodeGraff's file" {
     const io = testing.io;
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();

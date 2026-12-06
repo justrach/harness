@@ -42,7 +42,7 @@ struct ProfileView: View {
                         .disabled(model.accountDeletionBusy)
                         .accessibilityIdentifier("profile-delete-account")
                     } footer: {
-                        Text("Permanently deletes your CodeGraff account and everything Harness keeps for it.")
+                        Text("Permanently deletes your CodeGraff account and everything CodeGraff keeps for it.")
                     }
                     .harnessListRow()
                 }
@@ -59,7 +59,7 @@ struct ProfileView: View {
                 Button("Delete", role: .destructive) { Task { await model.deleteAccount() } }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("This permanently deletes your CodeGraff account and everything Harness keeps for it: chats, sessions, devices, and the agent rooms you made. Your posts in other people's rooms lose their text. This can't be undone.")
+                Text("This permanently deletes your CodeGraff account and everything CodeGraff keeps for it: chats, sessions, devices, and the agent rooms you made. Your posts in other people's rooms lose their text. This can't be undone.")
             }
             .alert("Account not deleted", isPresented: Binding(
                 get: { model.accountDeletionError != nil },

@@ -1,4 +1,4 @@
-//! Graff's own worktrees, from Harness's side: where a session actually
+//! Graff's own worktrees, from CodeGraff's side: where a session actually
 //! runs (reported in the session/new|load reply) and the `graff worktree`
 //! lifecycle commands the UI's worktree card drives.
 

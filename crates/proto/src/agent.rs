@@ -25,7 +25,7 @@ pub enum HarnessId {
     /// google's antigravity agent over acp (`agy_acp_server`, installed from
     /// its pinned release archive).
     Antigravity,
-    /// Exo (exoharness/exo), driven over ACP through Harness's own bridge
+    /// Exo (exoharness/exo), driven over ACP through CodeGraff's own bridge
     /// (`harness exo-acp`) onto Exo's agent-cli socket.
     Exo,
     /// Test harness; never shown in production pickers.
@@ -351,14 +351,14 @@ pub struct RunRequest {
     pub harness: Option<HarnessId>,
     pub model: Option<String>,
     pub reasoning: Option<ReasoningLevel>,
-    /// Harness-specific option selections (option id -> choice id), JSON round-tripped.
+    /// CodeGraff-specific option selections (option id -> choice id), JSON round-tripped.
     #[serde(default)]
     pub model_options: serde_json::Map<String, serde_json::Value>,
     pub cwd: String,
     pub sandbox: SandboxLevel,
     #[serde(default)]
     pub auto_approve: bool,
-    /// Harness-native session id to resume, if any.
+    /// CodeGraff-native session id to resume, if any.
     pub resume: Option<String>,
     /// Absolute paths of image attachments already staged on the run device
     /// (composer uploads: UploadChunk/UploadCommit → durable path). The same
@@ -732,7 +732,7 @@ pub enum AgentEvent {
         #[serde(default)]
         tools: Vec<String>,
         cwd: String,
-        /// Harness-native session id (used for resume).
+        /// CodeGraff-native session id (used for resume).
         session_id: String,
         assistant_message_id: String,
     },

@@ -21,7 +21,7 @@ final class ContentPlaneTests: XCTestCase {
 
     func testLightThemesLayTheDesktopsWhiteOverThePage() {
         XCTAssertEqual(Theme.contentPlaneLift(dark: false), 0.55)
-        // Codegraff Light's page, 55% white over it.
+        // CodeGraff Light's page, 55% white over it.
         let lifted = Theme.liftedPage(hex("#faf8f3"), dark: false)
         XCTAssertEqual(lifted.red, (250.0 / 255) * 0.45 + 0.55, accuracy: 1e-9)
         XCTAssertEqual(lifted.green, (248.0 / 255) * 0.45 + 0.55, accuracy: 1e-9)

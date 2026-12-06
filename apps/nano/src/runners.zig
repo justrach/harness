@@ -78,7 +78,7 @@ pub const connect_watch_s: f64 = 5 * 60;
 pub const yaml_snippet = "jobs:\n  build:\n    runs-on: codegraff\n    steps:\n      - uses: actions/checkout@v4\n";
 
 /// The not-connected explanation.
-pub const explainer = "Jobs with runs-on: codegraff run in a fresh Codegraff sandbox per job, billed per second from your Codegraff credit. Pull requests from forks run in a smaller, isolated tier. For public repositories, require approval for workflows from outside contributors.";
+pub const explainer = "Jobs with runs-on: codegraff run in a fresh CodeGraff sandbox per job, billed per second from your CodeGraff credit. Pull requests from forks run in a smaller, isolated tier. For public repositories, require approval for workflows from outside contributors.";
 
 // Reading the answer. Tolerant of fields added later; everything kept is
 // copied into `ar`.

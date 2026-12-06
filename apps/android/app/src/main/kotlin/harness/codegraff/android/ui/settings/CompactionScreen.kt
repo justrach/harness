@@ -67,7 +67,7 @@ internal fun CompactionContent(
         val name = workspace.deviceName(deviceId)
         val message = error.message.orEmpty()
         return if (message.contains("unknown method", ignoreCase = true)) {
-            CompactionState.Failed("Update Harness on $name to change this from your phone.")
+            CompactionState.Failed("Update CodeGraff on $name to change this from your phone.")
         } else {
             CompactionState.Failed("Couldn't reach $name: ${message.ifEmpty { "no answer" }}")
         }
@@ -81,7 +81,7 @@ internal fun CompactionContent(
 
     SheetBody {
         if (hosts.isEmpty()) {
-            Text("Graff runs on your computers. Open Harness on one and sign in.", style = sans(15f), color = p.textMuted)
+            Text("Graff runs on your computers. Open CodeGraff on one and sign in.", style = sans(15f), color = p.textMuted)
             return@SheetBody
         }
         if (hosts.size > 1) {

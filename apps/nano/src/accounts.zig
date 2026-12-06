@@ -860,7 +860,7 @@ test "the visit's first load forces the usage probe; Switch and Forget don't" {
     try testing.expect(!forceUsage(.post_action));
 }
 
-test "usage thresholds match Harness" {
+test "usage thresholds match CodeGraff" {
     try testing.expectEqual(Level.normal, usageLevel(0));
     try testing.expectEqual(Level.normal, usageLevel(0.79));
     try testing.expectEqual(Level.warn, usageLevel(0.80));

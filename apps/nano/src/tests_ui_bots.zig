@@ -134,7 +134,7 @@ test "a launch after a night opens on the catch-up, and each item has its own wa
     try testing.expect(h.t.hasText("While you were away"));
     // Why nothing ran, in the place the person is looking.
     try testing.expect(h.t.containsText("Nothing was checking routines from 22:41 to 08:06."));
-    try testing.expect(h.t.containsText("Routines run only while Harness is open."));
+    try testing.expect(h.t.containsText("Routines run only while CodeGraff is open."));
     for ([_][]const u8{ "Needs you", "Failed · 06:05", "Done · 07:10", "Did not run" }) |label| try testing.expect(h.t.hasText(label));
     try testing.expect(h.t.hasText("deps · atlas"));
     try testing.expect(h.t.containsText("Draft the release notes · due 04:10. It did not start."));
@@ -206,7 +206,7 @@ test "a bot's page: its routines, its memory, and a message that starts its chat
     try testing.expect(h.t.containsText("Every 6 hours · Draft the release notes"));
     try testing.expect(h.t.containsText("r1 · Next in 1h 52m · 11 runs"));
     try testing.expect(h.t.hasText("Due 04:10 · did not run"));
-    try testing.expect(h.t.containsText("Routines run only while Harness is open. Last checked 08:06."));
+    try testing.expect(h.t.containsText("Routines run only while CodeGraff is open. Last checked 08:06."));
     try testing.expect(h.t.hasText("No marketing adjectives."));
     // Shared, and edited on the main bot only.
     try testing.expect(h.t.hasText("Alex. Pacific time."));

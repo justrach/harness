@@ -1,5 +1,5 @@
 // Segmented companion sheet for a session: Subagents, Side Chats, and Live Host Terminals.
-// Follows Harness's SheetUI grouped-card design language and Theme tokens.
+// Follows CodeGraff's SheetUI grouped-card design language and Theme tokens.
 
 import SwiftUI
 

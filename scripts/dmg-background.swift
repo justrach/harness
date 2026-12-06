@@ -50,11 +50,11 @@ func render(scale: Int, filename: String) throws {
     let coral = color(0xd45a43)
     label("CODEGRAFF", x: 220, y: 365, width: 220,
           size: 10, weight: .bold, ink: coral)
-    label("Install Harness", x: 160, y: 324, width: 340,
+    label("Install CodeGraff", x: 160, y: 324, width: 340,
           size: 26, weight: .semibold, ink: ink)
-    label("Drag Harness into Applications", x: 145, y: 297, width: 370,
+    label("Drag CodeGraff into Applications", x: 145, y: 297, width: 370,
           size: 13, weight: .regular, ink: muted)
-    label("Then open Harness from Applications.", x: 135, y: 22, width: 390,
+    label("Then open CodeGraff from Applications.", x: 135, y: 22, width: 390,
           size: 12, weight: .regular, ink: muted)
     NSGraphicsContext.restoreGraphicsState()
 

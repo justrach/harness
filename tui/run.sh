@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run the Codex TUI on Harness's agents: start the bridge, run the TUI, stop the bridge.
+# Run the Codex TUI on CodeGraff's agents: start the bridge, run the TUI, stop the bridge.
 #
 #   tui/run.sh [codex-tui flags…]
 #

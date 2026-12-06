@@ -40,7 +40,7 @@ test "Markdown: a heading's #s punctuation and its text the heading's; list mark
     try expectKind(null, &src, "md", 0, " ");
     try expectKind(.punctuation, &src, "md", 1, "-");
     try expectKind(null, &src, "md", 1, "Nested lists");
-    // The colors GPUI paints them in (Codegraff Dark): muted #s, an
+    // The colors GPUI paints them in (CodeGraff Dark): muted #s, an
     // indigo heading.
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();

@@ -32,7 +32,7 @@ struct UsageView: View {
         List {
             if hosts.isEmpty {
                 ContentUnavailableView("No computers yet", systemImage: "desktopcomputer",
-                    description: Text("Usage comes from the computers that run your agents. Open Harness on one and sign in."))
+                    description: Text("Usage comes from the computers that run your agents. Open CodeGraff on one and sign in."))
             } else {
                 if hosts.count > 1 {
                     Section {

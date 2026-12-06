@@ -1,4 +1,4 @@
-//! Embed Harness's 8 shared Ensō strokes and 20 Japanese member-card scenes
+//! Embed CodeGraff's 8 shared Ensō strokes and 20 Japanese member-card scenes
 //! (`assets/cards/manifest.json`) as a Zig module (`card_scenes_data`) without
 //! runtime JSON parsing.
 const std = @import("std");

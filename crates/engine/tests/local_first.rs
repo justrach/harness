@@ -45,7 +45,7 @@ async fn rejecting_edge() -> (String, Arc<AtomicUsize>, tokio::task::JoinHandle<
             tokio::spawn(async move {
                 let mut request = [0u8; 4096];
                 let read = stream.read(&mut request).await.unwrap_or(0);
-                // A Harness app running on this machine with this repo open
+                // A CodeGraff app running on this machine with this repo open
                 // probes the test's listener for local previews (`HEAD /`,
                 // every 2s): that is not traffic from the engine under test.
                 if !request[..read].starts_with(b"HEAD / ") {

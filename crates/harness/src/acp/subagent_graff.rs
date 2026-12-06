@@ -1,7 +1,7 @@
 //! Draft ACP subagent sessions exposed by Graff.
 //!
 //! The parent announces a child with `subagent_update`; later ordinary ACP
-//! updates carry the child's session ID. Harness keeps its existing subagent
+//! updates carry the child's session ID. CodeGraff keeps its existing subagent
 //! document model by creating one parent Agent chip for each announcement and
 //! routing child updates to that chip. A child ID is never used as a user-facing
 //! session to prompt or resume.

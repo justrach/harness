@@ -429,8 +429,8 @@ fn notifications(c: *ui.Context, a: *App, k: theme.Colors) void {
         switchRow(c, a, k, .sound_attention_enabled, .@"danger-triangle", "Errors and disconnections", "Play a sound when a run fails or the connection remains unavailable.", false, sound);
         // Its own switch, not under Session sounds (`attach_sound_enabled`).
         switchRow(c, a, k, .attach_sound_enabled, .paperclip, "Attaching files", "Play a soft sound when you paste, drop or pick a file or image.", false, true);
-        switchRow(c, a, k, .notifications_enabled, .bell, "Desktop notifications", "Show a system banner on the same events, so pings reach you while Harness is in the background.", false, true);
-        switchRow(c, a, k, .notifications_background_only, .monitor, "Only when in the background", "Skip the banner while a Harness window is focused.", false, desktop);
+        switchRow(c, a, k, .notifications_enabled, .bell, "Desktop notifications", "Show a system banner on the same events, so pings reach you while CodeGraff is in the background.", false, true);
+        switchRow(c, a, k, .notifications_background_only, .monitor, "Only when in the background", "Skip the banner while a CodeGraff window is focused.", false, desktop);
     }
     fieldLabel(c, k, "Privacy");
     const cd = card(c, k);
@@ -444,11 +444,11 @@ fn browsing(c: *ui.Context, a: *App, k: theme.Colors) void {
     {
         const cd = card(c, k);
         defer cd.end();
-        switchRow(c, a, k, .open_github_links_in_harness, .@"pull-request", "Open GitHub links in Harness", "Show pull requests and issues in the native GitHub panel beside your chat. Turn off to use your default browser.", true, true);
+        switchRow(c, a, k, .open_github_links_in_harness, .@"pull-request", "Open GitHub links in CodeGraff", "Show pull requests and issues in the native GitHub panel beside your chat. Turn off to use your default browser.", true, true);
     }
     space(c, 20);
     fieldLabel(c, k, "You stay in control");
-    subtitle(c, k, "Right-click a link for Open in Harness or Open in browser, regardless of this preference. Open on GitHub always uses your browser. Other websites keep their existing behavior.", true);
+    subtitle(c, k, "Right-click a link for Open in CodeGraff or Open in browser, regardless of this preference. Open on GitHub always uses your browser. Other websites keep their existing behavior.", true);
     space(c, 16);
     fieldLabel(c, k, "Repository access");
     subtitle(c, k, "Native GitHub browsing uses the session host's signed-in gh installation and repository permissions. Opening a PR does not switch your branch or change working files.", true);

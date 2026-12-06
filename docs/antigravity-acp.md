@@ -1,6 +1,6 @@
 # Antigravity over ACP
 
-Harness uses Antigravity's native `agy acp` entry point when the `agy` CLI is installed. The existing Antigravity agent identity, chats, model picker, sign-in and permission handling are retained; this is not a second provider.
+CodeGraff uses Antigravity's native `agy acp` entry point when the `agy` CLI is installed. The existing Antigravity agent identity, chats, model picker, sign-in and permission handling are retained; this is not a second provider.
 
 ## Setup and resolution
 
@@ -10,7 +10,7 @@ Harness uses Antigravity's native `agy acp` entry point when the `agy` CLI is in
 
 Explicit `ANTIGRAVITY_ACP_EXECUTABLE` overrides take precedence. Point it to the executable, not a command string. Native executables named `agy` / `agy.exe` receive the `acp` subcommand. Custom legacy ACP servers receive the existing server arguments. Without an override, native `agy` takes precedence over a legacy `agy_acp_server` on PATH or a previously installed managed archive. Detection does not log in, start a session, or download an adapter.
 
-Settings' Install action remains available for the pinned legacy ACP archive on supported platforms. Existing legacy installations and custom server overrides continue working. Harness does not automatically install a replacement CLI or enable permission-skipping flags.
+Settings' Install action remains available for the pinned legacy ACP archive on supported platforms. Existing legacy installations and custom server overrides continue working. CodeGraff does not automatically install a replacement CLI or enable permission-skipping flags.
 
 ## Update checklist
 

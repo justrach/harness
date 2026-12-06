@@ -15,7 +15,7 @@
 //!   dir; access tokens are cached with dual-clock expiry (monotonic AND wall, whichever
 //!   aged more — see [`AccessEntry`]) and refreshed on demand plus by a background loop,
 //!   so the device-room relay and room clients always dial with a live `?token=`, even
-//!   on the first redial after a laptop wakes from sleep. A CodeGraff account gets a personal Harness workspace; `SelectOrg`
+//!   on the first redial after a laptop wakes from sleep. A CodeGraff account gets a personal CodeGraff workspace; `SelectOrg`
 //!   scopes refresh to that workspace.
 
 use std::collections::HashMap;
@@ -538,7 +538,7 @@ impl Auth {
             .timeout(HTTP_TIMEOUT)
             .redirect(reqwest::redirect::Policy::none())
             .build()
-            .expect("construct Harness auth HTTP client");
+            .expect("construct CodeGraff auth HTTP client");
         Self {
             inner: Arc::new(AuthInner {
                 config,
@@ -798,7 +798,7 @@ impl Auth {
             return Ok(());
         }
         for (name, raw) in [
-            ("Harness edge", self.inner.config.edge_url.as_str()),
+            ("CodeGraff edge", self.inner.config.edge_url.as_str()),
             (
                 "CodeGraff OAuth",
                 self.inner.config.codegraff_api_base.as_str(),
@@ -1091,7 +1091,7 @@ impl Auth {
         let sign_in = lock(&self.inner.sign_in);
         if sign_in.generation != generation {
             return Err(EngineError::Other(
-                "sign-in was canceled — start again from Harness".into(),
+                "sign-in was canceled — start again from CodeGraff".into(),
             ));
         }
         let org_id = jwt_claims(&result.access_token).and_then(|c| c.org_id);
@@ -1457,7 +1457,7 @@ impl Auth {
         Ok(port)
     }
 
-    /// Best-effort refresh of Harness member card fields (`GET /auth/me`).
+    /// Best-effort refresh of CodeGraff member card fields (`GET /auth/me`).
     /// Failures or 404s never revoke or disrupt the live auth session.
     pub async fn refresh_member_profile(&self) -> Result<(), EngineError> {
         if self.inner.codegraff.is_none() {
@@ -1680,7 +1680,7 @@ async fn handle_loopback_conn(
         let invalid_callback = || {
             (
                 "400 Bad Request",
-                page("Invalid or expired sign-in link. Start again from Harness."),
+                page("Invalid or expired sign-in link. Start again from CodeGraff."),
             )
         };
         match (code, state) {
@@ -1689,14 +1689,14 @@ async fn handle_loopback_conn(
                     Ok(result) => match auth.finish_sign_in(result, generation) {
                         Ok(()) => (
                             "200 OK",
-                            page("Signed in. You can close this tab and return to Harness."),
+                            page("Signed in. You can close this tab and return to CodeGraff."),
                         ),
                         Err(err) => {
                             tracing::info!(error = %err, "auth: discarded canceled callback exchange");
                             (
                                 "409 Conflict",
                                 page(
-                                    "This sign-in was canceled. Start again from Harness if you still want to enable sync.",
+                                    "This sign-in was canceled. Start again from CodeGraff if you still want to enable sync.",
                                 ),
                             )
                         }
@@ -1705,7 +1705,7 @@ async fn handle_loopback_conn(
                         tracing::warn!(error = %err, "auth: loopback code exchange failed");
                         (
                             "502 Bad Gateway",
-                            page("Sign-in failed during token exchange — check the Harness logs."),
+                            page("Sign-in failed during token exchange — check the CodeGraff logs."),
                         )
                     }
                 },

@@ -204,7 +204,7 @@ test "github links explicit internal action overrides preference off" {
     defer h.deinit();
     h.a.settings.set(.open_github_links_in_harness, false);
     try clickPull(&h, true);
-    try h.t.clickText("Open in Harness");
+    try h.t.clickText("Open in CodeGraff");
     h.t.settle(0.2);
     try nativeOnly(&h);
     try request(&h, "pull", 42);

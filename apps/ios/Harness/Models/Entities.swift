@@ -67,7 +67,7 @@ struct ChatConfig: Hashable, Codable {
     var harness: String
     var model: String?
     var reasoning: String?
-    /// Harness-specific option picks (option id → choice id, proto
+    /// CodeGraff-specific option picks (option id → choice id, proto
     /// `ChatConfig.model_options`). Round-tripped so a mobile config edit
     /// never clobbers options the desktop pickers set — `setChatConfig`
     /// rewrites the whole `config` field under per-field LWW.
@@ -500,7 +500,7 @@ struct WorktreeSpec: Codable, Hashable {
 /// kebab-case ("claude-code").
 struct RunRequest: Codable {
     var prompt: String
-    /// Harness id ("claude-code") picked at send time; rides the command so
+    /// CodeGraff id ("claude-code") picked at send time; rides the command so
     /// the host's claim-on-first-command records it even when the chat row is
     /// still syncing.
     var harness: String?

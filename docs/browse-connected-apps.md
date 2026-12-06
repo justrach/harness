@@ -1,6 +1,6 @@
-# browse as Harness's browser
+# browse as CodeGraff's browser
 
-Agents Harness runs can use [browse](https://github.com/justrach/browse) with
+Agents CodeGraff runs can use [browse](https://github.com/justrach/browse) with
 the user's own sign-ins, through browse's Connected apps (protocol
 `v1-p256-sig`, browse `docs/connected-apps.md`, justrach/browse#4). The code
 is `crates/engine/src/browse_link/`; the Settings card is
@@ -9,9 +9,9 @@ is `crates/engine/src/browse_link/`; the Settings card is
 ## How it works
 
 - **Pairing.** With browse running and Settings › Agent › Connected apps on,
-  Connect sends Harness's public key to browse's `/pair`. Both apps show the
-  same six digits; the user confirms in browse and picks what Harness may do.
-  Harness pins browse's key. The private key is a login Keychain item on macOS
+  Connect sends CodeGraff's public key to browse's `/pair`. Both apps show the
+  same six digits; the user confirms in browse and picks what CodeGraff may do.
+  CodeGraff pins browse's key. The private key is a login Keychain item on macOS
   (never a file), one per data directory; the pairing record
   (`browse-link.json`) holds no secret.
 - **Runs.** Each run of an agent that takes HTTP MCP servers (graff, and ACP
@@ -57,5 +57,5 @@ HARNESS_BROWSE_LIVE_WORLD=harness \
 
 The live test pairs (approving with browse's `bench ... ui connect yes`),
 opens and reads a page through the relay, checks a refused scope, and closes
-the run's pages. To point a whole Harness build at a test world, set
+the run's pages. To point a whole CodeGraff build at a test world, set
 `HARNESS_BROWSE_CONNECT` to that world's `Agent/connect.json`.

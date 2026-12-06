@@ -576,7 +576,7 @@ fn forget_device_tombstones_the_row_and_a_later_boot_brings_it_back() {
     assert!(!ws.forget_device("dev-b").unwrap(), "already gone");
     assert!(!ws.forget_device("nope").unwrap());
 
-    // The device starts Harness again: its boot upsert is newer than the tombstone.
+    // The device starts CodeGraff again: its boot upsert is newer than the tombstone.
     ws.upsert_device(&device("dev-b", "cloud sandbox")).unwrap();
     assert_eq!(
         ws.read_devices().unwrap().len(),

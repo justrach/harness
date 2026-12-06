@@ -1217,7 +1217,7 @@ async fn a_quit_with_background_work_running_tells_the_agent_on_the_next_boot() 
         .iter()
         .find(|r| r.prompt.contains("background work"))
         .unwrap_or_else(|| panic!("the agent was not told about its stopped work: {dispatched:?}"));
-    assert!(note.prompt.contains("Harness restarted"), "{}", note.prompt);
+    assert!(note.prompt.contains("CodeGraff restarted"), "{}", note.prompt);
     assert_eq!(note.resume.as_deref(), Some("hs-before-quit"));
 }
 
@@ -1250,7 +1250,7 @@ async fn a_quit_while_idle_with_nothing_running_resumes_nothing() {
 struct ResolvesCwd<H>(H);
 
 #[async_trait]
-impl<H: Harness> Harness for ResolvesCwd<H> {
+impl<H: Harness> CodeGraff for ResolvesCwd<H> {
     fn id(&self) -> HarnessId {
         self.0.id()
     }

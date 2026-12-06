@@ -99,7 +99,7 @@ const Probe = struct {
     }
 };
 
-test "hidden macOS window uses Harness's native material and restores an opaque layer" {
+test "hidden macOS window uses CodeGraff's native material and restores an opaque layer" {
     if (builtin.os.tag != .macos) return error.SkipZigTest;
     const objc = nanoui.objc;
     const pool = objc.Pool.push();

@@ -59,7 +59,7 @@ impl PeerSend for GraffCli {
     async fn send(&self, from: &str, to: &str, text: &str) -> anyhow::Result<String> {
         let program = graff_executable();
         let run = async {
-            // --anyway: replies to Harness peer mail come back through
+            // --anyway: replies to CodeGraff peer mail come back through
             // send_message, never this sender's graff inbox, so there is no
             // unread graff mail for the send to wait on.
             let mut child = tokio::process::Command::new(&program)
@@ -99,7 +99,7 @@ impl PeerSend for GraffCli {
     }
 }
 
-/// `GRAFF_EXECUTABLE`, else the managed `~/.harness/bin/graff` Harness runs
+/// `GRAFF_EXECUTABLE`, else the managed `~/.harness/bin/graff` CodeGraff runs
 /// chats with, else `graff` on PATH.
 pub(super) fn graff_executable() -> PathBuf {
     if let Some(path) = std::env::var_os("GRAFF_EXECUTABLE").filter(|p| !p.is_empty()) {

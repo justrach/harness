@@ -39,7 +39,7 @@ struct SessionActivityAttributes: ActivityAttributes, Hashable {
     var device: String
     /// Index into the project tint palette (`Theme.projectTint`).
     var projectTint: Int?
-    /// Harness id ("claude-code", "codex", …) for the brand mark.
+    /// CodeGraff id ("claude-code", "codex", …) for the brand mark.
     var harness: String
 
     /// Tapping the activity opens the session.

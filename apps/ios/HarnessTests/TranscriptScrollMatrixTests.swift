@@ -153,7 +153,7 @@ final class TranscriptScrollMatrixTests: XCTestCase {
                                userId: "test", orgId: "test", deviceId: "test", deviceName: "Test")
         let store = SessionStore(chatId: UUID().uuidString, config: config, offline: true)
         store.setEntries(BenchRunner.syntheticEntries(turns: corpus.historyTurns))
-        harness = Harness(store: store)
+        harness = CodeGraff(store: store)
         harness.useEditor = useEditor
         let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first!
         window = UIWindow(windowScene: scene)

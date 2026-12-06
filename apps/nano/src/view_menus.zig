@@ -181,12 +181,12 @@ fn accountMenu(c: *ui.Context, a: *App, k: theme.Colors, r: ui.Rect) void {
         kit.ellipsisText(c, m.identity, .{ .size = 11, .line_height = 11 * phi, .color = k.muted }, w - 2 * card_inset - 16 - 2);
     }
     switch (m.codegraff) {
-        .account => |who| if (menuRow(c, k, .global, k.accent, c.print("Codegraff · {s}", .{who}), 1)) {
+        .account => |who| if (menuRow(c, k, .global, k.accent, c.print("CodeGraff · {s}", .{who}), 1)) {
             a.settings.setSection(.agents);
             @import("view_settings.zig").open(a);
         },
         .pending => if (menuRow(c, k, .global, k.muted, "Waiting for browser… (click to reopen)", 0.7)) account.signIn(a),
-        .sign_in => if (menuRow(c, k, .global, k.muted, "Sign in with Codegraff", 1)) account.signIn(a),
+        .sign_in => if (menuRow(c, k, .global, k.muted, "Sign in with CodeGraff", 1)) account.signIn(a),
     }
     separator(c, a, w);
     if (m.action) |act| {

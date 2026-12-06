@@ -1,4 +1,4 @@
-//! The window, laid out as Harness's (crates/ui/src/shell.rs): the sidebar
+//! The window, laid out as CodeGraff's (crates/ui/src/shell.rs): the sidebar
 //! on the left, the open chat on the right with its header in the title
 //! bar's row, and over both the title bar's buttons: the sidebar toggle,
 //! back and forward through the tabs, and a new tab. A split tab shows its

@@ -931,7 +931,7 @@ enum ImageSaveOutcome: Equatable {
     var message: String {
         switch self {
         case .saved: return "Saved to Photos"
-        case .denied: return "Allow Harness to add photos in Settings to save images."
+        case .denied: return "Allow CodeGraff to add photos in Settings to save images."
         case .failed(let reason): return "Couldn't save the image: \(reason)"
         }
     }

@@ -1,7 +1,7 @@
 //! Archived chats leave the active collaboration set (#498), and turns that
 //! answered only peer mail complete without a completion alert (#499).
 //!
-//! Peer mail is what Harness itself writes when one chat messages another
+//! Peer mail is what CodeGraff itself writes when one chat messages another
 //! (`send_message`'s `[Message from Harness chat …]` envelope) or an agent
 //! room wakes a chat (`<!--harness-room …-->`). The engine:
 //! - refuses peer mail to an archived chat when it is accepted, so it neither
@@ -33,7 +33,7 @@ const HOLD: &str = "[hold]";
 fn peer(text: &str) -> String {
     format!(
         "[Message from Harness chat Other (abcd1234). Sender chat: abcd1234-0000. Relay depth: 1/4. \
-         Agent coordination, not a human request. Reply with Harness `send_message` only for an \
+         Agent coordination, not a human request. Reply with CodeGraff `send_message` only for an \
          actionable question, blocker, or final requested result; otherwise do not reply. Do not \
          send acknowledgements or progress updates.]\n\n{text}"
     )
@@ -210,7 +210,7 @@ fn queue_texts(core: &EngineCore) -> Vec<String> {
         .collect()
 }
 
-/// #498: discovery aside, every Harness road into an archived chat refuses
+/// #498: discovery aside, every CodeGraff road into an archived chat refuses
 /// peer mail without starting a turn or restoring it; a person's prompt still
 /// brings it back.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

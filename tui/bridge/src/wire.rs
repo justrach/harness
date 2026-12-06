@@ -77,7 +77,7 @@ pub struct ThreadState {
     pub cwd: String,
     pub harness: HarnessId,
     pub model: Option<String>,
-    /// Harness-native session id, learned from the first turn, for resume.
+    /// CodeGraff-native session id, learned from the first turn, for resume.
     pub resume: Option<String>,
     /// Cancels the turn currently running on this thread.
     pub interrupt: Option<CancellationToken>,
@@ -125,7 +125,7 @@ pub struct Conn {
     pub registry: Arc<HarnessRegistry>,
     pub sessions: crate::session_store::SessionStore,
     pub threads: Mutex<HashMap<String, ThreadState>>,
-    /// The Harness engine this TUI shares chats with, when one is running.
+    /// The CodeGraff engine this TUI shares chats with, when one is running.
     /// `None` runs agents in this process (standalone mode).
     pub engine: Option<Arc<crate::engine::Engine>>,
     /// Engine-mode chat mirrors, one per thread the TUI has open.

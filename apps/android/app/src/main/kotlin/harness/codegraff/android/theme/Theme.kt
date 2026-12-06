@@ -200,7 +200,7 @@ private fun harnessTypography(): Typography {
 }
 
 /**
- * Maps the Harness palette onto every Material 3 color role so stock components
+ * Maps the CodeGraff palette onto every Material 3 color role so stock components
  * (bottom sheets, switches, text fields, menus) paint correctly with no
  * per-component overrides.
  */

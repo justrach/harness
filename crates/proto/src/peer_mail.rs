@@ -1,9 +1,9 @@
 //! Prompts that reached a chat through agent coordination rather than from
-//! its own composer: a Harness `send_message` from another chat (the
+//! its own composer: a CodeGraff `send_message` from another chat (the
 //! `[Message from Harness chat …]` envelope) or an agent-room delivery
 //! (the `<!--harness-room …-->` tag, see [`crate::room_delivery`]).
 //!
-//! Both envelopes are written by Harness itself, so recognizing them needs no
+//! Both envelopes are written by CodeGraff itself, so recognizing them needs no
 //! sender cooperation. Recognition is not authentication: a person can type
 //! an envelope by hand, and the only effect is that their own prompt is
 //! treated as peer mail (it stays silent and cannot wake an archived chat).
@@ -17,7 +17,7 @@
 
 const DIRECT_PREFIX: &str = "[Message from Harness chat ";
 
-/// The `(sender, body)` of a Harness cross-chat `send_message` envelope, in
+/// The `(sender, body)` of a CodeGraff cross-chat `send_message` envelope, in
 /// either deployed format. `None` for anything else, including an envelope
 /// quoted after other text.
 pub fn direct_message(text: &str) -> Option<(&str, &str)> {

@@ -303,7 +303,7 @@ private struct AwayView: View {
                 Text("Your iPhone isn't nearby")
                     .font(WatchTheme.sans(16, .semibold))
                     .foregroundStyle(WatchTheme.text)
-                Text("Harness on your iPhone writes the recording out and sends it to \(store.targetTitle) when they reconnect.")
+                Text("CodeGraff on your iPhone writes the recording out and sends it to \(store.targetTitle) when they reconnect.")
                     .font(WatchTheme.sans(13))
                     .foregroundStyle(WatchTheme.muted)
                     .multilineTextAlignment(.center)

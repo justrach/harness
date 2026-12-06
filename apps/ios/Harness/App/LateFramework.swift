@@ -3,7 +3,7 @@
 // Linking PhotosUI or AuthenticationServices makes dyld load 660 more system
 // images before main (CarPlay, HealthKit, MapKit, ...), for two screens most
 // launches never open. An empty app's first frame went from 318 ms to 1,419 ms in
-// the simulator with either one linked, and Harness's own took 1,675 ms.
+// the simulator with either one linked, and CodeGraff's own took 1,675 ms.
 // LaunchLinkageTests fails if the app links them again, so neither may be imported
 // here: their classes are reached through the Objective-C runtime, each described
 // by a small @objc protocol the compiler can check calls against.

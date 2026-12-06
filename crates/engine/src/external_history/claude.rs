@@ -205,7 +205,7 @@ fn result_text(content: &Value) -> Option<String> {
     }
 }
 
-/// Claude Code's tool names, mapped to Harness's. Arguments other than the one
+/// Claude Code's tool names, mapped to CodeGraff's. Arguments other than the one
 /// that names the target are not kept.
 pub(super) fn tool_call(name: &str, input: &Value) -> ToolCall {
     let s = |key: &str| input[key].as_str().map(str::to_owned);

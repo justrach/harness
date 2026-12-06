@@ -476,7 +476,7 @@ async fn the_chats_own_branch_rename_does_not_ask() {
     let chat = core.workspace.chat(CHAT).unwrap().unwrap();
     assert_eq!(chat.branch.as_deref(), Some("feature/renamed"));
 
-    // A rename the chat did not run, from outside Harness, gets the note.
+    // A rename the chat did not run, from outside CodeGraff, gets the note.
     git(&repo, &["branch", "-m", "outside"]);
     send(&core, "m4", "fourth", &cwd);
     assert_agent_told(

@@ -5,7 +5,7 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>Harness Dev</string>
+    <string>CodeGraff Dev</string>
     <key>CFBundleExecutable</key>
     <string>harness</string>
     <key>CFBundleIconFile</key>
@@ -15,13 +15,13 @@
          signature. Sharing the id with the Developer ID release meant a
          Screen Recording grant made for this Apple Development build silently
          denied the installed app (and vice versa) while Settings showed a
-         single "Harness" row switched on. -->
+         single "CodeGraff" row switched on. -->
     <key>CFBundleIdentifier</key>
     <string>harness.codegraff.app.dev</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>Harness Dev</string>
+    <string>CodeGraff Dev</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -55,9 +55,9 @@
         <string>__IPC_PORT__</string>
     </dict>
     <!-- The composer's mic: dictation hears the microphone through Codex's
-         voice helper, which macOS attributes to Harness. -->
+         voice helper, which macOS attributes to CodeGraff. -->
     <key>NSMicrophoneUsageDescription</key>
-    <string>Harness uses the microphone to type what you dictate into the composer.</string>
+    <string>CodeGraff uses the microphone to type what you dictate into the composer.</string>
     <!-- macOS 26 attaches one-time-code AutoFill (a SafariPlatformSupport
          helper process) to every text input unless the app opts out. -->
     <key>NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac</key>

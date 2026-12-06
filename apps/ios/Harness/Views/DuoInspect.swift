@@ -947,6 +947,6 @@ struct DemoInspectSource: InspectDetailSource {
 
     func projectFiles() -> [String]? {
         ["crates/ui/src/shell/mod.rs", "crates/ui/src/shell/composer.rs", "crates/ui/src/markdown/mod.rs",
-         "Harness/Transcript/TranscriptView.swift", "Cargo.toml"]
+         "CodeGraff/Transcript/TranscriptView.swift", "Cargo.toml"]
     }
 }

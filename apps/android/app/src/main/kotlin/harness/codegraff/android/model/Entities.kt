@@ -36,7 +36,7 @@ data class ChatConfig(
     val harness: String,
     val model: String? = null,
     val reasoning: String? = null,
-    /** Harness-specific option picks (option id to choice id), round-tripped so a mobile edit never clobbers desktop picks. */
+    /** CodeGraff-specific option picks (option id to choice id), round-tripped so a mobile edit never clobbers desktop picks. */
     val modelOptions: Map<String, String> = emptyMap(),
     val sandbox: String? = null,
     /** A plain chat (proto `ChatConfig.chat_mode`): no project, graff on the auto tiers only. */

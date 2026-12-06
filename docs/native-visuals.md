@@ -1,10 +1,10 @@
-# Native visuals — interactive output in Harness desktop
+# Native visuals — interactive output in CodeGraff desktop
 
 ## Product direction
 
-**Harness is the workspace where agents turn an answer into something you can use.**
+**CodeGraff is the workspace where agents turn an answer into something you can use.**
 
-The first step is interactive output inside a conversation: explore a scenario, compare alternatives, and adjust assumptions without asking the model to rewrite a paragraph for every change. Graff supplies the reasoning and tools; Harness supplies a consistent, native interface across agents.
+The first step is interactive output inside a conversation: explore a scenario, compare alternatives, and adjust assumptions without asking the model to rewrite a paragraph for every change. Graff supplies the reasoning and tools; CodeGraff supplies a consistent, native interface across agents.
 
 Lead with a concrete job rather than “AI-generated UI”: “Compare three rollout plans, adjust the expected traffic, and see the capacity trade-off.” A useful demo starts with a question, produces a small interactive model, changes one assumption, then explains the decision. It should distinguish synthetic examples from measured results.
 
@@ -14,15 +14,15 @@ This is complementary to building real products. Project previews, browser inspe
 
 This implementation is deliberately small and independently implemented, inspired by [Zeron's native visuals](https://github.com/zeronsh/zeron/pull/900), not a wholesale port of its renderer or GPU stack.
 
-- An agent publishes a titled Luau script with `show_visual` in an active Harness turn, including Graff turns using Harness MCP.
+- An agent publishes a titled Luau script with `show_visual` in an active CodeGraff turn, including Graff turns using CodeGraff MCP.
 - The script produces themed native rows, columns, text, statistics, bar charts, buttons, toggles, sliders, and rules.
 - Scripts have no filesystem, process, network, module-loading, or application API access. Both initial rendering and interactions run away from the UI thread with memory, time, tree, and payload limits.
 - The title and bounded source are explicit conversation content and synchronize with the transcript. Do not embed secrets or private context that should not be part of the conversation.
 - Interaction state is local and temporary. Reopening a conversation, eviction from the bounded resident cache, or restarting the app resets it to the script's initial state. Changing a control does not send a model request or run a shell command.
 
-Not included: arbitrary HTML/CSS, asset loading, 3D, shaders, animation loops, persistent/shared control state, automatic screenshot feedback to the model, or mobile visual rendering. Current mobile decoders show a title-only notice to open the visual in Harness desktop; older mobile versions skip the part while retaining the rest of the conversation.
+Not included: arbitrary HTML/CSS, asset loading, 3D, shaders, animation loops, persistent/shared control state, automatic screenshot feedback to the model, or mobile visual rendering. Current mobile decoders show a title-only notice to open the visual in CodeGraff desktop; older mobile versions skip the part while retaining the rest of the conversation.
 
-Use matching desktop UI and engine versions, as shipped together by Harness. Older desktops reading synced documents safely skip visuals, but an older UI attached directly to a newer engine can reject the new typed RPC part. Mixed-version desktop UI/engine connections are not compatibility-negotiated. The isolated development demo below does not affect installed-app data.
+Use matching desktop UI and engine versions, as shipped together by CodeGraff. Older desktops reading synced documents safely skip visuals, but an older UI attached directly to a newer engine can reject the new typed RPC part. Mixed-version desktop UI/engine connections are not compatibility-negotiated. The isolated development demo below does not affect installed-app data.
 
 ## Agent authoring
 

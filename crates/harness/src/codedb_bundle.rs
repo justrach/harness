@@ -1,4 +1,4 @@
-//! The codedb CLI that Harness keeps for its agents, the way it keeps graff.
+//! The codedb CLI that CodeGraff keeps for its agents, the way it keeps graff.
 //!
 //! - Bundled: `Harness.app/Contents/Resources/bin/codedb`, fixed per app
 //!   build (`scripts/package-macos.sh`), so agents have codedb from the first
@@ -45,7 +45,7 @@ fn binary_name() -> &'static str {
     }
 }
 
-/// Where Harness keeps its codedb (whether or not it exists yet).
+/// Where CodeGraff keeps its codedb (whether or not it exists yet).
 pub fn managed_path() -> Option<PathBuf> {
     crate::executable::home_dir().map(|home| {
         home.join(".harness")
@@ -88,7 +88,7 @@ pub fn seed_managed() -> anyhow::Result<Option<Outcome>> {
     }))
 }
 
-/// Whether Harness may install or update codedb.
+/// Whether CodeGraff may install or update codedb.
 pub fn auto_install_enabled() -> bool {
     !std::env::var("HARNESS_CODEDB_AUTO_INSTALL").is_ok_and(|value| {
         matches!(
@@ -247,7 +247,7 @@ fn install_bytes(bytes: &[u8], target: &Path) -> anyhow::Result<()> {
     Ok(())
 }
 
-/// How often a long-running Harness looks for a newer codedb: graff's cadence.
+/// How often a long-running CodeGraff looks for a newer codedb: graff's cadence.
 pub const CHECK_INTERVAL: Duration = Duration::from_secs(60 * 60);
 const INITIAL_DELAY: Duration = Duration::from_secs(30);
 

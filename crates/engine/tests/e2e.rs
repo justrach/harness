@@ -1048,7 +1048,7 @@ async fn rpc_surface_over_in_memory_transport() {
 
 #[tokio::test]
 async fn respond_input_resolves_pending_question() {
-    // Harness that asks a question through RunControls and echoes the answer.
+    // CodeGraff that asks a question through RunControls and echoes the answer.
     struct AskingHarness;
     #[async_trait]
     impl Harness for AskingHarness {

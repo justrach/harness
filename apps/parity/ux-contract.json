@@ -44,10 +44,10 @@
       "Cancel",
       "OK",
       "Deleting account…",
-      "Permanently deletes your CodeGraff account and everything Harness keeps for it.",
-      "This permanently deletes your CodeGraff account and everything Harness keeps for it: chats, sessions, devices, and the agent rooms you made. Your posts in other people's rooms lose their text. This can't be undone.",
+      "Permanently deletes your CodeGraff account and everything CodeGraff keeps for it.",
+      "This permanently deletes your CodeGraff account and everything CodeGraff keeps for it: chats, sessions, devices, and the agent rooms you made. Your posts in other people's rooms lose their text. This can't be undone.",
       "Sign in with CodeGraff to delete your account.",
-      "Couldn't reach Harness. Check your connection and try again."
+      "Couldn't reach CodeGraff. Check your connection and try again."
     ],
     "home": [
       "Pinned",
@@ -58,11 +58,11 @@
     ],
     "onboarding": [
       "Bring in your agent",
-      "Harness runs your agent on your computer, and this app is the remote. Add one of these there, then start a session from here.",
+      "CodeGraff runs your agent on your computer, and this app is the remote. Add one of these there, then start a session from here.",
       "Graff",
       "Claude Code",
       "OpenAI Codex",
-      "CodeGraff's own agent, built into the Harness app.",
+      "CodeGraff's own agent, built into the CodeGraff app.",
       "Anthropic's coding agent. Install Claude Code and sign in on your computer.",
       "OpenAI's coding agent. Install Codex and sign in with ChatGPT on your computer.",
       "Ready on",
@@ -73,11 +73,11 @@
       "Turn it on in Settings → Agents on that computer.",
       "Install it from Settings → Agents on that computer.",
       "Install it on that computer and it will appear here.",
-      "Get Harness on your computer",
-      "Open the link on your computer, install Harness, and sign in with the same CodeGraff account. Your computer shows up here once it's online.",
+      "Get CodeGraff on your computer",
+      "Open the link on your computer, install CodeGraff, and sign in with the same CodeGraff account. Your computer shows up here once it's online.",
       "Send the link to your computer",
       "Copy link",
-      "Get Harness for your computer"
+      "Get CodeGraff for your computer"
     ],
     "connectivity": [
       "Offline — sends are saved",

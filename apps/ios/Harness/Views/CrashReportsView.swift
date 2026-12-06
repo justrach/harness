@@ -1,6 +1,6 @@
-// Settings → Crash reports: what iOS reported about Harness crashing,
-// hanging or overusing the CPU or disk (CrashReports). Each is sent to Harness
-// once while "Send to Harness" is on, and can be shared from here.
+// Settings → Crash reports: what iOS reported about CodeGraff crashing,
+// hanging or overusing the CPU or disk (CrashReports). Each is sent to CodeGraff
+// once while "Send to CodeGraff" is on, and can be shared from here.
 
 import SwiftUI
 
@@ -12,10 +12,10 @@ struct CrashReportsView: View {
     var body: some View {
         List {
             Section {
-                Toggle("Send to Harness", isOn: $send)
+                Toggle("Send to CodeGraff", isOn: $send)
                     .accessibilityIdentifier("settings-send-crash-reports")
             } footer: {
-                Text("On by default. Each report goes to Harness once, linked to your account, so crashes can be fixed without you sharing them. Turn this off to keep reports on this iPhone.")
+                Text("On by default. Each report goes to CodeGraff once, linked to your account, so crashes can be fixed without you sharing them. Turn this off to keep reports on this iPhone.")
             }
             .harnessListRow()
             if reports.isEmpty {
@@ -73,7 +73,7 @@ struct CrashReportsView: View {
     }
 
     private var footer: String {
-        "iOS reports a crash, a hang or heavy CPU or disk use to Harness on a later launch, usually the next one. Tap one to share it. They hold code addresses, the build, the device model and the iOS version, never chat content."
+        "iOS reports a crash, a hang or heavy CPU or disk use to CodeGraff on a later launch, usually the next one. Tap one to share it. They hold code addresses, the build, the device model and the iOS version, never chat content."
     }
 
     private func detail(_ report: CrashReports.Report) -> String {

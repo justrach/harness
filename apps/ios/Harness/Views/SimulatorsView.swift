@@ -41,7 +41,7 @@ struct SimulatorsView: View {
         List {
             if hosts.isEmpty {
                 ContentUnavailableView("No Mac yet", systemImage: "desktopcomputer",
-                    description: Text("iOS Simulators run on a Mac. Open Harness on it and sign in."))
+                    description: Text("iOS Simulators run on a Mac. Open CodeGraff on it and sign in."))
             } else {
                 if hosts.count > 1 {
                     Section {
@@ -135,7 +135,7 @@ struct SimulatorsView: View {
             .disabled(busy != nil)
             .accessibilityIdentifier("simulators-set-up")
         } footer: {
-            Text("To stream a simulator here, \(computerName) installs a pinned helper with npm (Node.js 20 or newer). It listens only on that Mac, answers only Harness, and stops when nobody is watching. This takes a minute.")
+            Text("To stream a simulator here, \(computerName) installs a pinned helper with npm (Node.js 20 or newer). It listens only on that Mac, answers only CodeGraff, and stops when nobody is watching. This takes a minute.")
         }
         .harnessListRow()
     }

@@ -1,7 +1,7 @@
 package harness.codegraff.android.model
 
 /**
- * Whether someone has brought an agent in (AgentReadiness.swift on iOS). Harness runs the agent on a computer and
+ * Whether someone has brought an agent in (AgentReadiness.swift on iOS). CodeGraff runs the agent on a computer and
  * the phone is the remote, so "ready" means: some computer that is online reports Graff, Claude Code or Codex
  * (OpenAI) as found and switched on. The rules are pinned in `apps/parity/vectors/agent-readiness.json`.
  */
@@ -32,7 +32,7 @@ enum class AgentStatus(val wireName: String) {
 data class OnboardingAgent(val id: String, val name: String, val blurb: String) {
     companion object {
         val ALL = listOf(
-            OnboardingAgent("graff", "Graff", "CodeGraff's own agent, built into the Harness app."),
+            OnboardingAgent("graff", "Graff", "CodeGraff's own agent, built into the CodeGraff app."),
             OnboardingAgent("claude-code", "Claude Code", "Anthropic's coding agent. Install Claude Code and sign in on your computer."),
             OnboardingAgent("codex", "OpenAI Codex", "OpenAI's coding agent. Install Codex and sign in with ChatGPT on your computer."),
         )
@@ -53,7 +53,7 @@ data class AgentReadiness(val state: OnboardingState, val rows: List<Row>) {
     )
 
     companion object {
-        /** The link that gets Harness onto a computer: the landing page picks the right download for the OS it is opened on. */
+        /** The link that gets CodeGraff onto a computer: the landing page picks the right download for the OS it is opened on. */
         const val DOWNLOAD_URL = "https://codegraff.com/"
 
         fun statusOf(agentId: String, agents: List<AgentDescriptor>): AgentStatus {

@@ -1,4 +1,4 @@
-// Harness for iOS — a viewport onto the harness mesh. The phone is a peer
+// CodeGraff for iOS — a viewport onto the harness mesh. The phone is a peer
 // device: it joins the workspace and session doc rooms and drives remote
 // engines through the durable command queue.
 

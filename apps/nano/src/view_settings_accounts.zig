@@ -388,7 +388,7 @@ fn onSignOut(a: *App, _: u64, r: rpc.Reply) void {
     a.view.accounts.signing_out = false;
     if (r == .err) {
         var buf: [256]u8 = undefined;
-        setNotice(a, std.fmt.bufPrint(&buf, "Sign out of Codegraff failed: {s}", .{why(r.err)}) catch "Sign out of Codegraff failed");
+        setNotice(a, std.fmt.bufPrint(&buf, "Sign out of CodeGraff failed: {s}", .{why(r.err)}) catch "Sign out of CodeGraff failed");
     }
     loadUsage(a);
     loadJobs(a);
@@ -463,7 +463,7 @@ pub fn page(c: *ui.Context, a: *App, k: theme.Colors) void {
     const now = a.nowMs();
     header(c, a, k);
     @import("view_account_notice.zig").strip(c, a, k);
-    set.subtitle(c, k, "CodeGraff usage, graff's provider sign-ins, and the Claude Code, Codex, and Cursor logins on this device. Harness keeps local agent logins backed up and can swap between them.", false);
+    set.subtitle(c, k, "CodeGraff usage, graff's provider sign-ins, and the Claude Code, Codex, and Cursor logins on this device. CodeGraff keeps local agent logins backed up and can swap between them.", false);
     if (p.notice.items.len > 0) if (rows.errorStrip(c, k, p.notice.items, false)) p.notice.clearRetainingCapacity();
     if (p.key_notice) if (rows.warningStrip(c, k, key_rejected_notice)) {
         p.key_notice = false;
@@ -620,7 +620,7 @@ fn codegraff(c: *ui.Context, a: *App, k: theme.Colors, now: i64) void {
         switch (p.usage.phase) {
             .idle, .loading => rows.skeleton(c, k, true, false),
             .failed => quietBody(c, k, c.print("CodeGraff usage unavailable: {s}", .{p.usage.why.items}), 12),
-            .ready => if (p.usage.value) |u| usageRow(c, k, u, now) else quietBody(c, k, "Sign in with Codegraff from the account menu to see your usage.", 13),
+            .ready => if (p.usage.value) |u| usageRow(c, k, u, now) else quietBody(c, k, "Sign in with CodeGraff from the account menu to see your usage.", 13),
         }
     }
     jobsCard(c, a, k);

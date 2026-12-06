@@ -203,7 +203,7 @@ enum LocalhostPages {
     static func failure(_ error: Error, deviceName: String) -> String {
         if case RelayError.rpc(let message) = error {
             if message.contains("unknown method") {
-                return "Update Harness on \(deviceName) to open its pages on your phone."
+                return "Update CodeGraff on \(deviceName) to open its pages on your phone."
             }
             return message
         }

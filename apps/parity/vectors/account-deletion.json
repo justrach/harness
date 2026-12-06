@@ -147,6 +147,6 @@
   ],
   "model": {
     "noAccount": "Sign in with CodeGraff to delete your account.",
-    "unreachable": "Couldn't reach Harness. Check your connection and try again."
+    "unreachable": "Couldn't reach CodeGraff. Check your connection and try again."
   }
 }

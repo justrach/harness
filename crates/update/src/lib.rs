@@ -3,7 +3,7 @@
 //! (the sidebar update strip + macOS bundle swap).
 //!
 //! Release layout (see `.github/workflows/release.yml`): the packaged macOS
-//! app and managed server installs read Harness's latest stable GitHub
+//! app and managed server installs read CodeGraff's latest stable GitHub
 //! release; other installs still check `{edge}/releases/*`. `manifest.json`
 //! carries the latest version plus a sha256 per artifact; `latest.txt`
 //! remains a fallback for older releases.
@@ -351,7 +351,7 @@ impl InstallKind {
 
     /// [`Self::apply_desktop`], choosing how the new version opens: an
     /// automatic restart while the person works in another app reopens
-    /// Harness behind it instead of taking focus (macOS; elsewhere the
+    /// CodeGraff behind it instead of taking focus (macOS; elsewhere the
     /// platform decides).
     pub fn apply_desktop_relaunching(
         &self,
@@ -1053,7 +1053,7 @@ impl Updater {
     }
 
     async fn check_loop(&self) {
-        // The installed app and managed server installs follow Harness's
+        // The installed app and managed server installs follow CodeGraff's
         // release feed; source builds and copied binaries never check.
         if !cfg!(test) && !self.install.checks_releases() {
             return;
@@ -1341,7 +1341,7 @@ mod tests {
         #[cfg(windows)]
         assert!(
             InstallKind::WindowsPortable {
-                directory: PathBuf::from(r"C:\Users\u\Harness")
+                directory: PathBuf::from(r"C:\Users\u\CodeGraff")
             }
             .checks_releases()
         );
@@ -1356,7 +1356,7 @@ mod tests {
         // a shell, tmux or a container without an init
         assert!(!supervised_by_service(None, None));
         assert!(!supervised_by_service(Some(""), None));
-        // a terminal app's own launchd job is not the Harness service
+        // a terminal app's own launchd job is not the CodeGraff service
         assert!(!supervised_by_service(
             None,
             Some("application.com.apple.Terminal")

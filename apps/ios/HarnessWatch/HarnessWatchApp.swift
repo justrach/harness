@@ -1,5 +1,5 @@
-// Harness for Apple Watch (#322): tap, talk, stop, then send what you said to
-// a Harness chat. The paired iPhone delivers it like any message.
+// CodeGraff for Apple Watch (#322): tap, talk, stop, then send what you said to
+// a CodeGraff chat. The paired iPhone delivers it like any message.
 
 import SwiftUI
 

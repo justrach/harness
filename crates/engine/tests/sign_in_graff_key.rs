@@ -1,4 +1,4 @@
-//! One sign-in covers the app and `graff` in the terminal: a Harness sign-in
+//! One sign-in covers the app and `graff` in the terminal: a CodeGraff sign-in
 //! on a device whose graff has no key asks the edge for one and writes it to
 //! graff's own credential file; a device that has one never asks, and its key
 //! is never replaced.

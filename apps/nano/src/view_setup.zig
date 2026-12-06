@@ -555,7 +555,7 @@ fn copy(a: *const App, s: *const Setup) [2][]const u8 {
             .{ "Start with Graff", "Graff is already connected through your CodeGraff sign-in. Add Claude Code or ChatGPT (Codex CLI) below, or install any missing CLI right here." },
         1 => .{ "How hard should it think?", "Your default for new Graff sessions. Change it per message from the composer." },
         2 => .{ "How much can it do without asking?", "Applies to every agent on this computer. Change it any time in Settings > Agents." },
-        3 => .{ "Ping you when it needs you?", "A desktop banner when a session waits on you or finishes while Harness is in the background." },
+        3 => .{ "Ping you when it needs you?", "A desktop banner when a session waits on you or finishes while CodeGraff is in the background." },
         else => .{ "Your first agent is ready", "Graff is live on this computer." },
     };
 }

@@ -43,7 +43,7 @@ cp "$ROOT/third_party/licenses/CodeGraff-LICENSE.txt" "$STAGE/licenses/"
 
 cat >"$STAGE/install.sh" <<'INSTALL'
 #!/usr/bin/env bash
-# Install Harness into ~/.local (no root needed).
+# Install CodeGraff into ~/.local (no root needed).
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 install -Dm755 "$HERE/harness" "$HOME/.local/bin/harness"

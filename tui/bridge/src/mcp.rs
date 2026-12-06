@@ -1,6 +1,6 @@
 //! `/mcp` in the TUI: Codex's MCP methods answered from graff's own MCP
 //! status (`graff mcp status|reconnect|enable|disable|login`), the same rows
-//! the Harness settings page lists.
+//! the CodeGraff settings page lists.
 //!
 //! - `mcpServerStatus/list`: one `McpServerStatus` per configured server.
 //! - `config/mcpServer/reload`: a fresh handshake for every switched-on

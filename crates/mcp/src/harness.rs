@@ -145,7 +145,7 @@ impl Harness {
         }
         let client = connect_ws(&self.url).await.map_err(|e| {
             anyhow!(
-                "no Harness engine listening at {} ({e}) — is Harness running?",
+                "no CodeGraff engine listening at {} ({e}) — is CodeGraff running?",
                 self.url
             )
         })?;

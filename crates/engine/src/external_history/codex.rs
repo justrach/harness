@@ -102,7 +102,7 @@ pub(super) fn resolve(codex_home: &Path, id: &str) -> Result<(ExternalSession, b
             ));
         }
     }
-    Err("That Codex conversation was not found on this device. Open Harness on the computer that holds the conversation, or check the Codex conversation link.".into())
+    Err("That Codex conversation was not found on this device. Open CodeGraff on the computer that holds the conversation, or check the Codex conversation link.".into())
 }
 
 /// Walk `sessions/` (three levels of date folders) for rollout files.

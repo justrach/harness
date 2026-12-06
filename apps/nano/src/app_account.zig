@@ -2,7 +2,7 @@
 //! (shell.rs `render_user_menu`, `account_menu_action`;
 //! shell/codegraff_account.rs): who this is, the Codegraff sign-in, the
 //! workspace's sync action, and Settings. What it shows comes from the
-//! engine: its workspace scope (`EngineInfo`), the Harness account
+//! engine: its workspace scope (`EngineInfo`), the CodeGraff account
 //! (`AuthStatus`, a stream) and the Codegraff sign-in
 //! (`CodegraffAuthStatus`, asked when the menu opens).
 const std = @import("std");
@@ -17,7 +17,7 @@ const Allocator = std.mem.Allocator;
 /// Where this engine's work lives (`WorkspaceScope`).
 pub const Scope = enum { local, synced, development };
 
-/// Server-assigned / canonical Harness member card traits (value type; no heap fields).
+/// Server-assigned / canonical CodeGraff member card traits (value type; no heap fields).
 pub const WireCardTraits = struct {
     scene: u32,
     sky: u32,
@@ -26,7 +26,7 @@ pub const WireCardTraits = struct {
     seal: u32,
 };
 
-/// A signed-in person's identity & Harness member card fields (owned).
+/// A signed-in person's identity & CodeGraff member card fields (owned).
 pub const User = struct {
     id: []u8 = &.{},
     name: ?[]u8 = null,
@@ -238,7 +238,7 @@ fn flag(o: json.ObjectMap, key: []const u8) bool {
     return v == .bool and v.bool;
 }
 
-/// On connect: the Harness account, watched.
+/// On connect: the CodeGraff account, watched.
 pub fn watch(a: *App) void {
     if (a.account.w_auth != null) return;
     a.account.w_auth = a.send_(requests.none("AuthStatus"), .of(App, a, onAuth));
@@ -369,7 +369,7 @@ fn onSignIn(a: *App, _: u64, r: rpc.Reply) void {
         },
         .err => |e| {
             var buf: [200]u8 = undefined;
-            a.setNotice(std.fmt.bufPrint(&buf, "Codegraff sign-in: {s}", .{e}) catch e);
+            a.setNotice(std.fmt.bufPrint(&buf, "CodeGraff sign-in: {s}", .{e}) catch e);
         },
         else => {},
     }
@@ -441,7 +441,7 @@ const testing = std.testing;
 
 pub const lost_session_copy = "You've been signed out. Sign back in to sync your sessions.";
 
-test "lost Harness session notice survives a local restart and uses workspace sign-in" {
+test "lost CodeGraff session notice survives a local restart and uses workspace sign-in" {
     var tmp = testing.tmpDir(.{});
     defer tmp.cleanup();
     try tmp.dir.writeFile(testing.io, .{ .sub_path = "signed-out.notice", .data = "synthetic rejection" });
@@ -467,7 +467,7 @@ test "lost Harness session notice survives a local restart and uses workspace si
     defer t.deinit();
     t.settle(0.2);
     try testing.expect(t.hasText(lost_session_copy));
-    // The recovery is the Harness workspace's SignIn, never a provider's
+    // The recovery is the CodeGraff workspace's SignIn, never a provider's
     // CodegraffSignIn or graff reauthentication flow.
     a.engine.scene = try json.parseFromSlice(json.Value, testing.allocator, "{\"SignIn\":{}}", .{});
     try t.clickText(lost_session_copy);
@@ -484,7 +484,7 @@ test "lost Harness session notice survives a local restart and uses workspace si
     try testing.expect(!showLostSession(&a));
 }
 
-test "lost Harness session notice follows the real marker and synthetic auth transitions" {
+test "lost CodeGraff session notice follows the real marker and synthetic auth transitions" {
     var tmp = testing.tmpDir(.{});
     defer tmp.cleanup();
     const relative = try std.fmt.allocPrint(testing.allocator, ".zig-cache/tmp/{s}", .{tmp.sub_path});
@@ -527,7 +527,7 @@ test "lost Harness session notice follows the real marker and synthetic auth tra
     // Explicit SignOut, not forced loss, also stays quiet.
     onSignOut(&a, 2, .{ .ok = .null });
     try testing.expect(!showLostSession(&a));
-    // Provider status is independent of Harness account loss.
+    // Provider status is independent of CodeGraff account loss.
     a.account.codegraff.signed_in = false;
     a.account.codegraff.pending = true;
     try testing.expect(!showLostSession(&a));
@@ -564,7 +564,7 @@ test "the menu as the GPUI app's for each workspace scope" {
     try testing.expectEqual(@as(u8, '?'), initial("  "));
 }
 
-test "the engine's replies: scope, Codegraff status, the Harness account" {
+test "the engine's replies: scope, Codegraff status, the CodeGraff account" {
     const info = try json.parseFromSlice(json.Value, testing.allocator,
         \\{"deviceId":"d","workspaceScope":"development"}
     , .{});

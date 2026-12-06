@@ -12,10 +12,14 @@ pub fn builtin_registry() -> &'static ThemeRegistry {
     static REGISTRY: OnceLock<ThemeRegistry> = OnceLock::new();
     REGISTRY.get_or_init(|| ThemeRegistry {
         families: vec![
-            family("harnesser", "Harness", vec![harness_light(), harness_dark()]),
+            family(
+                "harnesser",
+                "Harness",
+                vec![harness_light(), harness_dark()],
+            ),
             family(
                 "codegraff",
-                "Codegraff",
+                "CodeGraff",
                 vec![codegraff_light(), codegraff_dark()],
             ),
             family(
@@ -346,12 +350,12 @@ fn opencodex_source(id: &str) -> ThemeSource {
         "native-palette-adaptation",
         "https://www.dexthemes.com/codex/dark",
         "opencodex-v1",
-        "Harness LICENSE (modified AGPL-3.0)",
+        "CodeGraff LICENSE (modified AGPL-3.0)",
     )
 }
 
 // Adapted visual tokens from Harp's sidebar, with opaque transcript surfaces
-// matching its published light/dark screenshots. Rendering remains native to Harness.
+// matching its published light/dark screenshots. Rendering remains native to CodeGraff.
 const HARP_REVISION: &str = "bad92b3fee6224941c9de92eaa3968a53e61ae6b";
 const HARP_SOURCE: &str = "https://github.com/dominikmartn/harp/blob/bad92b3fee6224941c9de92eaa3968a53e61ae6b/app/src/workspace/view/vertical_tabs.rs#L8983-L9107";
 
@@ -454,7 +458,7 @@ fn warm_harp_source(id: &str) -> ThemeSource {
         "native-palette-adaptation; Harp layout reference",
         "https://github.com/justrach/harness/blob/main/crates/theme/src/builtins.rs",
         &format!("warm-harp-v1; Harp layout {HARP_REVISION}"),
-        "Harness LICENSE (modified AGPL-3.0)",
+        "CodeGraff LICENSE (modified AGPL-3.0)",
     )
 }
 
@@ -615,7 +619,7 @@ fn codegraff_dark() -> ThemeVariant {
     variant(Seeds {
         id: "codegraff-dark",
         family_id: "codegraff",
-        name: "Codegraff Dark",
+        name: "CodeGraff Dark",
         appearance: Appearance::Dark,
         treatment: SurfaceTreatment::Opaque,
         background: "#16140f",
@@ -652,7 +656,7 @@ fn codegraff_light() -> ThemeVariant {
     variant(Seeds {
         id: "codegraff-light",
         family_id: "codegraff",
-        name: "Codegraff Light",
+        name: "CodeGraff Light",
         appearance: Appearance::Light,
         treatment: SurfaceTreatment::Opaque,
         background: "#faf8f3",

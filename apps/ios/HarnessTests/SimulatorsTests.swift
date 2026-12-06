@@ -50,7 +50,7 @@ final class SimulatorsTests: XCTestCase {
 
     func testFailuresSayWhatToDo() {
         XCTAssertEqual(SimulatorHosts.failure(RelayError.rpc("unknown method: ListSimulators"), deviceName: "Laptop"),
-                       "Update Harness on Laptop to use its simulators from your phone.")
+                       "Update CodeGraff on Laptop to use its simulators from your phone.")
         XCTAssertEqual(SimulatorHosts.failure(RelayError.rpc("Node.js wasn't found on this computer."),
                                               deviceName: "Laptop"),
                        "Node.js wasn't found on this computer.")

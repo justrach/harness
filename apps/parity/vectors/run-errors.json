@@ -1,5 +1,5 @@
 {
-  "comment": "What a failed run's plain error text means: signedOut (not signed in, signed out, an expired or rejected login), limitReached (a usage or rate limit), keyRejected (the provider rejected graff's API key, or the key it fell back to after a plan ran out; the sign-in is fine), or null for anything else. Matching is case-insensitive on substrings, and a curly apostrophe reads as a straight one. keyRejected is checked first (\"api key was rejected\", \"fallback api key\", \"sign-in is not affected\"), before everything else, so a provider named like GitHub Copilot still reads as its key. Otherwise hosted credit, GitHub's own API and Harness's own account are never the provider's problem, and a signedOut match wins over limitReached. graff's older generic \"provider authentication failed: sign in again or check the API key\" can't say which credential failed and stays signedOut, as does Claude Code's \"Invalid API key · Please run /login\". Provider-typed reauthentication keeps its own card and is not classified here. The desktop (crates/proto/src/run_errors.rs) and the phone (RunErrors.swift) check these same cases.",
+  "comment": "What a failed run's plain error text means: signedOut (not signed in, signed out, an expired or rejected login), limitReached (a usage or rate limit), keyRejected (the provider rejected graff's API key, or the key it fell back to after a plan ran out; the sign-in is fine), or null for anything else. Matching is case-insensitive on substrings, and a curly apostrophe reads as a straight one. keyRejected is checked first (\"api key was rejected\", \"fallback api key\", \"sign-in is not affected\"), before everything else, so a provider named like GitHub Copilot still reads as its key. Otherwise hosted credit, GitHub's own API and CodeGraff's own account are never the provider's problem, and a signedOut match wins over limitReached. graff's older generic \"provider authentication failed: sign in again or check the API key\" can't say which credential failed and stays signedOut, as does Claude Code's \"Invalid API key · Please run /login\". Provider-typed reauthentication keeps its own card and is not classified here. The desktop (crates/proto/src/run_errors.rs) and the phone (RunErrors.swift) check these same cases.",
   "labels": {
     "signedOut": "Signed out",
     "limitReached": "Limit reached",
@@ -31,13 +31,13 @@
     { "message": "rate limited (429): quota/billing cap", "expect": "limitReached" },
     { "message": "Claude is overloaded right now — try again shortly.", "expect": null },
     { "message": "The selected model isn't available.", "expect": null },
-    { "message": "Your Codegraff credit is used up. Add credit and try again.", "expect": null },
+    { "message": "Your CodeGraff credit is used up. Add credit and try again.", "expect": null },
     { "message": "GitHub API rate limit reached", "expect": null },
     { "message": "GraphQL: API rate limit exceeded", "expect": null },
     { "message": "not signed in — run `harness login` on this machine first", "expect": null },
     { "message": "chatgpt-new returned 400 (subscription_sharing_unsupported_capability): Unsupported capability: use an API key instead", "expect": null },
     { "message": "Request failed (400): unsupported_capability — check your sign-in method or API key", "expect": null },
-    { "message": "Harness exited with status 1", "expect": null },
+    { "message": "CodeGraff exited with status 1", "expect": null },
     { "message": "Listening on port 4012", "expect": null },
     { "message": "", "expect": null }
   ]

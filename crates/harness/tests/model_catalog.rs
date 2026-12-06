@@ -1,6 +1,6 @@
 #![cfg(unix)]
 use std::{path::Path, sync::Arc};
-use harness_adapters::{AcpHarness, CodexHarness, Harness};
+use harness_adapters::{AcpHarness, CodexHarness, CodeGraff};
 
 fn harnesses(binary: &Path) -> Vec<Arc<dyn Harness>> {
     vec![

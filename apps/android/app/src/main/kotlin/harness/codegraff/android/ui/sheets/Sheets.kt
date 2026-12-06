@@ -139,7 +139,7 @@ fun NewSpaceSheet(state: WorkspaceState, model: AppModel, onCreated: (String) ->
             Column(Modifier.fillMaxWidth().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 GlyphView(Glyph.Monitor, 30.dp, p.textFaint, strokeWidth = 1.2f)
                 Text("No devices yet", style = sans(15f, FontWeight.Medium), color = p.text)
-                Text("Run Harness on a computer first — its folders will show up here.", style = sans(13f), color = p.textMuted, textAlign = TextAlign.Center)
+                Text("Run CodeGraff on a computer first — its folders will show up here.", style = sans(13f), color = p.textMuted, textAlign = TextAlign.Center)
             }
         } else if (listing == null) {
             Column(Modifier.fillMaxWidth().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {

@@ -3,7 +3,7 @@
 //! file itself on the next launch.
 //!
 //! The file lives in the TUI's own config home, never `~/.codex`: the model ids
-//! saved here are Harness ids (`graff/<model>`), which would break a real
+//! saved here are CodeGraff ids (`graff/<model>`), which would break a real
 //! `codex` CLI that shared the file.
 
 use std::path::PathBuf;

@@ -602,7 +602,7 @@ struct HomeView: View {
         .scrollContentBackground(.hidden)
         .scrollEdgeEffectStyle(.soft, for: .top)
         .background(Theme.surface.ignoresSafeArea())
-        .navigationTitle("Harness")  // feeds the back menu; not displayed
+        .navigationTitle("CodeGraff")  // feeds the back menu; not displayed
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(removing: .title)
         .toolbar {

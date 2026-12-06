@@ -285,7 +285,7 @@ case "$promptline" in
   fi
   emit "{\"id\":$pid,\"result\":{\"stopReason\":\"cancelled\"}}"
   read -r resumed || exit 1
-  has "$resumed" '"method":"session/prompt"' && has "$resumed" '[Harness recovery]' || exit 1
+  has "$resumed" '"method":"session/prompt"' && has "$resumed" '[CodeGraff recovery]' || exit 1
   if has "$promptline" 'again'; then
     emit "{\"id\":$(rid "$resumed"),\"result\":{\"stopReason\":\"cancelled\"}}"
   else

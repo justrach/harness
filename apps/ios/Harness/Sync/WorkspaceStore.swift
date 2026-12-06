@@ -724,7 +724,7 @@ final class WorkspaceStore {
     }
 
     /// CodegraffCreateSandbox: `size` is a personal size id from the list (the
-    /// default one when nil). The engine boots the machine and sets Harness up in
+    /// default one when nil). The engine boots the machine and sets CodeGraff up in
     /// it before it answers, which takes minutes.
     func createCodegraffSandbox(deviceId: String, size: String?) async throws {
         var params: [String: Any] = [:]
@@ -735,7 +735,7 @@ final class WorkspaceStore {
     }
 
     /// CodegraffSandboxAction on one sandbox. A start wakes the machine and sets
-    /// Harness up again, so it gets the create's deadline.
+    /// CodeGraff up again, so it gets the create's deadline.
     func codegraffSandboxAction(deviceId: String, id: String, action: CloudSandboxAction) async throws {
         let timeout: UInt64 = action == .start ? 6 * 60 : 60
         let _: JSONValue = try await relay(for: deviceId).call(method: "CodegraffSandboxAction",

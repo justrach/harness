@@ -1,4 +1,4 @@
-// Harness + model catalogs — ports of crates/harness's curated static
+// CodeGraff + model catalogs — ports of crates/harness's curated static
 // catalogs (claude/catalog.rs, codex/catalog.rs). Desktop discovers at runtime;
 // the phone mirrors its run device's live catalog and falls back to these.
 // Defaults mirror pickers.rs: first catalog row, reasoning high where the
@@ -36,7 +36,7 @@ struct ModelInfo: Identifiable, Hashable {
     let description: String?
     /// Unified reasoning ladder, lowercase wire values. Empty = no efforts.
     let reasoningLevels: [String]
-    /// Harness-specific traits such as Codex Standard/Fast.
+    /// CodeGraff-specific traits such as Codex Standard/Fast.
     let options: [ModelOptionInfo]
     /// Catalog billing tag ("plan", "local", "credits", "api") when reported.
     let billing: String?

@@ -1,7 +1,7 @@
 //! Codex compaction chips. Codex compacts through OpenAI's Responses API,
 //! which returns an encrypted `compaction` item; Codex keeps it in its own
 //! rollout and sends it back on later turns. The app-server reports only a
-//! `contextCompaction` item with an id, so Harness never holds the item and
+//! `contextCompaction` item with an id, so CodeGraff never holds the item and
 //! records just its sizes: the context before (the last meter reading) and
 //! after (the first reading once it lands).
 

@@ -999,7 +999,7 @@ fn limitLines(s: []const u8, n: usize) []const u8 {
 /// An error part: a typed sign-in error's reconnect card, else the chip.
 fn errorPart(c: *ui.Context, a: *App, k: theme.Colors, e: *const tr.Entry, p: *const tr.Part, at: At) void {
     const row_id = c.print("{s}#{s}", .{ e.id, p.id });
-    // Harness-generated; the chip is one line.
+    // CodeGraff-generated; the chip is one line.
     const message = singleLine(c, p.text.items);
     const provider = p.reauth orelse return errorChip(c, a, k, at.chat_id, message);
     // The chat moved on: a person's message after this error.

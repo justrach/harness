@@ -53,7 +53,7 @@ if [[ ! -f "$DAEMON_DIR/.demo-seeded" ]]; then
     fi
     probe Mutate "{\"op\":\"setChatActivity\",\"chatId\":\"$id\",\"lastMessageAt\":$(( ($(date +%s) - $4*3600) * 1000 ))}" >/dev/null
   }
-  seed "Native Harness Rust Rewrite"    harness harness/main                 0  run
+  seed "Native CodeGraff Rust Rewrite"    harness harness/main                 0  run
   seed "Rebalance Player Stats Caps"  soccertcg    harness/rebalance-player-stat-caps  2  run
   seed "Craft Premium TCG Experience" soccertcg    harness/craft-premium-tcg-exp       26 skip
   seed "Initial Context Exploration"  harness        harness/initial-context-exploration 14 skip

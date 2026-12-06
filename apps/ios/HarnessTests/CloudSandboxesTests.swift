@@ -10,7 +10,7 @@ final class CloudSandboxesTests: XCTestCase {
     private let noon = ISO8601DateFormatter().date(from: "2026-10-01T12:00:00Z")!
 
     private func sandbox(_ state: String, harness: Bool = true, expires: String? = nil) -> CodegraffSandbox {
-        CodegraffSandbox(id: "cnd_1", provider: "fleet", name: "Harness cloud", state: state,
+        CodegraffSandbox(id: "cnd_1", provider: "fleet", name: "CodeGraff cloud", state: state,
                          expiresAt: expires.map(JSONValue.string), harness: harness)
     }
 
@@ -33,21 +33,21 @@ final class CloudSandboxesTests: XCTestCase {
 
     func testKeptRunningRowsSaySoInsteadOfCountingDown() {
         XCTAssertEqual(CloudSandboxRules.detail(kept("2026-10-01T12:24:00Z"), now: noon),
-                       "Running · Harness ready · keeps running until you turn it off")
+                       "Running · CodeGraff ready · keeps running until you turn it off")
         var off = kept("2026-10-01T12:24:00Z")
         off.keepRunning = false
-        XCTAssertEqual(CloudSandboxRules.detail(off, now: noon), "Running · Harness ready · pauses in 24 min")
+        XCTAssertEqual(CloudSandboxRules.detail(off, now: noon), "Running · CodeGraff ready · pauses in 24 min")
     }
 
     func testFailedRenewalsSayWhyAndWhenItPauses() {
         for (error, words) in [("insufficient_credit", "Out of credit"), ("key_budget", "Key budget reached"),
                                ("fleet_unavailable", "Couldn't renew"), ("something_new", "Couldn't renew")] {
             XCTAssertEqual(CloudSandboxRules.detail(kept("2026-10-01T12:04:00Z", renewError: error), now: noon),
-                           "Running · Harness ready · \(words) — pauses in 4 min", error)
+                           "Running · CodeGraff ready · \(words) — pauses in 4 min", error)
         }
         var noExpiry = kept("x", renewError: "insufficient_credit")
         noExpiry.expiresAt = nil
-        XCTAssertEqual(CloudSandboxRules.detail(noExpiry, now: noon), "Running · Harness ready · Out of credit")
+        XCTAssertEqual(CloudSandboxRules.detail(noExpiry, now: noon), "Running · CodeGraff ready · Out of credit")
         // A renew error wins over a keep-running flag that hasn't caught up.
         var both = kept("2026-10-01T12:04:00Z", renewError: "key_budget")
         both.keepRunning = true
@@ -112,7 +112,7 @@ final class CloudSandboxesTests: XCTestCase {
         XCTAssertTrue(CloudSandboxRules.detail(sandbox("running", expires: "2026-10-01T14:05:00Z"), now: noon)
             .hasSuffix("pauses in 2h 5m"))
         XCTAssertEqual(CloudSandboxRules.detail(sandbox("running", harness: false, expires: "2026-10-01T11:00:00Z"), now: noon),
-                       "Running · Harness not set up · lease ended")
+                       "Running · CodeGraff not set up · lease ended")
         // Fractional-second timestamps read too.
         XCTAssertTrue(CloudSandboxRules.detail(sandbox("running", expires: "2026-10-01T12:10:00.250Z"), now: noon)
             .hasSuffix("pauses in 10 min"))
@@ -123,7 +123,7 @@ final class CloudSandboxesTests: XCTestCase {
         XCTAssertFalse(CloudSandboxRules.canStart(sandbox("running")))
         let unready = sandbox("running", harness: false)
         XCTAssertTrue(CloudSandboxRules.canStart(unready))
-        XCTAssertEqual(CloudSandboxRules.startLabels(unready).label, "Set up Harness")
+        XCTAssertEqual(CloudSandboxRules.startLabels(unready).label, "Set up CodeGraff")
         XCTAssertEqual(CloudSandboxRules.startLabels(unready).busy, "Setting up…")
         XCTAssertEqual(CloudSandboxRules.startLabels(sandbox("paused")).busy, "Starting…")
         var daytona = sandbox("paused", harness: false)
@@ -177,7 +177,7 @@ final class CloudSandboxesTests: XCTestCase {
         let json = """
         {"enabled":true,"sandboxes":[
           {"id":"cnd_1","provider":"fleet","name":null,"state":"running","tier":"personal",
-           "expiresAt":"2026-10-01T12:24:00Z","harness":true,"deviceName":"Harness cloud ab12",
+           "expiresAt":"2026-10-01T12:24:00Z","harness":true,"deviceName":"CodeGraff cloud ab12",
            "keepRunning":true,"renewError":null,"cpu":2,"memoryGiB":4,"diskGiB":40,
            "pricePerHourMicroUsd":100000,"future":1},
           {"id":"sb_2","provider":"daytona","state":"paused"}],
@@ -203,11 +203,11 @@ final class CloudSandboxesTests: XCTestCase {
     }
 
     func testFailuresReadAsTheEngineSaysOrAsAnOlderComputer() {
-        XCTAssertEqual(CodegraffHosts.actionFailure(RelayError.rpc("Your Codegraff credit is used up. Add credit and try again."),
+        XCTAssertEqual(CodegraffHosts.actionFailure(RelayError.rpc("Your CodeGraff credit is used up. Add credit and try again."),
                                                     deviceName: "Mac"),
-                       "Your Codegraff credit is used up. Add credit and try again.")
+                       "Your CodeGraff credit is used up. Add credit and try again.")
         XCTAssertEqual(CodegraffHosts.actionFailure(RelayError.rpc("unknown method: CodegraffSandboxes"), deviceName: "Mac"),
-                       "Update Harness on Mac to manage this from your phone.")
+                       "Update CodeGraff on Mac to manage this from your phone.")
         XCTAssertEqual(CodegraffHosts.loadFailure(RelayError.hostOffline, deviceName: "Mac"),
                        "Couldn't reach Mac: The device is offline")
     }

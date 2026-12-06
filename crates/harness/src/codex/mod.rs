@@ -206,7 +206,7 @@ impl CodexHarness {
                     json!({
                         "clientInfo": {
                             "name": "harness-native",
-                            "title": "Harness",
+                            "title": "CodeGraff",
                             "version": env!("CARGO_PKG_VERSION"),
                         },
                         "capabilities": { "experimentalApi": true },
@@ -261,7 +261,7 @@ impl CodexHarness {
                     json!({
                         "clientInfo": {
                             "name": "harness-native",
-                            "title": "Harness",
+                            "title": "CodeGraff",
                             "version": env!("CARGO_PKG_VERSION"),
                         },
                         "capabilities": { "experimentalApi": true },
@@ -336,7 +336,7 @@ fn reasoning_level(value: &str) -> Option<ReasoningLevel> {
     })
 }
 
-/// Codex accepts both names, but Harness has historically persisted `fast`.
+/// Codex accepts both names, but CodeGraff has historically persisted `fast`.
 /// Normalize the app server's `priority` id so live and fallback catalogs do
 /// not produce two different settings for the same tier.
 fn normalized_service_tier(value: &str) -> &str {
@@ -915,7 +915,7 @@ fn command_request(
         | "diff" | "mention" | "mcp" | "skills" | "plan" | "fast" | "logout" | "quit" | "exit"
         | "init" | "rename" | "feedback" | "ps" | "stop" | "clean" | "archive" | "delete" => {
             Err(HarnessError::Protocol(format!(
-                "/{name} is not mapped in Harness's Codex integration. Available commands: /compact and /review."
+                "/{name} is not mapped in CodeGraff's Codex integration. Available commands: /compact and /review."
             )))
         }
         _ => Ok(None),
@@ -1031,7 +1031,7 @@ async fn run_session(session: Session) {
                 json!({
                     "clientInfo": {
                         "name": "harness-native",
-                        "title": "Harness",
+                        "title": "CodeGraff",
                         "version": env!("CARGO_PKG_VERSION"),
                     },
                     "capabilities": { "experimentalApi": true },

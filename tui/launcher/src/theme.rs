@@ -2,7 +2,7 @@
 //!
 //! Codex's TUI leaves its named colors (red, green, cyan, …) and the screen
 //! background to the terminal. So this sets the terminal's own palette from
-//! Harness's Codegraff theme (`crates/theme/src/builtins.rs`: `terminal_background`,
+//! CodeGraff's Codegraff theme (`crates/theme/src/builtins.rs`: `terminal_background`,
 //! `ansi`, `accent`) with the OSC color sequences, and puts it back on exit.
 //! It also installs a matching syntax/accent `.tmTheme`, which is how Codex
 //! takes custom colors for code, diffs and the accent.

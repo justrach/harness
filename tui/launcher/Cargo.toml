@@ -3,7 +3,7 @@ name = "harness-tui"
 version = "0.1.0"
 edition = "2024"
 publish = false
-description = "Codex's terminal UI, connected to the Harness bridge instead of Codex's own agent runtime."
+description = "Codex's terminal UI, connected to the CodeGraff bridge instead of Codex's own agent runtime."
 
 [[bin]]
 name = "harness-tui"

@@ -50,7 +50,7 @@ fn part(value: &Value) -> Option<MessagePartRecord> {
             }
             Some(MessagePartRecord::Text {
                 id,
-                text: format!("Native visual: {title} — open in Harness desktop"),
+                text: format!("Native visual: {title} — open in CodeGraff desktop"),
             })
         }
         "image" => {
@@ -415,7 +415,7 @@ mod tests {
                 },
                 MessagePartRecord::Text {
                     id: "v".into(),
-                    text: "Native visual: Overview — open in Harness desktop".into()
+                    text: "Native visual: Overview — open in CodeGraff desktop".into()
                 },
                 MessagePartRecord::Text {
                     id: "after".into(),
@@ -444,7 +444,7 @@ mod tests {
                 part(&json!({"id": "v", "kind": "visual", "title": title})),
                 Some(MessagePartRecord::Text {
                     id: "v".into(),
-                    text: format!("Native visual: {title} — open in Harness desktop"),
+                    text: format!("Native visual: {title} — open in CodeGraff desktop"),
                 })
             );
         }

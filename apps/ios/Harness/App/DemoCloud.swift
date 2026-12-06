@@ -28,10 +28,10 @@ final class DemoCloud {
         let sandboxes = CodegraffSandboxes(enabled: true, sandboxes: [
             CodegraffSandbox(id: "cnd_7f3a91c0d2e4", provider: "fleet", state: "running",
                              expiresAt: .string(iso(24 * 60)), harness: true,
-                             deviceName: "Harness cloud 7f3a", keepRunning: true,
+                             deviceName: "CodeGraff cloud 7f3a", keepRunning: true,
                              cpu: 2, memoryGiB: 4, diskGiB: 40, pricePerHourMicroUsd: 100_000),
             CodegraffSandbox(id: "cnd_51c2b8e07a19", provider: "fleet", state: "paused",
-                             harness: true, deviceName: "Harness cloud 51c2", keepRunning: false,
+                             harness: true, deviceName: "CodeGraff cloud 51c2", keepRunning: false,
                              cpu: 4, memoryGiB: 8, diskGiB: 40, pricePerHourMicroUsd: 200_000),
         ], sizes: sizes)
 
@@ -74,7 +74,7 @@ final class DemoCloud {
         let suffix = String(UUID().uuidString.lowercased().replacingOccurrences(of: "-", with: "").prefix(12))
         sandboxes.sandboxes.append(CodegraffSandbox(
             id: "cnd_\(suffix)", provider: "fleet", state: "running", harness: true,
-            deviceName: "Harness cloud \(suffix.prefix(4))", keepRunning: true,
+            deviceName: "CodeGraff cloud \(suffix.prefix(4))", keepRunning: true,
             cpu: picked.map { Double($0.cpu) }, memoryGiB: picked.map { Double($0.memoryGiB) },
             diskGiB: picked.map { Double($0.diskGiB) }, pricePerHourMicroUsd: picked?.pricePerHourMicroUsd))
     }

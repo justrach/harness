@@ -35,7 +35,7 @@ struct GithubCIView: View {
         case failed(String)
     }
 
-    static let subtitle = "Run GitHub Actions jobs on Codegraff sandboxes, billed per second from your Codegraff credit."
+    static let subtitle = "Run GitHub Actions jobs on CodeGraff sandboxes, billed per second from your CodeGraff credit."
 
     private var hosts: [DeviceRow] { CodegraffHosts.hosts(model) }
 
@@ -62,7 +62,7 @@ struct GithubCIView: View {
         List {
             if hosts.isEmpty {
                 ContentUnavailableView("No computers yet", systemImage: "desktopcomputer",
-                    description: Text("GitHub CI is set up through the computers that run your agents. Open Harness on one and sign in."))
+                    description: Text("GitHub CI is set up through the computers that run your agents. Open CodeGraff on one and sign in."))
             } else {
                 Section {
                     Text(Self.subtitle)
@@ -117,7 +117,7 @@ struct GithubCIView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: { _ in
-            Text("Its repositories stop running jobs on Codegraff.")
+            Text("Its repositories stop running jobs on CodeGraff.")
         }
     }
 
@@ -143,7 +143,7 @@ struct GithubCIView: View {
             switch GithubRunnerRules.panel(runners) {
             case .signedOut:
                 Section {
-                    Text("This computer isn't signed in to Codegraff. Sign in with Codegraff in Harness on it to run GitHub Actions on Codegraff.")
+                    Text("This computer isn't signed in to CodeGraff. Sign in with CodeGraff on it to run GitHub Actions on CodeGraff.")
                         .foregroundStyle(.secondary)
                 }
                 .harnessListRow()
@@ -170,15 +170,15 @@ struct GithubCIView: View {
         default: waiting ? "Waiting for GitHub…" : "Connect GitHub"
         }
         let note: String? = switch panel {
-        case .unavailable: "GitHub CI isn't available on Codegraff yet. This page fills in once it is."
-        case .comingSoon: "GitHub CI is coming soon to your Codegraff account."
+        case .unavailable: "GitHub CI isn't available on CodeGraff yet. This page fills in once it is."
+        case .comingSoon: "GitHub CI is coming soon to your CodeGraff account."
         default:
-            waiting ? "Finish installing the Codegraff app on GitHub in your browser. This page updates when you come back."
-                : url == nil ? "Codegraff didn't send an install link. Try Refresh." : nil
+            waiting ? "Finish installing the CodeGraff GitHub app in your browser. This page updates when you come back."
+                : url == nil ? "CodeGraff didn't send an install link. Try Refresh." : nil
         }
         Section {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Run GitHub Actions on Codegraff")
+                Text("Run GitHub Actions on CodeGraff")
                     .font(.body.weight(.medium))
                 Text(GithubRunnerRules.explainer)
                     .font(.footnote)
@@ -218,7 +218,7 @@ struct GithubCIView: View {
             }
             .accessibilityIdentifier("github-ci-copy-snippet")
         } header: {
-            Text("In a workflow, run a job on Codegraff:")
+            Text("In a workflow, run a job on CodeGraff:")
         }
         .harnessListRow()
     }
@@ -263,7 +263,7 @@ struct GithubCIView: View {
             }
             concurrencyRow(installation)
             if installation.repos.isEmpty {
-                Text("No repositories yet. Choose them in the Codegraff app's settings on GitHub.")
+                Text("No repositories yet. Choose them in the CodeGraff GitHub app's settings.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -381,7 +381,7 @@ struct GithubCIView: View {
                         .overlay(Capsule().stroke(Theme.border))
                 }
                 Spacer(minLength: 0)
-                Toggle("Run \(repo.fullName) jobs on Codegraff", isOn: Binding(
+                Toggle("Run \(repo.fullName) jobs on CodeGraff", isOn: Binding(
                     get: { repo.enabled },
                     set: { on in
                         Task { await act(.repo(installationId: id, fullName: repo.fullName, enabled: on)) }

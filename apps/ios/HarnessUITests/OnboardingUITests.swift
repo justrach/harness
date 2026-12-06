@@ -17,7 +17,7 @@ final class OnboardingUITests: XCTestCase {
     func testNoComputerExplainsWhatToDoAndOffersTheLink() {
         let app = launch("-onboarding-nocomputer")
         XCTAssertTrue(app.staticTexts["Bring in your agent"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts["Get Harness on your computer"].exists)
+        XCTAssertTrue(app.staticTexts["Get CodeGraff on your computer"].exists)
         XCTAssertTrue(app.buttons["onboarding-copy-link"].exists)
         XCTAssertTrue(app.buttons["onboarding-share-link"].exists)
         for id in ["graff", "claude-code", "codex"] {
@@ -30,7 +30,7 @@ final class OnboardingUITests: XCTestCase {
         let app = launch("-onboarding-noagent")
         XCTAssertTrue(app.staticTexts["Bring in your agent"].waitForExistence(timeout: 10))
         // A computer is online, so there is no download prompt.
-        XCTAssertFalse(app.staticTexts["Get Harness on your computer"].exists)
+        XCTAssertFalse(app.staticTexts["Get CodeGraff on your computer"].exists)
         XCTAssertTrue(agent(app, "graff").waitForExistence(timeout: 5))
         XCTAssertEqual(agent(app, "graff").value as? String, "off")
         XCTAssertTrue(agent(app, "graff").label.contains("Switched off on MacBook Pro"))

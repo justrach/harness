@@ -48,7 +48,7 @@ pub struct ImportReport {
     pub fallbacks: Vec<String>,
     pub dropped: Vec<String>,
     pub warnings: Vec<String>,
-    /// Deterministic repairs made after mapping so the compiled Harness roles
+    /// Deterministic repairs made after mapping so the compiled CodeGraff roles
     /// remain usable without erasing the source theme's syntax identity.
     #[serde(default)]
     pub adjustments: Vec<ImportAdjustment>,
@@ -625,7 +625,7 @@ fn convert(theme: NormalizedTheme, options: ImportOptions) -> Result<ImportResul
     };
     let mut output = registry
         .variant(base_id)
-        .expect("Harness base theme exists")
+        .expect("CodeGraff base theme exists")
         .clone();
     let fallback_background = output.colors.background;
     output.id = options.id.clone();
@@ -645,7 +645,7 @@ fn convert(theme: NormalizedTheme, options: ImportOptions) -> Result<ImportResul
         ..ImportReport::default()
     };
     report.fallbacks.push(
-        "surface treatment inferred as opaque because VS Code palettes target solid workbench backgrounds; the user's Harness surface preference can override it"
+        "surface treatment inferred as opaque because VS Code palettes target solid workbench backgrounds; the user's CodeGraff surface preference can override it"
             .into(),
     );
     macro_rules! apply {
@@ -838,7 +838,7 @@ fn convert(theme: NormalizedTheme, options: ImportOptions) -> Result<ImportResul
     } else {
         report
             .fallbacks
-            .push("accent.* retained the Harness fallback; curate a native accent".into());
+            .push("accent.* retained the CodeGraff fallback; curate a native accent".into());
     }
 
     apply!(

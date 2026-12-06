@@ -239,7 +239,7 @@ pub fn dialog(c: *ui.Context, a: *App, k: theme.Colors) void {
                 // stays.
                 _ = c.leaf(.{ .width = .{ .px = 13 }, .height = .{ .px = 14 } }, .none, null);
             }
-            ui.text(c, "Harness finds light and dark variants automatically.", .{ .size = 11, .line_height = 16, .color = k.muted });
+            ui.text(c, "CodeGraff finds light and dark variants automatically.", .{ .size = 11, .line_height = 16, .color = k.muted });
         }
         if (d.err.items.len > 0) {
             space(c, 12);

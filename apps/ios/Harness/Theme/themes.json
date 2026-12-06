@@ -220,12 +220,12 @@
     },
     {
       "id": "codegraff",
-      "name": "Codegraff",
+      "name": "CodeGraff",
       "variants": [
         {
           "id": "codegraff-light",
           "familyId": "codegraff",
-          "name": "Codegraff Light",
+          "name": "CodeGraff Light",
           "appearance": "light",
           "recommendedSurfaceTreatment": "opaque",
           "colors": {
@@ -325,13 +325,13 @@
             "url": "https://github.com/justrach/codegraff",
             "revision": "20652a1f7587971a07349b2e26ef12aaf2cdf443",
             "license": "MIT",
-            "assetHash": "sha256:22a537be5df876447f4e80ff34be91e6fbdb024f8c5e6119744ccc2677a7d897"
+            "assetHash": "sha256:689d6971a4f774c6093be52e8e26ae3199fad7da1313661fec89dedef8dd01fc"
           }
         },
         {
           "id": "codegraff-dark",
           "familyId": "codegraff",
-          "name": "Codegraff Dark",
+          "name": "CodeGraff Dark",
           "appearance": "dark",
           "recommendedSurfaceTreatment": "opaque",
           "colors": {
@@ -431,7 +431,7 @@
             "url": "https://github.com/justrach/codegraff",
             "revision": "20652a1f7587971a07349b2e26ef12aaf2cdf443",
             "license": "MIT",
-            "assetHash": "sha256:f350fa26c992877421e0e44fee5b10d72481d2db62e3e6a259c524c5c479a3ad"
+            "assetHash": "sha256:25d8ed5590b0f87db228733e7162a8c636cf7b018679f571f471f5c9fcb201f0"
           }
         }
       ]
@@ -542,8 +542,8 @@
             "format": "native-palette-adaptation",
             "url": "https://www.dexthemes.com/codex/dark",
             "revision": "opencodex-v1",
-            "license": "Harness LICENSE (modified AGPL-3.0)",
-            "assetHash": "sha256:7a691e150a88f0005e291af3e3063b5c8aed887d4bf951eb7c38d832a737af8f"
+            "license": "CodeGraff LICENSE (modified AGPL-3.0)",
+            "assetHash": "sha256:106c52477e9ebcd9298a2b519359185a3c9104fd801b05eac9cd4e03625ea1c2"
           }
         },
         {
@@ -648,8 +648,8 @@
             "format": "native-palette-adaptation",
             "url": "https://www.dexthemes.com/codex/dark",
             "revision": "opencodex-v1",
-            "license": "Harness LICENSE (modified AGPL-3.0)",
-            "assetHash": "sha256:1e7d7d340135c6595c36bf0c51ec1a486195cba90609c21b769812f022d84cdf"
+            "license": "CodeGraff LICENSE (modified AGPL-3.0)",
+            "assetHash": "sha256:812c2c69f9d33cd458a70ba1e01cb62cb11f6d0d24b8a39b2b67d48596df1d71"
           }
         }
       ]

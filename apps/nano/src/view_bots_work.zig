@@ -127,7 +127,7 @@ pub fn sections(c: *ui.Context, a: *App, k: theme.Colors, bot: bots.Bot, inner_w
             ui.text(c, next, .{ .size = 12, .line_height = 18, .color = if (s.routine.missed_open > 0) k.warning else k.muted.alpha(0.75) });
             if (row.clicked() and !std.mem.eql(u8, s.bot, bot.name)) bots.openBot(a, s.bot);
         }
-        if (slots.items.len == 0) empty(c, k, "Nothing scheduled. A routine is added on a bot's page. Routines run only while Harness is open.", inner_w);
+        if (slots.items.len == 0) empty(c, k, "Nothing scheduled. A routine is added on a bot's page. Routines run only while CodeGraff is open.", inner_w);
         more(c, k, slots.items.len - @min(slots.items.len, cap));
     }
 

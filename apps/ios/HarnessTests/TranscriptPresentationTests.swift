@@ -93,7 +93,7 @@ final class TranscriptPresentationTests: XCTestCase {
     }
 
     func testTypedAuthenticationFailuresKeepTheirErrorPresentation() {
-        let message = "Harness updated to v0.2.190 — picking this run back up"
+        let message = "CodeGraff updated to v0.2.190 — picking this run back up"
         let typed = ErrorChipView(message: message, allowNotice: false)
         XCTAssertFalse(typed.isNotice)
         XCTAssertEqual(typed.label, "Error")

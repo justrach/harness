@@ -17,7 +17,7 @@ const App = @import("app.zig").App;
 const Allocator = std.mem.Allocator;
 const json = std.json;
 
-const offline_line = "Offline. Open Harness on this computer to check its updates.";
+const offline_line = "Offline. Open CodeGraff on this computer to check its updates.";
 const reply_timeout: f64 = 30; // `UPDATE_CHECK_TIMEOUT`
 
 pub const Mode = enum { managed, desktop, manual };
@@ -63,7 +63,7 @@ pub const Summary = struct { line: []const u8, can_queue: bool };
 /// number or an OS. `a` holds a line that names an error.
 pub fn summary(a: Allocator, s: Status) Summary {
     const host = s.host orelse return .{
-        .line = "This older host doesn't report update controls. Update Harness on it once to enable remote scheduling.",
+        .line = "This older host doesn't report update controls. Update CodeGraff on it once to enable remote scheduling.",
         .can_queue = false,
     };
     switch (host.mode) {

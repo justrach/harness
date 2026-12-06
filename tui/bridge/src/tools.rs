@@ -1,4 +1,4 @@
-//! Harness tool calls as Codex thread items.
+//! CodeGraff tool calls as Codex thread items.
 //!
 //! The TUI renders by item type: `commandExecution` rows, grouped "Explored" reads and
 //! searches (from `commandActions`), and `fileChange` items drawn as syntax-highlighted

@@ -21,7 +21,7 @@ enum CodegraffHosts {
     /// A load that failed: an older computer, or the relay's reason.
     static func loadFailure(_ error: Error, deviceName: String) -> String {
         if case RelayError.rpc(let message) = error, message.contains("unknown method") {
-            return "Update Harness on \(deviceName) to manage this from your phone."
+            return "Update CodeGraff on \(deviceName) to manage this from your phone."
         }
         let reason = (error as? RelayError)?.errorDescription ?? describeTransportError(error)
         return "Couldn't reach \(deviceName): \(reason)"
@@ -109,7 +109,7 @@ struct CloudSandboxesView: View {
         List {
             if hosts.isEmpty {
                 ContentUnavailableView("No computers yet", systemImage: "desktopcomputer",
-                    description: Text("Cloud sandboxes are managed through the computers that run your agents. Open Harness on one and sign in."))
+                    description: Text("Cloud sandboxes are managed through the computers that run your agents. Open CodeGraff on one and sign in."))
             } else {
                 if hosts.count > 1 {
                     CodegraffHostPicker(hosts: hosts, deviceId: Binding(
@@ -175,7 +175,7 @@ struct CloudSandboxesView: View {
             .harnessListRow()
         case .loaded(nil):
             Section {
-                Text("This computer isn't signed in to Codegraff. Sign in with Codegraff in Harness on it to use cloud sandboxes.")
+                Text("This computer isn't signed in to CodeGraff. Sign in with CodeGraff on it to use cloud sandboxes.")
                     .foregroundStyle(.secondary)
             }
             .harnessListRow()
@@ -183,7 +183,7 @@ struct CloudSandboxesView: View {
         case .loaded(let list?):
             if !list.enabled {
                 Section {
-                    Text("Harness on this computer doesn't offer cloud sandboxes.")
+                    Text("CodeGraff on this computer doesn't offer cloud sandboxes.")
                         .foregroundStyle(.secondary)
                 }
                 .harnessListRow()
@@ -327,7 +327,7 @@ struct CloudSandboxesView: View {
             .disabled(creating || busy != nil || turningOffAll)
             .accessibilityIdentifier("cloud-create")
         } header: {
-            Text("Harness cloud")
+            Text("CodeGraff cloud")
         } footer: {
             Text(CloudSandboxRules.createDescription)
         }

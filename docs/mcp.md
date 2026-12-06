@@ -1,4 +1,4 @@
-# Harness MCP server
+# CodeGraff MCP server
 
 `harness mcp` serves the Model Context Protocol on stdin/stdout and proxies every
 tool into the running engine's localhost IPC (`ws://127.0.0.1:$HARNESS_IPC_PORT`,
@@ -165,18 +165,18 @@ file and adds its own log line with `graff bot log`.
 
 ## Graff delegated-context diagnostics
 
-Graff's `run_task` accepts explicit reference `context`; Harness does not inherit
+Graff's `run_task` accepts explicit reference `context`; CodeGraff does not inherit
 or replay the parent transcript, rewrite that argument, or select another
 provider/account. The configured agent owns the MCP tool schema and execution.
 
 When graff forwards `_meta["codegraff/runTask"]` on a completed ACP tool update,
-Harness shows supplied/used **UTF-8 bytes** and whether the reference was
+CodeGraff shows supplied/used **UTF-8 bytes** and whether the reference was
 summarized. These are not token counts or the parent conversation's occupancy.
 Only bounded diagnostic fields are synchronized, never the caller context or
 task answer. Repeated completion metadata updates the same diagnostic row.
 
 The print-mode runner currently exposes no per-task usage or settled charge.
-Harness displays that unavailability and its reason, not a zero-dollar charge
+CodeGraff displays that unavailability and its reason, not a zero-dollar charge
 or a list-rate estimate. Diagnostics never add to account totals; the selected
 provider's account usage remains authoritative. Older graff versions that do
 not forward the metadata simply omit the diagnostic row. This change does not

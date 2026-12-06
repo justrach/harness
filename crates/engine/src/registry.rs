@@ -815,7 +815,7 @@ pub fn default_registry() -> HarnessRegistry {
         Box::new(|| harness_adapters::AcpHarness::antigravity().installed()),
         Box::new(|| Ok(Arc::new(harness_adapters::AcpHarness::antigravity()) as Arc<dyn Harness>)),
     );
-    // Exo over ACP through Harness's own bridge (`harness exo-acp` → Exo's
+    // Exo over ACP through CodeGraff's own bridge (`harness exo-acp` → Exo's
     // agent-cli socket), same lazy pattern: the static descriptor mirrors
     // AcpHarness::exo() exactly. One whole reply per exchange, so steers
     // wait for the turn boundary; Exo owns its model and effort.

@@ -1,4 +1,4 @@
-//! The Harness account's lost-session strip (#300), separate from provider
+//! The CodeGraff account's lost-session strip (#300), separate from provider
 //! reauthentication. Its marker belongs to the local engine's data directory.
 const nanoui = @import("nanoui");
 const ui = nanoui.ui;

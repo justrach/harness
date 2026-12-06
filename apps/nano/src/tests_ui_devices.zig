@@ -120,13 +120,13 @@ test "Settings › Devices: only a remote computer has Updates, and only the ope
     try t.clickText("Updates");
     t.settle(1);
     try testing.expect(t.hasText("Hide updates"));
-    try testing.expect(t.containsText("Offline. Open Harness"));
+    try testing.expect(t.containsText("Offline. Open CodeGraff"));
     try testing.expect(a.view.devices.updates.watch == null);
     try testing.expect(!sentMethod(&a, "UpdateStatus"));
     try t.clickText("Hide updates");
     t.settle(1);
     try testing.expect(t.hasText("Updates"));
-    try testing.expect(!t.containsText("Offline. Open Harness"));
+    try testing.expect(!t.containsText("Offline. Open CodeGraff"));
 
     // Online, it's watched while open, and no longer once the page is left.
     a.devices.items[1].last_seen_ms = a.nowMs();

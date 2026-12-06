@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and run an isolated macOS development bundle ("Harness Dev"). It has
+# Build and run an isolated macOS development bundle ("CodeGraff Dev"). It has
 # its own bundle id (harness.codegraff.app.dev), data directory and engine IPC
 # port. The id must differ from the release's: macOS privacy keeps one grant
 # per bundle id pinned to one signature, so a shared id made a Screen Recording
@@ -18,7 +18,7 @@ DATA_DIR="${HARNESS_DEV_DATA_DIR:-$DEV_ROOT/data}"
 IPC_PORT="${HARNESS_DEV_IPC_PORT:-49777}"
 
 if pgrep -f -x "$CONTENTS/MacOS/harness" >/dev/null 2>&1; then
-  echo "Harness is already running. Quit it before rebuilding the signed bundle." >&2
+  echo "CodeGraff is already running. Quit it before rebuilding the signed bundle." >&2
   exit 1
 fi
 
@@ -79,7 +79,7 @@ fi
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 "$LSREGISTER" -f "$APP"
 
-echo "running Harness Dev (bundle $BUNDLE_ID, data $DATA_DIR, IPC $IPC_PORT)" >&2
+echo "running CodeGraff Dev (bundle $BUNDLE_ID, data $DATA_DIR, IPC $IPC_PORT)" >&2
 # LaunchServices must own the process. Launching Contents/MacOS/harness directly
 # makes TCC attribute Screen Recording to the terminal (Warp, Terminal, etc.).
 # -W keeps the script attached until the app exits. Runtime logs remain in the

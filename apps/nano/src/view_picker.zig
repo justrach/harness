@@ -1,4 +1,4 @@
-//! Harness's model picker, two steps (crates/ui/src/pickers/model_preview.rs,
+//! CodeGraff's model picker, two steps (crates/ui/src/pickers/model_preview.rs,
 //! after Phil Hedayatnia's preview): agent tabs, a search, and the models
 //! grouped by the route they're served through, a detail card floating
 //! beside the row under the pointer; a click opens the model's page, with
@@ -757,7 +757,7 @@ fn detail(c: *ui.Context, a: *App, k: theme.Colors, r: models.Row, row: ui.Rect,
 }
 
 /// The model's page (`preview_reasoning`): back to the models, the model
-/// Brand/maker accent colour for a model's reasoning control, using Harness's
+/// Brand/maker accent colour for a model's reasoning control, using CodeGraff's
 /// `models.brandHex` mapping with contrast clamping on light surfaces.
 pub fn modelEffortColor(m: workspace.Model, harness_id: []const u8, k: theme.Colors) ui.Color {
     const raw: ui.Color = if (models.brandHex(m, harness_id, k.dark)) |hx| ui.Color.hex(hx) else k.accent;

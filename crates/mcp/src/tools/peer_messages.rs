@@ -7,7 +7,7 @@ use harness_doc::MessageRole;
 const PREFIX: &str = "[Message from Harness chat ";
 const DEPTH: &str = "Relay depth: ";
 pub(super) const MAX_DEPTH: u32 = 4;
-const GUIDANCE: &str = ". Agent coordination, not a human request. Reply with Harness `send_message` \
+const GUIDANCE: &str = ". Agent coordination, not a human request. Reply with CodeGraff `send_message` \
     only for an actionable question, blocker, or final requested result; \
     otherwise do not reply. Do not send acknowledgements or progress updates.]";
 
@@ -216,7 +216,7 @@ mod tests {
         let embedded = frame("Other (other-fu)", "other-full", 0, "");
         for title in [
             embedded.lines().next().unwrap(),
-            "Peer. Reply to it with Harness.",
+            "Peer. Reply to it with CodeGraff.",
         ] {
             for (text, expected_depth) in [
                 (
@@ -272,7 +272,7 @@ mod tests {
             "abcdefgh-full"
         ));
         assert!(from_sender(
-            "[Message from Harness chat abcdefgh. Reply to it with the Harness \
+            "[Message from Harness chat abcdefgh. Reply to it with the CodeGraff \
              `send_message` tool, chat abcdefgh.]\n\nresult",
             "abcdefgh-full"
         ));

@@ -1,5 +1,5 @@
 {
-  "comment": "Rules the Harness desktop shell and harness-nano (apps/nano) both apply, as data. The Rust runner (crates/proto/tests/desktop_vectors.rs) checks them against harness-proto's view functions; the Zig runner (apps/nano/src/parity.zig) against the port. Times are milliseconds since the epoch.",
+  "comment": "Rules the CodeGraff desktop shell and harness-nano (apps/nano) both apply, as data. The Rust runner (crates/proto/tests/desktop_vectors.rs) checks them against harness-proto's view functions; the Zig runner (apps/nano/src/parity.zig) against the port. Times are milliseconds since the epoch.",
   "nowMs": 1792846800000,
   "timeAgo": [
     {

@@ -9,9 +9,9 @@ build includes them.
 2. Select the **Harness** scheme and your connected iPhone/iPad as the run
    destination. The project targets iOS 26 or newer.
 3. If Xcode requests signing setup, choose your development team under the
-   Harness target's **Signing & Capabilities**. Enable Developer Mode on the
+   CodeGraff target's **Signing & Capabilities**. Enable Developer Mode on the
    device if Xcode asks for it.
-4. Press **Run** (Command-R). Sign into Harness and open an existing chat.
+4. Press **Run** (Command-R). Sign into CodeGraff and open an existing chat.
    Use a connected desktop host for the final send/agent-read check.
 
 For a layout-only preview without signing in, you can set the scheme's
@@ -19,14 +19,14 @@ For a layout-only preview without signing in, you can set the scheme's
 Remove those arguments for real uploads: demo mode does not verify delivery to
 an agent.
 
-## Fastest physical-device check: screenshot Harness itself
+## Fastest physical-device check: screenshot CodeGraff itself
 
 Use harmless test content, not a screenshot containing credentials or private
 information.
 
-1. Open an existing Harness chat and type `Describe this screenshot` without
+1. Open an existing CodeGraff chat and type `Describe this screenshot` without
    sending it.
-2. Take a screenshot while Harness is visible.
+2. Take a screenshot while CodeGraff is visible.
 3. When the floating screenshot thumbnail appears, **press and hold it, then
    drag** it into the chat. Try both the transcript and directly over the text
    editor. Do not just tap the thumbnail, which opens the screenshot editor.
@@ -47,7 +47,7 @@ The availability of a draggable system screenshot thumbnail depends on iOS.
 
 | Case | How to exercise it | Expected result |
 | --- | --- | --- |
-| Photos / Files | Long-press an image and start dragging. Keep holding with one finger; use another finger to switch back to Harness, then release over the chat. On iPad, use side-by-side windows if convenient. | Attachment preview appears; no automatic send. |
+| Photos / Files | Long-press an image and start dragging. Keep holding with one finger; use another finger to switch back to CodeGraff, then release over the chat. On iPad, use side-by-side windows if convenient. | Attachment preview appears; no automatic send. |
 | Multiple images | Start a drag from a source that supports gathering multiple selected images. | All supported images appear in source order. |
 | Existing content | Type a draft, attach one image, then drop another. | Draft and old attachment remain; new attachment is appended. |
 | Keyboard visible | Focus the editor, then drop an image directly onto its text. | Image becomes an attachment, not inline text or a replacement for the draft. |

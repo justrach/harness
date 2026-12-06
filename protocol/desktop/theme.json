@@ -1,5 +1,5 @@
 {
-  "comment": "Harness desktop's default themes, Codegraff Dark and Light, as the roles harness-theme::ThemeRegistry::desktop_builtin derives (crates/theme/src/builtins.rs, lib.rs). Colours are #rrggbb or #rrggbbaa, as harness_theme::Color prints them. Runners: crates/theme/tests/desktop_theme_vectors.rs and apps/nano/src/parity.zig (theme.colors).",
+  "comment": "CodeGraff desktop's default themes, CodeGraff Dark and Light, as the roles harness-theme::ThemeRegistry::desktop_builtin derives (crates/theme/src/builtins.rs, lib.rs). Colours are #rrggbb or #rrggbbaa, as harness_theme::Color prints them. Runners: crates/theme/tests/desktop_theme_vectors.rs and apps/nano/src/parity.zig (theme.colors).",
   "variants": [
     {
       "id": "codegraff-dark",

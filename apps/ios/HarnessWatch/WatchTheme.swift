@@ -1,5 +1,5 @@
-// Harness's look on the Watch: the Codegraff Dark palette from
-// Harness/Theme/themes.json (`codegraff-dark`), Geist, and the Harness mark.
+// CodeGraff's look on the Watch: the CodeGraff Dark palette from
+// Harness/Theme/themes.json (`codegraff-dark`), Geist, and the CodeGraff mark.
 // The Watch has no theme picker, so the colours are fixed here.
 
 import SwiftUI

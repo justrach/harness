@@ -96,7 +96,7 @@ pub fn blurb(id: Id) []const u8 {
         .devin => "Cognition's Devin agent (devin CLI).",
         .grok => "xAI's Grok Build agent (grok CLI).",
         .hermes => "Nous Research's Hermes Agent (hermes CLI).",
-        .graff => "codegraff's graff agent over ACP (graff CLI).",
+        .graff => "the graff agent over ACP (graff CLI).",
         .pi => "The pi coding agent (pi CLI).",
         .opencode => "SST's opencode agent (opencode CLI).",
         .antigravity => "Google's Antigravity agent over ACP (agy acp).",
@@ -183,9 +183,9 @@ pub fn installLabel(a: Allocator, name: []const u8) ![]const u8 {
 /// What graff's Install or Install beta says once done.
 pub fn graffInstallNotice(beta: bool) []const u8 {
     return if (beta)
-        "Codegraff engine beta installed. New chats use the updated engine; open chats keep their current session."
+        "graff engine beta installed. New chats use the updated engine; open chats keep their current session."
     else
-        "Codegraff engine updated. New chats use the updated engine; open chats keep their current session.";
+        "graff engine updated. New chats use the updated engine; open chats keep their current session.";
 }
 
 /// Whether detection alone switches an agent on (`registry::default_on`).

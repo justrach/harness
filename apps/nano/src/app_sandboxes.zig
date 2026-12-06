@@ -1,7 +1,7 @@
 //! The account's Codegraff cloud sandboxes, kept on the app for every view
 //! that shows them (state/cloud_sandboxes.rs): the "Cloud sandbox running"
 //! strip in the sidebar's foot, its chip while the sidebar is closed, and
-//! Settings › Accounts' card. A sandbox started from Harness keeps running,
+//! Settings › Accounts' card. A sandbox started from CodeGraff keeps running,
 //! billed, until it is turned off, so the list is read when the engine
 //! attaches, after a Codegraff sign-in, after a create or turn-off, and every
 //! 60 seconds while anything runs. A failed read keeps the last answer.

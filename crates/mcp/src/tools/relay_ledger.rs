@@ -1,8 +1,8 @@
-//! Relay depth for peer mail that never enters a Harness transcript
+//! Relay depth for peer mail that never enters a CodeGraff transcript
 //! (codegraff#1803).
 //!
 //! Mail sent through graff's peer inbox reaches the recipient's model but not
-//! its Harness transcript, so the recipient's next `send_message` would read
+//! its CodeGraff transcript, so the recipient's next `send_message` would read
 //! depth 0 and two busy graff chats could relay past the cap. The sender
 //! records the depth it delivered at, keyed by recipient chat; the recipient
 //! counts the larger of that and its transcript's depth.

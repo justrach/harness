@@ -26,7 +26,7 @@ pub fn mode(a: *const App) Mode {
 /// (`AccentPreset`, theme/src/lib.rs).
 pub const Preset = struct { name: []const u8, label: []const u8, dark: u24, light: u24 };
 pub const presets = [_]Preset{
-    .{ .name = "harness", .label = "Harness", .dark = 0x8b7cf6, .light = 0x5b43e8 },
+    .{ .name = "harness", .label = "CodeGraff", .dark = 0x8b7cf6, .light = 0x5b43e8 },
     .{ .name = "orange", .label = "Orange", .dark = 0xfb923c, .light = 0xc2410c },
     .{ .name = "amber", .label = "Amber", .dark = 0xfbbf24, .light = 0xa16207 },
     .{ .name = "green", .label = "Green", .dark = 0x4ade80, .light = 0x15803d },
@@ -66,7 +66,7 @@ const phi: f32 = 1.618;
 
 pub fn page(c: *ui.Context, a: *App, k: theme.Colors) void {
     set.header(c, k, "Appearance", null);
-    set.subtitle(c, k, "Choose how Harness looks. These settings stay on this device.", true);
+    set.subtitle(c, k, "Choose how CodeGraff looks. These settings stay on this device.", true);
     caption(c, k, "Appearance");
     options(c, a, k);
     caption(c, k, "Theme");
@@ -331,7 +331,7 @@ fn themeCard(c: *ui.Context, a: *App, k: theme.Colors) void {
         const r = set.row(c, k, true, false);
         defer r.end();
         set.tile(c, k, .monitor);
-        words(c, k, "Default system theme", "Follow macOS Light and Dark automatically with Harness's built-in desktop palette.", 124);
+        words(c, k, "Default system theme", "Follow macOS Light and Dark automatically with CodeGraff's built-in desktop palette.", 124);
         ui.spacer(c);
         ui.key(c, "settings-default-system-theme");
         if (isSystemDefault(a)) {
@@ -543,7 +543,7 @@ fn windowCard(c: *ui.Context, a: *App, k: theme.Colors) void {
     words(c, k, "New thread composer background", "Add an image behind the composer on empty new threads.", 10 + 2 * 10 + @ceil(c.text.width("Choose image", .{ .size = 11.5 })));
     const act = ui.div(c).row().pl(10).gap(6);
     defer act.end();
-    if (compactAction(c, k, "Choose image")) a.setNotice("A composer background isn't in Harness Nano yet: use Harness.");
+    if (compactAction(c, k, "Choose image")) a.setNotice("A composer background isn't in CodeGraff Nano yet: use the full CodeGraff app.");
 }
 
 /// `compact_action`: a small bordered button.
@@ -594,7 +594,7 @@ fn motionCard(c: *ui.Context, a: *App, k: theme.Colors) void {
     const r = set.row(c, k, false, false);
     defer r.end();
     set.tile(c, k, .@"action-play");
-    words(c, k, "Pause animations in background", "Hold animations still while Harness isn't the focused window. Saves CPU and battery.", 42);
+    words(c, k, "Pause animations in background", "Hold animations still while CodeGraff isn't the focused window. Saves CPU and battery.", 42);
     if (switch_(c, k, a.settings.get(.pause_animations_in_background), 10)) a.settings.toggle(.pause_animations_in_background);
 }
 
@@ -627,14 +627,14 @@ fn fonts(c: *ui.Context, a: *App, k: theme.Colors) void {
         const size = a.settings.number(f[4]) orelse f[5];
         const pair = ui.div(c).row().gap(8);
         defer pair.end();
-        if (dropdown(c, k, 220, familyLabel(family))) a.setNotice("Choosing a font isn't in Harness Nano yet: use Harness.");
+        if (dropdown(c, k, 220, familyLabel(family))) a.setNotice("Choosing a font isn't in CodeGraff Nano yet: use the full CodeGraff app.");
         if (dropdown(c, k, 128, c.print("{d} px", .{size}))) {
             if (comptime std.mem.eql(u8, f[4], "uiFontSize")) {
                 const cur = a.settings.uiFontSize();
                 const next = if (cur >= 20) @as(f32, 12) else @import("settings.zig").stepUiFontSize(cur, 1);
                 a.settings.setUiFontSize(next);
             } else {
-                a.setNotice("Choosing a size isn't in Harness Nano yet: use Harness.");
+                a.setNotice("Choosing a size isn't in CodeGraff Nano yet: use the full CodeGraff app.");
             }
         }
     }

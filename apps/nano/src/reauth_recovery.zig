@@ -320,7 +320,7 @@ pub fn startSupported(p: Provider, s: accounts.Start) bool {
 pub const resume_prompt = "Continue where you left off. The previous turn stopped because " ++
     "ChatGPT needed reconnecting; it is connected again now.";
 
-/// Shown with the first steps. Harness has no signal for either case, so it
+/// Shown with the first steps. CodeGraff has no signal for either case, so it
 /// never says one applies, and never suggests turning account security off.
 pub const account_security_note = "If you recently reset your password or enrolled in " ++
     "Advanced Account Security (including Daybreak), ChatGPT may ask you to sign in again.";

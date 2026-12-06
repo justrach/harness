@@ -13,12 +13,12 @@ pub async fn update(edge_url: &str, check_only: bool) -> anyhow::Result<()> {
     let current = current_version();
     if !version_newer(&manifest.version, current) {
         println!(
-            "Harness {current} is up to date (latest: {}).",
+            "CodeGraff {current} is up to date (latest: {}).",
             manifest.version
         );
         return Ok(());
     }
-    println!("Harness {current} → {} available", manifest.version);
+    println!("CodeGraff {current} → {} available", manifest.version);
     if check_only {
         std::process::exit(1);
     }
@@ -52,7 +52,10 @@ pub async fn update(edge_url: &str, check_only: bool) -> anyhow::Result<()> {
             let data_dir = super::paths::data_dir();
             let staged = harness_update::stage_mac_app(edge_url, &manifest, &data_dir).await?;
             harness_update::apply_mac_app(&staged, &bundle)?;
-            println!("updated {} — relaunch Harness to finish.", bundle.display());
+            println!(
+                "updated {} — relaunch CodeGraff to finish.",
+                bundle.display()
+            );
             Ok(())
         }
         #[cfg(windows)]
@@ -60,7 +63,7 @@ pub async fn update(edge_url: &str, check_only: bool) -> anyhow::Result<()> {
             let staged = harness_update::windows::stage(edge_url, &manifest, &directory).await?;
             harness_update::windows::apply(&staged, &directory, false)?;
             println!(
-                "updated to {} — relaunch Harness to finish.",
+                "updated to {} — relaunch CodeGraff to finish.",
                 manifest.version
             );
             Ok(())

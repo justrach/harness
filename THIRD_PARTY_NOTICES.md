@@ -2,11 +2,11 @@
 
 ## Upstream application and CodeGraff artwork
 
-Harness is adapted from [Zeron](https://github.com/zeronsh/zeron),
+CodeGraff is adapted from [Zeron](https://github.com/zeronsh/zeron),
 Copyright (c) 2026 Wing. The original MIT license, including its permission
 and warranty notice, is retained verbatim in
 [`third_party/licenses/Zeron-MIT.txt`](third_party/licenses/Zeron-MIT.txt).
-The Harness license does not erase the MIT rights in that upstream material.
+The CodeGraff license does not erase the MIT rights in that upstream material.
 The content-reference parser, HTML document wrapper, carousel and scoped design
 controls in `crates/ui/src/markdown/content_reference.rs` and
 `crates/ui/src/browser/{document.rs,visualize.js,visualize-controls.js}` also adapt
@@ -21,10 +21,10 @@ Rach Pradhan and Yu Xi Lim and is distributed under its modified AGPLv3 terms;
 the complete notice is retained in
 [`third_party/licenses/CodeGraff-LICENSE.txt`](third_party/licenses/CodeGraff-LICENSE.txt).
 These images are credited to CodeGraff and are not claimed as original Harness
-contributions. The Harness app icon was created for this project with its
+contributions. The CodeGraff app icon was created for this project with its
 visual language aligned to the CodeGraff emblem.
 
-Harness bundles the following syntax-highlighting components. Unless noted otherwise, their parsers and queries are consumed from the pinned Rust crates listed in `Cargo.lock`. The Kotlin highlight query is maintained as Harness source code and is not attributed to the grammar crate.
+CodeGraff bundles the following syntax-highlighting components. Unless noted otherwise, their parsers and queries are consumed from the pinned Rust crates listed in `Cargo.lock`. The Kotlin highlight query is maintained as CodeGraff source code and is not attributed to the grammar crate.
 
 | Component | Version | License | Source |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Harness bundles the following syntax-highlighting components. Unless noted other
 | Tree-sitter TOML, Markdown, YAML, Swift, SQL, Lua, Nix, Make and Containerfile grammars and queries | pinned in `Cargo.lock` | MIT-compatible; see each crate | Crate repositories recorded in `Cargo.lock` |
 | Tree-sitter Kotlin grammar | 1.1.0 | MIT | https://github.com/tree-sitter-grammars/tree-sitter-kotlin |
 
-Harness also vendors the GPUI editor foundations below. Each crate is Apache-2.0; the license text ships beside the sources in `vendor/`.
+CodeGraff also vendors the GPUI editor foundations below. Each crate is Apache-2.0; the license text ships beside the sources in `vendor/`.
 
 | Component | Version | License | Source |
 | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Harness also vendors the GPUI editor foundations below. Each crate is Apache-2.0
 | mermaid-rs-renderer | 0.3.1 | MIT | https://github.com/1jehuang/mermaid-rs-renderer |
 | Ropey | 2.0.0-beta.1 | MIT | https://github.com/cessen/ropey |
 
-Harness's own source code is licensed under the terms in `LICENSE`. Bundled third-party components retain their respective licenses and notices.
+CodeGraff's own source code is licensed under the terms in `LICENSE`. Bundled third-party components retain their respective licenses and notices.
 
 ## Mathematical typesetting
 
@@ -60,7 +60,7 @@ The notice identifies the original LaTeX graphics bundle and its source.
 
 ## Symbols
 
-Harness bundles the SVG icon set and filename/folder associations from
+CodeGraff bundles the SVG icon set and filename/folder associations from
 [Symbols](https://github.com/miguelsolorio/vscode-symbols/tree/296ef1b62287fb2315cb5651e552e09e8c8e1de8).
 Symbols is MIT licensed. The complete upstream license and copyright notice is
 retained at `crates/ui/assets/file-icons/LICENSE.symbols`.
@@ -88,15 +88,15 @@ license retained as `LICENSE.mlx`). The oMLX favicon comes from `jundot/omlx`
 The desktop Harp adaptations reference the native sidebar surfaces from
 [dominikmartn/harp at bad92b3](https://github.com/dominikmartn/harp/blob/bad92b3fee6224941c9de92eaa3968a53e61ae6b/app/src/workspace/view/vertical_tabs.rs#L8983-L9107),
 declared as AGPL-3.0-only in their embedded provenance. Warm Harp's warm palette
-is authored in Harness, with the Harp layout reference retained in its source
+is authored in CodeGraff, with the Harp layout reference retained in its source
 metadata. The desktop Codegraff variants use that warm palette while retaining
 their Codegraff identities. This adaptation does not replace the shared mobile
 catalog.
 
-Harness includes manually curated palette adaptations derived from the projects
+CodeGraff includes manually curated palette adaptations derived from the projects
 below. The source repository and exact audited revision are also embedded in
 each resolved theme variant. These projects are not affiliated with or endorsed
-by Harness. Their names identify the corresponding palette adaptations.
+by CodeGraff. Their names identify the corresponding palette adaptations.
 
 | Theme project | Audited revision | License and upstream notice |
 | --- | --- | --- |
@@ -192,7 +192,7 @@ The macOS browser uses [Wry 0.56.0](https://github.com/tauri-apps/wry/tree/wry-v
 (MIT OR Apache-2.0) to host the system WebKit engine, with the `objc2` family
 of bindings (MIT) and `block2` (MIT). Exact versions and transitive dependencies
 are pinned in `Cargo.lock`. The browser integration is independently written
-Harness code.
+CodeGraff code.
 
 The Zui native overlay renderer adapts Apache-2.0 GPUI code from
 [`egoist/zed` at `57bd4fe`](https://github.com/egoist/zed/tree/57bd4fe181639797d395978d5de17bc9e10a6219/crates/gpui_macos).
@@ -211,7 +211,7 @@ license travels with its install. Its dependencies are MIT, ISC, BSD,
 Apache-2.0, and MPL-2.0 (`mediabunny`, `node-datachannel`, used only by its
 Android path) packages; the lockfile lists each one's license. The engine
 integration and the host script (`harness-sim-host.mjs`) are independently
-written Harness code.
+written CodeGraff code.
 
 ## Fonts
 

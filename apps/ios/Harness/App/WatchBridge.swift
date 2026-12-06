@@ -6,7 +6,7 @@
 // WatchConnectivity can launch the app in the background to hand an item
 // over, before any window exists. The inbox survives that: an item waits
 // until the account is restored, and a recording that needs the speech
-// permission waits until Harness is opened.
+// permission waits until CodeGraff is opened.
 
 import Foundation
 import OSLog
@@ -131,7 +131,7 @@ final class WatchBridge: NSObject {
         guard !draining, let model, !saved.inbox.isEmpty else { return }
         guard model.phase.isReady else {
             if UIApplication.shared.isProtectedDataAvailable, model.demo == nil, model.storedUserId.isEmpty {
-                failAll("Sign in to Harness on your iPhone.")
+                failAll("Sign in to CodeGraff on your iPhone.")
             } else {
                 // A background launch has no window to restore the account from.
                 model.restore()
@@ -233,7 +233,7 @@ final class WatchBridge: NSObject {
             case .failure(let reason): return failed(reason.sentence)
             }
         }
-        guard let store = model.sessionStore(for: chat) else { return failed("Sign in to Harness on your iPhone.") }
+        guard let store = model.sessionStore(for: chat) else { return failed("Sign in to CodeGraff on your iPhone.") }
         let indicator = model.indicator(for: chat)
         let runLive = indicator == .working || indicator == .awaitingInput
         let delivery = WatchLink.delivery(mode: dictation.mode, runLive: runLive,
@@ -297,7 +297,7 @@ final class WatchBridge: NSObject {
     private func publish() {
         guard let session, session.activationState == .activated, session.isPaired,
               session.isWatchAppInstalled else {
-            log.debug("watch context not published: no paired Watch with Harness installed")
+            log.debug("watch context not published: no paired Watch with CodeGraff installed")
             return
         }
         let context = context()

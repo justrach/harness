@@ -1,7 +1,7 @@
 # UI SDK patterns in the native desktop UI
 
 This is a behavioral adaptation, not an installation of `@ui-sdk/core`.
-Harness packages the Zig/NanoUI desktop frontend. Vercel's beta SDK and its
+CodeGraff packages the Zig/NanoUI desktop frontend. Vercel's beta SDK and its
 framework adapters operate on browser elements; introducing a webview just for
 focus handling would duplicate the existing native input and accessibility tree.
 

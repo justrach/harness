@@ -10,7 +10,7 @@
 //! - a `Steered` event splits the assistant entry at the exact boundary;
 //! - recovery (interrupt or a stale journal at boot) stamps the streaming entry `aborted`.
 //!
-//! Scope notes: sessions are keyed by chat id (one live run per chat). Harness's pulse
+//! Scope notes: sessions are keyed by chat id (one live run per chat). CodeGraff's pulse
 //! loop is ported as the 15s liveness heartbeat in `drive_run`; its stall watchdog is
 //! deliberately NOT ported (rejected in review — agents may legitimately wait on
 //! something for far longer than any timeout, and a live child IS the working signal).
@@ -57,7 +57,7 @@ pub enum SteerOutcome {
 
 type PendingInputs = Arc<Mutex<HashMap<String, oneshot::Sender<Vec<UserInputAnswer>>>>>;
 
-/// A harness-native session id plus the cwd it was created under. Harness
+/// A harness-native session id plus the cwd it was created under. CodeGraff
 /// session stores are cwd-scoped (claude keys conversations by project
 /// directory — harness sessions.ts:563 "harness session stores are keyed by
 /// cwd"), so resume is only injected for runs launched from the same cwd.
@@ -117,7 +117,7 @@ struct RunHandle {
     steers_attachments: bool,
     runtime_config: RuntimeConfig,
     steer_tx: mpsc::Sender<SteerMessage>,
-    /// Harness-level cancellation (protocol interrupt + child teardown).
+    /// CodeGraff-level cancellation (protocol interrupt + child teardown).
     interrupt_token: CancellationToken,
     /// Engine-level cancel: arms the run task's grace deadline so a harness that
     /// ignores its token can never strand the run.
@@ -199,9 +199,9 @@ const TURN_INTERRUPT_WAIT_TICKS: usize = 800;
 /// no filesystem internals.
 const SHOW_IMAGE_ATTACH_ERROR: &str = "show_image could not attach the file; use a supported raster image inside the active workspace (maximum 24 MiB)";
 
-/// Sent to an agent whose background work a Harness restart (quit, update)
+/// Sent to an agent whose background work a CodeGraff restart (quit, update)
 /// stopped: the conversation resumes, but those processes are gone.
-const RESTART_BACKGROUND_NOTE: &str = "Harness restarted (quit or update) while background work you started was still running, and the restart stopped it. Check what was in progress, then start again whatever still needs to finish.";
+const RESTART_BACKGROUND_NOTE: &str = "CodeGraff restarted (quit or update) while background work you started was still running, and the restart stopped it. Check what was in progress, then start again whatever still needs to finish.";
 
 /// The interrupt reason a graceful shutdown stops runs with.
 const SHUTDOWN_REASON: &str = "engine shutdown";
@@ -310,7 +310,7 @@ struct Inner {
     /// Last dispatched request per chat — the steer→new-turn fallback re-derives its
     /// run config from this (chat config rows land with the workspace doc in M4).
     last_requests: Mutex<HashMap<String, RunRequest>>,
-    /// Harness-native session ids per chat (resume continuity across turns) —
+    /// CodeGraff-native session ids per chat (resume continuity across turns) —
     /// the live-process cache over the durable copy on the workspace chat row
     /// (harness kept the same pair on `chats.harness_session_id`). An empty
     /// session id is the "do not resume" tombstone after a rejected resume.
@@ -325,7 +325,7 @@ struct Inner {
     /// browse Connected apps: gives runs a `browse` MCP server while browse
     /// is paired and running (wired at engine assembly; absent in bare tests).
     browse_link: OnceLock<Arc<crate::browse_link::BrowseLink>>,
-    /// The version this boot updated Harness to, when the last boot recorded
+    /// The version this boot updated CodeGraff to, when the last boot recorded
     /// an older one (`RunJournal::note_boot_version`). Names the update in
     /// the note on a run the restart cut short.
     boot_update: OnceLock<Option<String>>,
@@ -1060,7 +1060,7 @@ impl SessionsEngine {
         for tx in parked {
             let _ = tx.send(Vec::new());
         }
-        // Harness-level interrupt (protocol + child teardown) …
+        // CodeGraff-level interrupt (protocol + child teardown) …
         harness_adapters::interrupt_reason::note(chat_id, reason);
         token.cancel();
         // Bounded settle wait (the run task appends Done + stamps `aborted`).
@@ -1268,7 +1268,7 @@ impl SessionsEngine {
         self.updated_to();
     }
 
-    /// The version this boot updated Harness to, if it was an update.
+    /// The version this boot updated CodeGraff to, if it was an update.
     fn updated_to(&self) -> Option<&str> {
         self.inner
             .boot_update
@@ -1302,7 +1302,7 @@ impl SessionsEngine {
                 continue; // a live run owns this journal
             }
             let handle = self.doc_handle(&chat_id)?;
-            // Harness continuity first: the crashed run's session id may only
+            // CodeGraff continuity first: the crashed run's session id may only
             // exist in the journal (the debounced workspace-row write may
             // never have landed) — remember it so the revived run resumes the
             // same harness conversation (harness recoverDraft, sessions.ts:538).

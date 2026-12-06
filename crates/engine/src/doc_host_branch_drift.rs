@@ -1,6 +1,6 @@
 //! Branch drift (#354). A chat's checkout can change branch under it: another
 //! draft's branch picker switches the shared folder, or someone runs `git
-//! switch` outside Harness. Every fresh dispatch (a send, a queued send, an
+//! switch` outside CodeGraff. Every fresh dispatch (a send, a queued send, an
 //! answer to a dead run's question, crash recovery) compares the checkout with
 //! the chat's last accepted context. On drift the turn goes ahead, and the
 //! agent is told the branch moved so it doesn't assume its earlier work is
@@ -307,12 +307,12 @@ fn continue_note(drift: &Drift) -> String {
     );
     if drift.checkout_replaced {
         format!(
-            "[Harness: this folder now holds a different checkout, on {to}. \
+            "[CodeGraff: this folder now holds a different checkout, on {to}. \
              Earlier turns in this conversation ran in the previous checkout, on {from}.]"
         )
     } else {
         format!(
-            "[Harness: the checkout is now on {to}. Earlier turns in this \
+            "[CodeGraff: the checkout is now on {to}. Earlier turns in this \
              conversation ran on {from}; their changes may not be here.]"
         )
     }
@@ -499,7 +499,7 @@ impl DocHost {
     }
 
     /// No drift (any more): sends held behind a question that no longer
-    /// applies (the branch was switched back outside Harness, say) go out
+    /// applies (the branch was switched back outside CodeGraff, say) go out
     /// with this one, and the question closes.
     pub(super) fn release_branch_drift(
         &self,

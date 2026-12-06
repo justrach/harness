@@ -71,7 +71,7 @@ pub trait BotCli: Send + Sync {
     async fn bot(&self, folder: &Path, args: &[&str]) -> anyhow::Result<String>;
 }
 
-/// The graff Harness runs chats with.
+/// The graff CodeGraff runs chats with.
 #[derive(Default)]
 pub struct GraffBots {
     /// A graff from before bots reads `bot list` as a prompt and would spend
@@ -171,7 +171,7 @@ struct Due {
 
 fn rows<T: DeserializeOwned>(command: &str, stdout: &str) -> anyhow::Result<Vec<T>> {
     serde_json::from_str(stdout)
-        .with_context(|| format!("graff bot {command} did not print the JSON this Harness reads"))
+        .with_context(|| format!("graff bot {command} did not print the JSON this CodeGraff reads"))
 }
 
 /// A bot's standing text and the turn, as the one message that starts a chat.

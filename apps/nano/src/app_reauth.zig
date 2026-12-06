@@ -116,7 +116,7 @@ fn setPhase(a: *App, key: rr.Key, p: rr.Phase) void {
 /// Start (or attach to, on the host) the recovery for `key`; its reply
 /// moves it on (`start_reauth`).
 fn start(a: *App, key: rr.Key) void {
-    if (!@import("view_settings_accounts.zig").engineUp(a)) return setPhase(a, key, .{ .failed = "Harness's engine isn't connected." });
+    if (!@import("view_settings_accounts.zig").engineUp(a)) return setPhase(a, key, .{ .failed = "CodeGraff's engine isn't connected." });
     const rec = a.reauth.rec.find(key) orelse return;
     rec.start_attempt = rec.attempts;
     rec.start_call = in_call;
@@ -163,7 +163,7 @@ pub fn onStart(a: *App, id: u64, r: rpc.Reply) void {
     if (!rr.startSupported(key.provider, s)) {
         // An older or different host: end what it started.
         cancelLogin(a, s.login_id, key.host);
-        return setPhase(a, key, .{ .failed = "Update Harness on the chat's computer to reconnect from here." });
+        return setPhase(a, key, .{ .failed = "Update CodeGraff on the chat's computer to reconnect from here." });
     }
     setPhase(a, key, .{ .waiting = .{ .start = s } });
     rec.poll_at = a.now + poll_s;

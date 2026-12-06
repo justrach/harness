@@ -1,4 +1,4 @@
-//! `turn/start`: run one Harness turn and translate its events into Codex items.
+//! `turn/start`: run one CodeGraff turn and translate its events into Codex items.
 
 use std::collections::HashMap;
 use std::sync::Arc;

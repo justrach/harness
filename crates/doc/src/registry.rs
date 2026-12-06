@@ -1295,7 +1295,7 @@ impl RegistryDoc {
     }
 
     /// Retarget the chat onto another folder — the mid-session "switch to an
-    /// existing worktree" move. Harness resume is cwd-scoped, so the next run
+    /// existing worktree" move. CodeGraff resume is cwd-scoped, so the next run
     /// in the new folder starts a fresh harness conversation by design.
     pub fn set_chat_cwd(&mut self, chat_id: &str, cwd: &str) -> Result<bool, DocError> {
         if !self.row_exists(KIND_CHATS, chat_id) {

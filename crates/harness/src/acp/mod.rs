@@ -5,7 +5,7 @@
 //! `grok agent stdio`), Devin ([`AcpHarness::devin`], `devin acp`) and Hermes
 //! ([`AcpHarness::hermes`], `hermes acp`) and Antigravity
 //! ([`AcpHarness::antigravity`], `agy acp`, with the pinned legacy
-//! `agy_acp_server` archive as a fallback) — and Exo ([`AcpHarness::exo`]) through Harness's
+//! `agy_acp_server` archive as a fallback) — and Exo ([`AcpHarness::exo`]) through CodeGraff's
 //! own bridge ([`exo_bridge`], `harness exo-acp`), since Exo only exposes its
 //! agent-cli socket. Pi, Claude, Codex and Cursor use native drivers
 //! ([`crate::PiHarness`], [`crate::ClaudeHarness`], [`crate::CodexHarness`],
@@ -506,7 +506,7 @@ fn graff_spec() -> AcpAgentSpec {
         display_name: "graff",
         executable: "graff",
         env_override: "GRAFF_EXECUTABLE",
-        // Harness handles ACP sessions without an interactive approval UI.
+        // CodeGraff handles ACP sessions without an interactive approval UI.
         // Match its auto-accepted permission responses from the first prompt:
         // graff otherwise tells its root agent that write/bash are denied
         // and delegates even though this host would approve the requests.
@@ -544,7 +544,7 @@ fn graff_spec() -> AcpAgentSpec {
     }
 }
 
-/// The ACP bridge is Harness itself (`harness exo-acp`), so the only launch
+/// The ACP bridge is CodeGraff itself (`harness exo-acp`), so the only launch
 /// candidate is the running app binary — never a test runner or another tool
 /// that links this crate.
 fn exo_bridge_programs() -> Vec<PathBuf> {
@@ -555,7 +555,7 @@ fn exo_bridge_programs() -> Vec<PathBuf> {
         .collect()
 }
 
-/// Harness's own MCP server (`harness mcp`: agent rooms and chat tools),
+/// CodeGraff's own MCP server (`harness mcp`: agent rooms and chat tools),
 /// speaking for the run's chat, as an ACP stdio server entry. Only graff gets
 /// it for now: graff trusts client-provided servers without a consent
 /// prompt and frames room deliveries as advisory peer mail; other ACP agents
@@ -1151,7 +1151,7 @@ impl AcpHarness {
             .with_model_discovery_timeout(ANTIGRAVITY_DISCOVERY_TIMEOUT)
     }
 
-    /// Exo through Harness's ACP bridge onto its agent-cli socket.
+    /// Exo through CodeGraff's ACP bridge onto its agent-cli socket.
     pub fn exo() -> Self {
         Self::with_spec(exo_spec())
     }
@@ -1522,7 +1522,7 @@ impl AcpHarness {
             if let Some(pct) = self.graff_compact_at_env() {
                 cmd.env("GRAFF_COMPACT_PCT", pct.to_string());
             }
-            // Which Harness and which computer sent each gateway request.
+            // Which CodeGraff and which computer sent each gateway request.
             for (key, value) in graff_client::env() {
                 cmd.env(key, value);
             }
@@ -2372,7 +2372,7 @@ fn initialize_params_with_subagents(harness: HarnessId, graff_subagents: bool) -
         "protocolVersion": 1,
         "clientInfo": {
             "name": "harness",
-            "title": "Harness",
+            "title": "CodeGraff",
             "version": env!("CARGO_PKG_VERSION"),
         },
         // Declined: agents fall back to their own fs/terminal access, which
@@ -5748,7 +5748,7 @@ mod tests {
             json!([])
         );
         assert_eq!(session_mcp_servers(json!([]), &http, &[]), json!([]));
-        // Harness's own stdio server stays first, with or without browse.
+        // CodeGraff's own stdio server stays first, with or without browse.
         let harness =
             json!({ "name": "harness", "command": "harness", "args": ["mcp"], "env": [] });
         assert_eq!(

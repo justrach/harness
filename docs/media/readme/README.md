@@ -1,7 +1,7 @@
 # README screenshots
 
-These are captures of the production Harness desktop shell with the built-in
-Codegraff Dark theme. The conversation and device data are synthetic. The Agents
+These are captures of the production CodeGraff desktop shell with the built-in
+CodeGraff Dark theme. The conversation and device data are synthetic. The Agents
 page reflects tools installed on the machine that generated the capture.
 
 Regenerate on macOS with:

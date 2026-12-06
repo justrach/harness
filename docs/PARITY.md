@@ -50,7 +50,7 @@ not built yet).
 | 3.5 Repos/diffs | done | list/add/clone/create, branches, worktrees, checkout identity; CheckoutDiffSync (fs watchers + repair pass, name-status+numstat+patch incl. untracked, 3MiB cap, sha256, sidecar publish); chat.branch upkeep from HEAD watch; folder listing with timeout. |
 | 3.7 Auth / uploads / accounts / device-room | done | CodeGraff OAuth code+loopback and paste-code flows, refresh persistence (0600), org gate, dev mode; chunked uploads; claude/codex credential swap with usage probes and OAuth flows; host relay (virtual sockets over `{s,k,to,from}` frames) + peer link cache. |
 
-## §4 Harness
+## §4 CodeGraff
 
 | Item | Status | Notes |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ not built yet).
 | Devin (ACP) | done | Shared `AcpHarness` spec; `devin acp` (Cognition's native ACP server), turn-boundary steering, no effort ladder (effort rides the advertised model ids). Unattended mode via the `bypass` mode value. Subagent lifecycle and nested transcripts ride Devin's `cognition.ai/subagentSupport` extension. **Live-verified against the real `devin` CLI 3000.6.14** (2026-09-04): model discovery (193 rows), an edit + `cargo test` turn settled on the truthful `end_turn`, `run_subagent` rendered as a link chip with a nested child transcript, stop → `session/cancel` → `stopReason: cancelled`, and `session/load` resume. |
 | Grok (ACP) | done | Shared `AcpHarness` spec; `grok agent stdio`, turn-boundary steering. |
 | Hermes (ACP) | done | Shared `AcpHarness` spec; `hermes acp` (Nous Research's native ACP server), turn-boundary steering, no effort ladder yet. |
-| Pi (RPC) | done | Native `PiHarness` (Pi ≥0.85.1), step-boundary steering, native/legacy session resume, per-model thinking levels including off, extension dialogs and Harness MCP delegation. See [Pi integration](pi.md). |
+| Pi (RPC) | done | Native `PiHarness` (Pi ≥0.85.1), step-boundary steering, native/legacy session resume, per-model thinking levels including off, extension dialogs and CodeGraff MCP delegation. See [Pi integration](pi.md). |
 | Mock harness | done | Scripted event replay; powers tests + the e2e smoke. |
 
 ## §5 Session doc schema
@@ -78,7 +78,7 @@ not built yet).
 | Item | Status | Notes |
 | --- | --- | --- |
 | Worker routes | done | health, session ws/tail/stats/diff/snapshot/append, workspace rooms, device ws/sidecar/status/nudge. |
-| Auth at edge | done | Harness JWT verify; dev mode `user@org` bearers; DOs see Worker-stamped identity; claim-on-first-join ownership. |
+| Auth at edge | done | CodeGraff JWT verify; dev mode `user@org` bearers; DOs see Worker-stamped identity; claim-on-first-join ownership. |
 | SessionRoom DO | done | Hibernatable WS, update log + snapshot, lazy tail, two-level compaction, daily alarm checkpoint/trim/R2 backup, VV backfill, fragment reassembly. |
 | DeviceRoom DO | done | Byte-pipe frames, single host socket + supersede, relay control frames, durable nudges (replay on join, cap), sidecar slots. |
 
@@ -98,7 +98,7 @@ not built yet).
 ## Deferred (cross-cutting)
 
 - **Mobile app** — out of scope for the native rewrite so far.
-- **E2EE** — transport is TLS + Harness bearers; end-to-end encryption of doc
+- **E2EE** — transport is TLS + CodeGraff bearers; end-to-end encryption of doc
   contents not designed.
 - **macOS packaging execution** — config + steps in `dist/` only (needs a Mac).
 - **Engine hardening**: single-instance lock, parent-PID watchdog, crash

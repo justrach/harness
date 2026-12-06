@@ -972,7 +972,7 @@ struct ComposerSteerChip: View {
 /// models sectioned per harness (collapsible uppercase provider headers with
 /// the brand mark — picking a model picks its harness), the selected row a
 /// filled high-contrast pill with a trailing checkmark. Effort lives in its
-/// own TraitPickerSheet, split like the desktop's footer pickers. Harness
+/// own TraitPickerSheet, split like the desktop's footer pickers. CodeGraff
 /// sections collapse to one once a chat exists — harness is locked mid-chat.
 struct ModelPickerSheet: View {
     @Environment(\.dismiss) private var dismiss

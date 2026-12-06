@@ -24,7 +24,7 @@ These are host-local: an unknown or different host is not guessed. Only a
 validated kind and 32-character lowercase hexadecimal ID can locate a page,
 under `.graff/views` or `.graff/mcp-apps` in the host's home directory. The
 reader refuses symlinks and non-regular files and bounds the body to 16 MiB.
-The `graff-view` scheme supplies Harness's existing Content Security Policy:
+The `graff-view` scheme supplies CodeGraff's existing Content Security Policy:
 inline scripts/styles, no network or forms, sandboxed origin, and only the
 MCP App kind's inline data frames. These tabs cannot navigate to websites or
 arbitrary files.

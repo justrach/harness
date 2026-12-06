@@ -1,8 +1,8 @@
 //! Settings › Accounts' cloud sandboxes card, as the GPUI app's
 //! (`render_codegraff_sandboxes` in settings/accounts.rs, the list as
 //! state/cloud_sandboxes.rs keeps it): each sandbox with Copy ID, Start or
-//! Set up Harness, Keep running, Turn off and Delete (asking first), then
-//! "Harness cloud" with its sizes and Create, and "Temporary sandbox" with
+//! Set up CodeGraff, Keep running, Turn off and Delete (asking first), then
+//! "CodeGraff cloud" with its sizes and Create, and "Temporary sandbox" with
 //! Create temporary. Shown only when the list says it's enabled. The list is
 //! the app's (app_sandboxes.zig): read when the page loads, after each
 //! action, and every 60 seconds while one runs. The calls are never
@@ -60,7 +60,7 @@ fn act(a: *App, id: []const u8, action: []const u8) void {
     a.call("CodegraffSandboxAction", .{ .id = id, .action = action }, .of(App, a, onDone));
 }
 
-/// Create (a Harness device, at the size picked) or Create temporary.
+/// Create (a CodeGraff device, at the size picked) or Create temporary.
 fn create(a: *App, temporary: bool) void {
     if (!page.engineUp(a)) return;
     const cl = cloud(a);
@@ -105,9 +105,9 @@ pub fn card(c: *ui.Context, a: *App, k: theme.Colors) void {
         {
             const col = ui.div(c).column().w(w);
             defer col.end();
-            rows.title(c, k, "Harness cloud", w);
+            rows.title(c, k, "CodeGraff cloud", w);
             set.space(c, 2);
-            ui.text(c, "A machine that runs Harness for you and shows up in your devices. " ++ sandboxes.create_copy, st(c, 11.5, .{ .wrap = true, .color = k.muted }));
+            ui.text(c, "A machine that runs CodeGraff for you and shows up in your devices. " ++ sandboxes.create_copy, st(c, 11.5, .{ .wrap = true, .color = k.muted }));
             if (l.sizes.len > 0) sizeChoice(c, a, k, l.sizes, w);
         }
         if (rows.ghost(c, k, create_g) and !cl.creating) create(a, false);
@@ -129,7 +129,7 @@ pub fn card(c: *ui.Context, a: *App, k: theme.Colors) void {
 }
 
 /// Keep running's tooltip (settings/accounts.rs).
-const keep_running_hint = "Keep it running until you turn it off, billed per second from your Codegraff credit.";
+const keep_running_hint = "Keep it running until you turn it off, billed per second from your CodeGraff credit.";
 
 /// One sandbox: its title and detail, then the actions it offers.
 fn sandboxRow(c: *ui.Context, a: *App, k: theme.Colors, s: sandboxes.Sandbox, now: i64) void {

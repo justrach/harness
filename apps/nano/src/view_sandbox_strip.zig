@@ -1,5 +1,5 @@
 //! The "Cloud sandbox running" strip (shell/cloud_sandbox_strip.rs). A
-//! Codegraff cloud sandbox started from Harness keeps running, billed per
+//! Codegraff cloud sandbox started from CodeGraff keeps running, billed per
 //! second, until it is turned off. While one runs the strip stays in the
 //! sidebar's foot above the account badge, and in the settings sidebar
 //! above Back: a live dot, what it costs or why it will pause, and a

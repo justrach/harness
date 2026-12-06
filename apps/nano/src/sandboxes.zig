@@ -49,10 +49,10 @@ pub const List = struct {
 };
 
 /// What a create says it costs, under the size choice.
-pub const create_copy = "Keeps running until you turn it off. Billed per second from your Codegraff credit.";
+pub const create_copy = "Keeps running until you turn it off. Billed per second from your CodeGraff credit.";
 
-/// Temporary API/tool machines, apart from persistent Harness devices.
-pub const temporary_copy = "For API and tool tasks, not a Harness device. Uses our fleet with Daytona fallback. Fleet sandboxes are deleted after 30 minutes; Daytona auto-stops after 30 idle minutes. Delete when done. Billed from your Codegraff credit.";
+/// Temporary API/tool machines, apart from persistent CodeGraff devices.
+pub const temporary_copy = "For API and tool tasks, not a CodeGraff device. Uses our fleet with Daytona fallback. Fleet sandboxes are deleted after 30 minutes; Daytona auto-stops after 30 idle minutes. Delete when done. Billed from your CodeGraff credit.";
 
 /// Turn off's label, its in-progress label, and what it does.
 pub const turn_off = .{ "Turn off", "Turning off…" };
@@ -201,7 +201,7 @@ pub fn title(s: Sandbox) []const u8 {
     return if (isTemporary(s)) "Temporary sandbox" else "Cloud sandbox";
 }
 
-/// Paused fleet ones start; a running one that never got Harness is set
+/// Paused fleet ones start; a running one that never got CodeGraff is set
 /// up again.
 pub fn canStart(s: Sandbox) bool {
     return eq(s.provider, "fleet") and !isTemporary(s) and (eq(s.state, "paused") or (eq(s.state, "running") and !s.harness));
@@ -209,7 +209,7 @@ pub fn canStart(s: Sandbox) bool {
 
 /// Start's label and its in-progress label.
 pub fn startLabels(s: Sandbox) [2][]const u8 {
-    return if (eq(s.state, "running")) .{ "Set up Harness", "Setting up…" } else .{ "Start", "Starting…" };
+    return if (eq(s.state, "running")) .{ "Set up CodeGraff", "Setting up…" } else .{ "Start", "Starting…" };
 }
 
 pub fn canStop(s: Sandbox) bool {
@@ -260,7 +260,7 @@ fn runningOutlook(ar: Allocator, s: Sandbox, now_ms: i64) !?[]const u8 {
     return lease;
 }
 
-/// "Running · Harness ready · keeps running until you turn it off".
+/// "Running · CodeGraff ready · keeps running until you turn it off".
 pub fn detail(ar: Allocator, s: Sandbox, now_ms: i64) ![]const u8 {
     var parts: std.ArrayList([]const u8) = .empty;
     const st = s.state;
@@ -281,13 +281,13 @@ pub fn detail(ar: Allocator, s: Sandbox, now_ms: i64) ![]const u8 {
     if (eq(st, "running")) {
         const spec = try runners.machineSpec(ar, s.cpu, s.memory_gib);
         const rate: ?[]const u8 = if (s.price_per_hour_micro_usd) |p| try runners.formatRate(ar, p) else null;
-        // With its machine and rate to say, a ready one goes without "Harness ready".
+        // With its machine and rate to say, a ready one goes without "CodeGraff ready".
         if (isTemporary(s)) {
             try parts.append(ar, if (eq(s.provider, "fleet")) "Temporary · Our fleet" else "Temporary · Daytona");
         } else if (!s.harness) {
-            try parts.append(ar, "Harness not set up");
+            try parts.append(ar, "CodeGraff not set up");
         } else if (spec == null and rate == null) {
-            try parts.append(ar, "Harness ready");
+            try parts.append(ar, "CodeGraff ready");
         }
         if (spec) |x| try parts.append(ar, x);
         if (rate) |x| try parts.append(ar, x);
@@ -376,7 +376,7 @@ fn at(h: i64, m: i64) i64 {
 }
 
 fn sandbox(state: []const u8, harness: bool, expires: ?[]const u8) Sandbox {
-    return .{ .id = "cnd_1", .provider = "fleet", .name = "Harness cloud", .state = state, .harness = harness, .expires_ms = if (expires) |e| rules.parseTime(e) else null };
+    return .{ .id = "cnd_1", .provider = "fleet", .name = "CodeGraff cloud", .state = state, .harness = harness, .expires_ms = if (expires) |e| rules.parseTime(e) else null };
 }
 
 fn kept(expires: []const u8, renew_error: ?[]const u8) Sandbox {
@@ -390,7 +390,7 @@ fn listOf(sbs: []const Sandbox) List {
     return .{ .enabled = true, .sandboxes = sbs };
 }
 
-test "temporary sandboxes are not persistent Harness devices" {
+test "temporary sandboxes are not persistent CodeGraff devices" {
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
     const ar = arena.allocator();
@@ -416,18 +416,18 @@ test "kept-running rows say so instead of counting down; failed renewals say why
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
     const ar = arena.allocator();
-    try testing.expectEqualStrings("Running · Harness ready · keeps running until you turn it off", try detail(ar, kept("2026-10-01T12:24:00Z", null), at(12, 0)));
+    try testing.expectEqualStrings("Running · CodeGraff ready · keeps running until you turn it off", try detail(ar, kept("2026-10-01T12:24:00Z", null), at(12, 0)));
     var off = kept("2026-10-01T12:24:00Z", null);
     off.keep_running = false;
-    try testing.expectEqualStrings("Running · Harness ready · pauses in 24 min", try detail(ar, off, at(12, 0)));
+    try testing.expectEqualStrings("Running · CodeGraff ready · pauses in 24 min", try detail(ar, off, at(12, 0)));
     const cases = [_][2][]const u8{ .{ "insufficient_credit", "Out of credit" }, .{ "key_budget", "Key budget reached" }, .{ "fleet_unavailable", "Couldn't renew" }, .{ "something_new", "Couldn't renew" } };
     for (cases) |c| {
-        const want = try std.fmt.allocPrint(ar, "Running · Harness ready · {s} — pauses in 4 min", .{c[1]});
+        const want = try std.fmt.allocPrint(ar, "Running · CodeGraff ready · {s} — pauses in 4 min", .{c[1]});
         try testing.expectEqualStrings(want, try detail(ar, kept("2026-10-01T12:04:00Z", c[0]), at(12, 0)));
     }
     var no_expiry = kept("x", "insufficient_credit");
     no_expiry.expires_ms = null;
-    try testing.expectEqualStrings("Running · Harness ready · Out of credit", try detail(ar, no_expiry, at(12, 0)));
+    try testing.expectEqualStrings("Running · CodeGraff ready · Out of credit", try detail(ar, no_expiry, at(12, 0)));
     var both = kept("2026-10-01T12:04:00Z", "key_budget");
     both.keep_running = true;
     try testing.expect(std.mem.endsWith(u8, try detail(ar, both, at(12, 0)), "Key budget reached — pauses in 4 min"));
@@ -489,9 +489,9 @@ test "rows: the lease's end, paused state kept, unix-second expiries, in-between
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
     const ar = arena.allocator();
-    try testing.expectEqualStrings("Running · Harness ready · pauses in 24 min", try detail(ar, sandbox("running", true, "2026-10-01T12:24:00Z"), at(12, 0)));
+    try testing.expectEqualStrings("Running · CodeGraff ready · pauses in 24 min", try detail(ar, sandbox("running", true, "2026-10-01T12:24:00Z"), at(12, 0)));
     try testing.expect(std.mem.endsWith(u8, try detail(ar, sandbox("running", true, "2026-10-01T14:05:00Z"), at(12, 0)), "pauses in 2h 5m"));
-    try testing.expectEqualStrings("Running · Harness not set up · lease ended", try detail(ar, sandbox("running", false, "2026-10-01T11:00:00Z"), at(12, 0)));
+    try testing.expectEqualStrings("Running · CodeGraff not set up · lease ended", try detail(ar, sandbox("running", false, "2026-10-01T11:00:00Z"), at(12, 0)));
     const paused = sandbox("paused", true, "2026-10-01T12:24:00Z");
     try testing.expectEqualStrings("Paused — memory and files kept", try detail(ar, paused, at(12, 0)));
     var daytona = paused;
@@ -503,7 +503,7 @@ test "rows: the lease's end, paused state kept, unix-second expiries, in-between
     defer p.deinit();
     const unix = try parseSandbox(ar, p.value.array.items[0].object);
     try testing.expect(std.mem.endsWith(u8, try detail(ar, unix, 1790856000_000), "pauses in 10 min"));
-    try testing.expectEqualStrings("Running · Harness not set up", try detail(ar, try parseSandbox(ar, p.value.array.items[1].object), at(12, 0)));
+    try testing.expectEqualStrings("Running · CodeGraff not set up", try detail(ar, try parseSandbox(ar, p.value.array.items[1].object), at(12, 0)));
     for ([_][]const u8{ "starting", "stopping", "error" }) |state| {
         const s = sandbox(state, false, null);
         try testing.expect(!canStart(s) and !canStop(s));
@@ -515,7 +515,7 @@ test "rows: the lease's end, paused state kept, unix-second expiries, in-between
 test "start, set up, stop: which fleet sandboxes offer what" {
     const unready = sandbox("running", false, null);
     try testing.expect(canStart(unready));
-    try testing.expectEqualStrings("Set up Harness", startLabels(unready)[0]);
+    try testing.expectEqualStrings("Set up CodeGraff", startLabels(unready)[0]);
     try testing.expectEqualStrings("Setting up…", startLabels(unready)[1]);
     try testing.expectEqualStrings("Start", startLabels(sandbox("paused", true, null))[0]);
     try testing.expect(canStart(sandbox("paused", true, null)));
@@ -531,8 +531,8 @@ test "titles fall back, and the engine's answer parses" {
     var s = sandbox("running", true, null);
     s.name = "  ";
     try testing.expectEqualStrings("Cloud sandbox", title(s));
-    s.device_name = "Harness cloud ab12";
-    try testing.expectEqualStrings("Harness cloud ab12", title(s));
+    s.device_name = "CodeGraff cloud ab12";
+    try testing.expectEqualStrings("CodeGraff cloud ab12", title(s));
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
     const p = try json.parseFromSlice(json.Value, testing.allocator,
@@ -567,7 +567,7 @@ test "rows show the machine and rate; the summed rate only when every running on
     try testing.expectEqualStrings("Running · 2 vCPU · 4 GB · $0.10/h · keeps running until you turn it off", try detail(ar, row, at(12, 0)));
     var unready = row;
     unready.harness = false;
-    try testing.expect(std.mem.startsWith(u8, try detail(ar, unready, at(12, 0)), "Running · Harness not set up · 2 vCPU · 4 GB · $0.10/h"));
+    try testing.expect(std.mem.startsWith(u8, try detail(ar, unready, at(12, 0)), "Running · CodeGraff not set up · 2 vCPU · 4 GB · $0.10/h"));
     var unpriced = row;
     unpriced.price_per_hour_micro_usd = null;
     try testing.expectEqualStrings("Running · 2 vCPU · 4 GB · keeps running until you turn it off", try detail(ar, unpriced, at(12, 0)));

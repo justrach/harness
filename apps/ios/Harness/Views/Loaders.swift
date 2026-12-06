@@ -340,7 +340,7 @@ extension ChatIndicator {
     }
 }
 
-/// Harness brand mark (pickers.rs harness_brand_icon) — the desktop's actual
+/// CodeGraff brand mark (pickers.rs harness_brand_icon) — the desktop's actual
 /// SVG marks, rendered via BrandMarkShape. Claude keeps its brand orange even
 /// on the mono surface; others stay neutral (icons.rs convention).
 struct HarnessBadge: View {

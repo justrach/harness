@@ -2,7 +2,7 @@ use crate::{RunOrigin, process};
 
 /// Attribute build-wait markers only to the run explicitly owning this child.
 /// Discovery, titles and callers without a directory must not inherit a parent
-/// session's attribution when Harness itself was launched by an agent.
+/// session's attribution when CodeGraff itself was launched by an agent.
 pub(crate) fn apply_run_environment(cmd: &mut process::Command, origin: Option<&RunOrigin>) {
     if let Some(dir) = origin.and_then(|origin| origin.build_wait_dir.as_ref()) {
         cmd.env("HARNESS_BUILD_WAIT_DIR", dir);

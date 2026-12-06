@@ -487,9 +487,9 @@ test "an external row names its tool and folder" {
 }
 
 test "search matches words across chat metadata" {
-    try testing.expect(matchesQuery("mac auth", "Fix authentication Harness @ MacBook main"));
+    try testing.expect(matchesQuery("mac auth", "Fix authentication CodeGraff @ MacBook main"));
     try testing.expect(matchesQuery("  ", "Any chat"));
-    try testing.expect(!matchesQuery("mac windows", "Harness @ MacBook"));
+    try testing.expect(!matchesQuery("mac windows", "CodeGraff @ MacBook"));
 }
 
 test "X11's unflagged Return repeats activate once until released" {

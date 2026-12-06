@@ -106,7 +106,7 @@ impl Catalog {
                     Ok(_) => {
                         error = CatalogFailure {
                             code: CatalogFailureCode::Failed,
-                            message: "Harness returned an empty model catalog".into(),
+                            message: "CodeGraff returned an empty model catalog".into(),
                         }
                     }
                     Err(e) => error = e.into(),
@@ -124,14 +124,14 @@ impl Catalog {
             .unwrap_or_else(|_| {
                 Err(CatalogFailure {
                     code: CatalogFailureCode::Timeout,
-                    message: "Harness model discovery timed out".into(),
+                    message: "CodeGraff model discovery timed out".into(),
                 })
             });
         // Never publish a response from a login that changed during the request.
         if context()? != key {
             *state = State::default();
             return Err(HarnessError::Protocol(
-                "Harness credentials changed during model discovery; retry".into(),
+                "CodeGraff credentials changed during model discovery; retry".into(),
             ));
         }
         let source = if result.is_ok() { "live" } else { "cache" };
@@ -146,7 +146,7 @@ impl Catalog {
                 if !error.code.allows_stale() {
                     state.models = None;
                 }
-                tracing::warn!(code = %error.code, %error, retaining_catalog = state.models.is_some(), "Harness model refresh failed");
+                tracing::warn!(code = %error.code, %error, retaining_catalog = state.models.is_some(), "CodeGraff model refresh failed");
                 let cooldown = if !error.code.allows_stale() || needs_cooldown(&error.message) {
                     60
                 } else {
@@ -184,7 +184,7 @@ fn cached(state: &State) -> Result<Vec<Model>, HarnessError> {
             .clone()
             .unwrap_or_else(|| CatalogFailure {
                 code: CatalogFailureCode::Failed,
-                message: "Harness model catalog is unavailable; retry".into(),
+                message: "CodeGraff model catalog is unavailable; retry".into(),
             })
             .into()
     })

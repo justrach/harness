@@ -1,6 +1,6 @@
 # Codegraff GUI builds
 
-Harness keeps its own source and release process. The
+CodeGraff keeps its own source and release process. The
 `codegraff-sync.yml` workflow checks Codegraff every 15 minutes. For
 betas it selects the newest numeric `release/v*` branch and requires a
 published beta tag at that branch's current head. For stable builds it
@@ -20,6 +20,6 @@ an older beta cannot appear as current. It also rechecks the latest stable
 tag before uploading a stable intermediate build. An Actions artifact is
 for testing; it is not a signed macOS download or an updater release.
 
-Stable desktop promotion still uses Harness's signed release process.
+Stable desktop promotion still uses CodeGraff's signed release process.
 Distribution of a macOS app requires Developer ID signing, Apple
 notarization, and a stapled ticket before the app or DMG is published.

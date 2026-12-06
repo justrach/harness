@@ -17,7 +17,7 @@ struct AppearanceView: View {
                 ThemePreviewCard(variant: store.active)
                 variantSection(.dark, title: "Dark theme")
                 variantSection(.light, title: "Light theme")
-                Text("The same themes as Harness on your desktop.")
+                Text("The same themes as CodeGraff on your desktop.")
                     .font(Theme.sans(12.5))
                     .foregroundStyle(Theme.textFaint)
                     .frame(maxWidth: .infinity)
@@ -134,7 +134,7 @@ struct ThemeSwatch: View {
     }
 }
 
-/// A miniature Harness transcript painted in `variant`'s colors: prompt
+/// A miniature CodeGraff transcript painted in `variant`'s colors: prompt
 /// bubble, reply with inline code, a code block, and status dots.
 struct ThemePreviewCard: View {
     let variant: ThemeVariant

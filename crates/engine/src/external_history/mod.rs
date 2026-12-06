@@ -1,4 +1,4 @@
-//! Conversations from outside Harness: Claude Code, Codex and graff sessions
+//! Conversations from outside CodeGraff: Claude Code, Codex and graff sessions
 //! found on disk, listed for `/resume` and imported as ordinary chats.
 //!
 //! Each tool keeps its own history (`~/.claude/projects`, `~/.codex/sessions`,
@@ -10,7 +10,7 @@
 //!
 //! Tool arguments and full outputs are not carried over: the rows say what ran
 //! and how it ended. The chat id is derived from the source and the native
-//! session id, so importing twice is a no-op, and a session Harness itself
+//! session id, so importing twice is a no-op, and a session CodeGraff itself
 //! started (its native id is already on a chat row) is never offered.
 
 mod claude;
@@ -105,7 +105,7 @@ pub struct Roots {
 #[serde(rename_all = "camelCase")]
 pub struct ImportSummary {
     pub imported: usize,
-    /// Already in Harness (imported before, or started by Harness).
+    /// Already in CodeGraff (imported before, or started by CodeGraff).
     pub skipped: usize,
     pub errors: Vec<String>,
     /// Chat ids created by this call, in order.
@@ -295,7 +295,7 @@ impl ExternalHistory {
         }
     }
 
-    /// Project folders Harness knows, plus `cwd`: where graff sessions can live.
+    /// Project folders CodeGraff knows, plus `cwd`: where graff sessions can live.
     fn projects(&self, cwd: Option<&str>) -> Vec<PathBuf> {
         let mut seen = HashSet::new();
         let mut out = Vec::new();
@@ -318,7 +318,7 @@ impl ExternalHistory {
         out
     }
 
-    /// Sessions that are not in Harness yet, newest first, at most `limit`.
+    /// Sessions that are not in CodeGraff yet, newest first, at most `limit`.
     pub fn list(&self, cwd: Option<&str>, limit: usize) -> Vec<ExternalSession> {
         let mut roots = self.inner.roots.clone();
         roots.projects = self.projects(cwd);
@@ -371,7 +371,7 @@ impl ExternalHistory {
     }
 
     /// Inspect a local Codex reference without starting a source agent or
-    /// creating a Harness conversation.
+    /// creating a CodeGraff conversation.
     pub fn codex_preview(&self, reference: &str) -> Result<CodexConversationPreview, EngineError> {
         let id = codex::reference_id(reference).map_err(EngineError::Other)?;
         let chat_id = Source::Codex.chat_id(&id);
@@ -388,7 +388,7 @@ impl ExternalHistory {
                 .unwrap_or_default();
             let cwd_available = usable_cwd(chat.cwd.as_deref());
             let mut warnings = codex_warnings(cwd_available, false);
-            warnings.push("This conversation is already in Harness. Continuing uses its current Harness history.".into());
+            warnings.push("This conversation is already in CodeGraff. Continuing uses its current CodeGraff history.".into());
             return Ok(CodexConversationPreview {
                 id: id.clone(),
                 title: chat.title.unwrap_or_else(|| "Codex conversation".into()),
@@ -470,7 +470,7 @@ impl ExternalHistory {
                     .as_deref()
                     .and_then(|path| fs::canonicalize(path).ok());
                 if existing.as_deref() != fs::canonicalize(&selected).ok().as_deref() {
-                    return Err(EngineError::Other("That conversation is already imported with a different working folder. Open it in Harness and change its working folder before continuing.".into()));
+                    return Err(EngineError::Other("That conversation is already imported with a different working folder. Open it in CodeGraff and change its working folder before continuing.".into()));
                 }
             }
             validated_cwd(chat.cwd.as_deref())?;
@@ -1006,7 +1006,7 @@ mod tests {
     #[tokio::test]
     async fn a_session_harness_started_is_not_offered() {
         let fx = fixture();
-        // A Harness chat whose native session is the same id.
+        // A CodeGraff chat whose native session is the same id.
         fx.workspace
             .create_chat("c-native", None, Some("dev"), None, Some("/w/app".into()))
             .unwrap();

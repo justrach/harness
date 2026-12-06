@@ -55,7 +55,7 @@ impl<S: Subscriber> Layer<S> for SinkLayer {
 
 static INSTALLED: OnceLock<()> = OnceLock::new();
 
-/// Send the core's log lines (warnings and errors, plus Harness's own info lines) to `sink`. Only the first call in a process takes effect.
+/// Send the core's log lines (warnings and errors, plus CodeGraff's own info lines) to `sink`. Only the first call in a process takes effect.
 #[uniffi::export]
 pub fn install_log_sink(sink: Arc<dyn LogSink>) {
     INSTALLED.get_or_init(|| {

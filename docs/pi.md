@@ -1,16 +1,16 @@
 # Pi native RPC
 
-Harness launches `pi --mode rpc` directly. Pi 0.85.1 or newer is required; 0.85.1
+CodeGraff launches `pi --mode rpc` directly. Pi 0.85.1 or newer is required; 0.85.1
 is covered by a real-process test with a local mock provider. Protocol details
 and the acceptance barrier are in [PROTOCOL.md](../crates/harness/src/pi/PROTOCOL.md).
 
 Install and authenticate Pi through its CLI. `PI_EXECUTABLE` selects an explicit
-Pi executable; otherwise Harness uses its usual PATH, login-shell and install-dir
+Pi executable; otherwise CodeGraff uses its usual PATH, login-shell and install-dir
 discovery. `PI_CODING_AGENT_DIR` continues to control Pi settings and credentials.
-`PI_ACP_EXECUTABLE` and `PI_ACP_PI_COMMAND` are no longer used. Harness neither
+`PI_ACP_EXECUTABLE` and `PI_ACP_PI_COMMAND` are no longer used. CodeGraff neither
 installs nor launches `pi-acp`, and existing adapter files need not be deleted.
 
-Sessions retain their native UUID and JSONL history. Harness records the UUID to
+Sessions retain their native UUID and JSONL history. CodeGraff records the UUID to
 absolute file mapping in `PI_CODING_AGENT_DIR/harness-sessions` (normally
 `~/.pi/agent/harness-sessions`). For older chats it also reads
 `~/.pi/pi-acp/session-map.json`, then searches native session directories,
@@ -31,14 +31,14 @@ process; model switches do not persist global defaults. Commands and skills
 are discovered in the workspace. Pi controls project-extension trust.
 
 Steering queues at a model step boundary and starts immediately when idle.
-When no steering mode is configured, Harness selects Pi's `all` mode, so messages
+When no steering mode is configured, CodeGraff selects Pi's `all` mode, so messages
 queued before the next model call enter that call together. Pi persists this
 mode in its global settings. A mode already set in Pi's global or project
 settings (including one chosen with `/steering`) is never overwritten.
 Each input is sent as soon as the preceding preflight and ordered state query
 finish, without waiting for earlier queued inputs to be consumed or adding a
 batching delay. Inputs arriving after a model call starts belong to a later step.
-Harness confirms each original message only when Pi consumes it. Extension commands
+CodeGraff confirms each original message only when Pi consumes it. Extension commands
 and inputs handled without a model run retain serialized delivery.
 Interrupt clears queues, aborts
 the run and terminates the owned process tree after a grace period. A completed
@@ -51,10 +51,10 @@ and iOS uses a multiline editor. Timeouts and interruption remove pending
 questions. Notifications appear in the transcript. Terminal-only extension UI
 such as widgets and custom TUI components is not rendered.
 
-Harness installs no extension into Pi: the run uses the user's own Pi settings,
+CodeGraff installs no extension into Pi: the run uses the user's own Pi settings,
 extensions and providers. Image attachments, on the first prompt and on steers,
 are sent as native image blocks; image-only tool results do not yet render
-inline in Harness.
+inline in CodeGraff.
 
 Validation:
 

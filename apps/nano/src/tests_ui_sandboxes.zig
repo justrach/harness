@@ -75,7 +75,7 @@ const Harness = struct {
     }
 };
 
-/// One fleet sandbox in `state`, Harness on it and kept running.
+/// One fleet sandbox in `state`, CodeGraff on it and kept running.
 fn one(comptime state: []const u8) []const u8 {
     return "{\"enabled\": true, \"sandboxes\": [{\"id\": \"cnd_1\", \"provider\": \"fleet\", \"state\": \"" ++ state ++
         "\", \"harness\": true, \"keepRunning\": true}]}";

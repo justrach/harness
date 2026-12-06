@@ -864,7 +864,7 @@ impl LocalhostView {
     pub async fn shutdown(&self) {
         let tabs: Vec<_> = lock(&self.inner.tabs).drain().map(|(_, t)| t).collect();
         for tab in tabs {
-            tab.end(format!("Harness on {} stopped.", self.inner.device));
+            tab.end(format!("CodeGraff on {} stopped.", self.inner.device));
             tab.cdp.forget(&tab.session_id);
         }
         let running = self.inner.browser.lock().await.take();

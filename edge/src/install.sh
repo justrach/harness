@@ -1,5 +1,5 @@
 #!/bin/sh
-# Harness (native) headless installer.
+# CodeGraff (native) headless installer.
 #
 #   curl -fsSL https://edge.codegraff.com/install.sh | sh
 #
@@ -83,7 +83,7 @@ if command -v systemctl >/dev/null 2>&1 && [ -n "${XDG_RUNTIME_DIR:-}" ]; then
   mkdir -p "$HOME/.config/systemd/user"
   cat >"$HOME/.config/systemd/user/harness.service" <<'UNIT'
 [Unit]
-Description=Harness native headless engine
+Description=CodeGraff native headless engine
 After=network-online.target
 StartLimitIntervalSec=60
 StartLimitBurst=5

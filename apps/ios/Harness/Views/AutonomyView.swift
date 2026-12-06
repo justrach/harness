@@ -40,7 +40,7 @@ struct AutonomyView: View {
         List {
             if hosts.isEmpty {
                 ContentUnavailableView("No computers yet", systemImage: "desktopcomputer",
-                    description: Text("Agents run on your computers. Open Harness on one and sign in."))
+                    description: Text("Agents run on your computers. Open CodeGraff on one and sign in."))
             } else {
                 if hosts.count > 1 {
                     Section {
@@ -108,7 +108,7 @@ struct AutonomyView: View {
             } header: {
                 Text("Without asking, agents may")
             } footer: {
-                Text("Applies to every agent on this computer, starting with each session's next message. Read only and Workspace ask you on this phone before anything outside what they allow. Full access is how Harness has always run.")
+                Text("Applies to every agent on this computer, starting with each session's next message. Read only and Workspace ask you on this phone before anything outside what they allow. Full access is how CodeGraff has always run.")
             }
             .harnessListRow()
             if let keepAwake, keepAwake.supported {
@@ -167,7 +167,7 @@ struct AutonomyView: View {
         case .failure(let error):
             let name = model.deviceName(deviceId)
             if case RelayError.rpc(let message) = error, message.contains("unknown method") {
-                return .failed("Update Harness on \(name) to change this from your phone.")
+                return .failed("Update CodeGraff on \(name) to change this from your phone.")
             }
             let reason = describeUserFacingError(error)
             return .failed("Couldn't reach \(name): \(reason)")

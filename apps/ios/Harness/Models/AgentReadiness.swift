@@ -1,4 +1,4 @@
-// Whether someone has brought an agent in (AgentReadiness.kt on Android). Harness runs the agent on a computer
+// Whether someone has brought an agent in (AgentReadiness.kt on Android). CodeGraff runs the agent on a computer
 // and the phone is the remote, so "ready" means: some computer that is online reports Graff, Claude Code or Codex
 // (OpenAI) as found and switched on. The rules are pinned in `apps/parity/vectors/agent-readiness.json`.
 
@@ -43,7 +43,7 @@ struct OnboardingAgent: Identifiable, Equatable {
 
     static let all: [OnboardingAgent] = [
         OnboardingAgent(id: "graff", name: "Graff",
-                        blurb: "CodeGraff's own agent, built into the Harness app."),
+                        blurb: "CodeGraff's own agent, built into the CodeGraff app."),
         OnboardingAgent(id: "claude-code", name: "Claude Code",
                         blurb: "Anthropic's coding agent. Install Claude Code and sign in on your computer."),
         OnboardingAgent(id: "codex", name: "OpenAI Codex",
@@ -76,7 +76,7 @@ struct AgentReadiness: Equatable {
     let state: OnboardingState
     let rows: [Row]
 
-    /// The link that gets Harness onto a computer: the landing page picks the right download for the OS it is opened on.
+    /// The link that gets CodeGraff onto a computer: the landing page picks the right download for the OS it is opened on.
     static let downloadURL = "https://codegraff.com/"
 
     static func status(of agentId: String, in agents: [AgentDescriptor]) -> AgentStatus {

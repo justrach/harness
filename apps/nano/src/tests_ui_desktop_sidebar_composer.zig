@@ -92,7 +92,7 @@ test "retention 194 open workspace rows use each chat harness mark" {
         };
         try testing.expect(found);
     }
-    // Harness identity does not replace the ordinary list's independent dot.
+    // CodeGraff identity does not replace the ordinary list's independent dot.
     var status_dot = false;
     for (h.t.ctx.nodes.items) |node| {
         if (node.rect.w == 6 and node.rect.h == 6 and node.rect.x < 30 and node.rect.y > 220 and node.style.background != null) status_dot = true;
@@ -561,9 +561,9 @@ test "desktop parity account menu shows one identity line and an avatar-only foo
     try testing.expect(h.t.hasText("Stored on this device"));
     try testing.expect(!h.t.hasText("Local only"));
     const identity = h.t.findText("Stored on this device") orelse return error.NoIdentity;
-    const sign_in = h.t.findText("Sign in with Codegraff") orelse return error.NoSignIn;
+    const sign_in = h.t.findText("Sign in with CodeGraff") orelse return error.NoSignIn;
     try testing.expect(identity.y < sign_in.y);
-    const sign_in_node = textNode(&h.t, "Sign in with Codegraff") orelse return error.NoSignIn;
+    const sign_in_node = textNode(&h.t, "Sign in with CodeGraff") orelse return error.NoSignIn;
     const label = h.t.ctx.node(sign_in_node).parent;
     const row = h.t.ctx.node(h.t.ctx.node(label).parent).rect;
     // GPUI menu_row_base uses five points above and below its 13-point text.
@@ -756,7 +756,7 @@ test "zeron sidebar layout, titlebar back/forward navigation, and smooth disclos
     h.a.settings.applyUiMode(.zen);
     h.a.settings.setNumber("sidebarWidth", 256);
     const spaces = try std.json.parseFromSlice(std.json.Value, testing.allocator,
-        \\[{"id":"proj-h","deviceId":"synthetic-device","name":"Harness","path":"/work/harness","gitDetected":true},
+        \\[{"id":"proj-h","deviceId":"synthetic-device","name":"CodeGraff","path":"/work/harness","gitDetected":true},
         \\ {"id":"proj-m","deviceId":"synthetic-device","name":"Mail","path":"/work/mail","gitDetected":true}]
     , .{});
     defer spaces.deinit();
@@ -1065,7 +1065,7 @@ test "sidebar star banner, right-click menu, bottom account row, and compact mod
     h.t.settle(0.4);
     try testing.expect(h.a.view.settings_open);
     try testing.expectEqual(settings.Section.account, h.a.settings.section);
-    try testing.expect(h.t.hasText("Harness Account"));
+    try testing.expect(h.t.hasText("CodeGraff Account"));
     try testing.expect(h.t.hasText("Yours when you sign in"));
     try testing.expect(h.t.hasText("Back to chats"));
     const side_w = h.a.settings.sidebarWidth();
@@ -1169,7 +1169,7 @@ test "sidebar star banner, right-click menu, bottom account row, and compact mod
     try testing.expectEqual(@as(usize, 0), top_fade_strips);
 }
 
-test "modelEffortColor uses Harness per-model brand colors across dark and light modes" {
+test "modelEffortColor uses CodeGraff per-model brand colors across dark and light modes" {
     const picker = @import("view_picker.zig");
     const dark_k = theme.colors(true);
     const light_k = theme.colors(false);

@@ -257,8 +257,8 @@ const Native = struct { action: Action, name: []const u8, description: []const u
 const native = [_]Native{
     .{ .action = .model, .name = "model", .description = "Choose agent, model and reasoning" },
     .{ .action = .new, .name = "new", .description = "Start a new session" },
-    .{ .action = .resume_chat, .name = "resume", .description = "Resume a Harness session" },
-    .{ .action = .settings, .name = "settings", .description = "Open Harness settings" },
+    .{ .action = .resume_chat, .name = "resume", .description = "Resume a CodeGraff session" },
+    .{ .action = .settings, .name = "settings", .description = "Open CodeGraff settings" },
     .{ .action = .help, .name = "help", .description = "Show keyboard shortcuts" },
     .{ .action = .custom_theme, .name = "custom-theme", .description = "Create or pick a custom theme and animated backdrop" },
     .{ .action = .zen_mode, .name = "zen", .description = "Toggle Zen / Developer workspace mode" },

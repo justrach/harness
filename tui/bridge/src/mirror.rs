@@ -1,4 +1,4 @@
-//! Engine mode: keep one open thread in sync with its Harness chat.
+//! Engine mode: keep one open thread in sync with its CodeGraff chat.
 //!
 //! The chat doc is the source of truth, exactly as for the desktop and phone
 //! apps. The mirror watches the chat's transcript and its session row and

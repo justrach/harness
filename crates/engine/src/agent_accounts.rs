@@ -2859,14 +2859,14 @@ pub(crate) fn parse_when(value: Option<&serde_json::Value>) -> Option<DateTime<U
 
 /// Windows from Claude's `/api/oauth/usage`: the 5-hour session and weekly
 /// buckets, each a 0-100 `utilization` with an RFC3339 `resets_at`.
-/// Whether Harness may spend `slot`'s refresh token to read its usage.
+/// Whether CodeGraff may spend `slot`'s refresh token to read its usage.
 ///
-/// Claude's refresh tokens are single-use. If Harness spends the one the
+/// Claude's refresh tokens are single-use. If CodeGraff spends the one the
 /// running CLI also holds, the CLI's next refresh is refused once its access
 /// token expires, hours later, and every run fails with "Authentication
 /// failed" until someone signs in again. So a slot is refreshed only when the
 /// live login is known to be another account holding another token. A live
-/// login Harness couldn't read (a `~/.claude.json` caught mid-write, a
+/// login CodeGraff couldn't read (a `~/.claude.json` caught mid-write, a
 /// Keychain that said no) leaves every slot alone, and so does a slot for
 /// the live login's email filed under another key.
 fn may_refresh_claude_slot(slot: &Slot, live: Option<&Detected>) -> bool {

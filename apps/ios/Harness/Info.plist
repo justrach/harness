@@ -64,13 +64,13 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Harness uses the microphone when you talk with an agent in Voice Mode.</string>
+	<string>CodeGraff uses the microphone when you talk with an agent in Voice Mode.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Harness writes out what you record on your Apple Watch, so it can send it to a chat as text.</string>
+	<string>CodeGraff writes out what you record on your Apple Watch, so it can send it to a chat as text.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Harness uses the camera when you take a photo to attach to a message.</string>
+	<string>CodeGraff uses the camera when you take a photo to attach to a message.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Harness saves images from your chats to your photo library when you ask it to.</string>
+	<string>CodeGraff saves images from your chats to your photo library when you ask it to.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>

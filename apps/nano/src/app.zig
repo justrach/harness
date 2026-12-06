@@ -505,7 +505,7 @@ pub const App = struct {
     extensions: @import("view_settings_extensions.zig").State = .{},
     /// graff Bots: the user's standing roles, and the page shown for them.
     bots: @import("bots.zig").Bots,
-    /// The workspace's scope, the Harness account and the Codegraff
+    /// The workspace's scope, the CodeGraff account and the Codegraff
     /// sign-in, for the account badge's menu (app_account.zig).
     account: account.Account = .{},
     /// The account's Codegraff cloud sandboxes (app_sandboxes.zig).
@@ -513,7 +513,7 @@ pub const App = struct {
     /// What the window shows that isn't the engine's: the sidebar, its
     /// project filter and search, open sections and tool groups.
     view: View = .{},
-    /// The newest Harness release, asked of GitHub over HTTP/2.
+    /// The newest CodeGraff release, asked of GitHub over HTTP/2.
     release: @import("release.zig").Check,
     /// Desktop update pills & Codegraff engine update notice (`view_updates.zig`).
     updates: @import("view_updates.zig").State = .{},

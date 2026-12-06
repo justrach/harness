@@ -1,8 +1,9 @@
 <p align="center">
-  <img src="docs/brand/harness-icon.png" width="108" height="108" alt="Icono de la app Harness">
+  <img src="docs/brand/harness-icon.png" width="108" height="108" alt="Icono de la app CodeGraff">
 </p>
 
-<h1 align="center">Harness</h1>
+<h1 align="center">CodeGraff</h1>
+<p align="center">by Standard Harness</p>
 
 <p align="center">
   <strong>Un espacio de trabajo nativo para tus agentes de programación.</strong><br>
@@ -12,7 +13,7 @@
 <p align="center">
   <a href="#el-espacio-de-trabajo">Ver la app</a> ·
   <a href="#primeros-pasos">Primeros pasos</a> ·
-  <a href="#codegraff">CodeGraff</a> ·
+  <a href="#graff">graff</a> ·
   <a href="#licencia">Licencia</a>
 </p>
 
@@ -27,30 +28,30 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/readme/codegraff-chat-dark.png" width="960" alt="Conversación en Harness con el tema Codegraff Dark y el agente graff">
-  <br><sub>Harness con graff seleccionado y el tema integrado Codegraff Dark. Conversación de ejemplo sintética.</sub>
+  <img src="docs/media/readme/codegraff-chat-dark.png" width="960" alt="Conversación en CodeGraff con el tema CodeGraff Dark y el agente graff">
+  <br><sub>CodeGraff con graff seleccionado y el tema integrado CodeGraff Dark. Conversación de ejemplo sintética.</sub>
 </p>
 
 ## El espacio de trabajo
 
-Harness reúne **CodeGraff (graff)**, Claude Code, Codex, Cursor, Devin, Grok,
+La app CodeGraff reúne **graff**, Claude Code, Codex, Cursor, Devin, Grok,
 Hermes, Pi, OpenCode, Antigravity y [Exo](https://github.com/exoharness/exo)
 en una sola app de escritorio. Elige el agente y el modelo de cada
 conversación, mantén juntos los espacios de trabajo y las sesiones, y revisa
 los cambios junto al chat. Los archivos, un navegador y las terminales quedan
 siempre a mano.
 
-Exo viene desactivado. Harness se conecta a él mediante el adaptador agent-cli
+Exo viene desactivado. CodeGraff se conecta a él mediante el adaptador agent-cli
 de Exo (`./exo.sh --setup agent-cli`) a través de un puente ACP integrado; en
 cuanto el socket del adaptador esté activo, activa Exo en
 **Settings → Agents**.
 
 <p align="center">
-  <img src="docs/media/readme/codegraff-agents-dark.png" width="960" alt="Ajustes actuales de agentes de Harness con el tema Codegraff Dark, con graff en primer lugar">
+  <img src="docs/media/readme/codegraff-agents-dark.png" width="960" alt="Ajustes actuales de agentes de CodeGraff con el tema CodeGraff Dark, con graff en primer lugar">
   <br><sub>Los agentes instalados aparecen en <strong>Settings → Agents</strong>. Inicia sesión cuando quieras que otro dispositivo de confianza siga o controle una sesión.</sub>
 </p>
 
-Harness arranca en modo local, sin cuenta. La app de escritorio usa Rust y
+CodeGraff arranca en modo local, sin cuenta. La app de escritorio usa Rust y
 GPUI; su compañera para iOS es una vista en SwiftUI de las sesiones
 sincronizadas.
 
@@ -85,13 +86,12 @@ Descarga `harness-VERSION-linux-x86_64.pkg.tar.zst` (o `-aarch64`) desde
 controlador Vulkan para el renderizado. Las instalaciones con pacman nunca se
 actualizan solas: vuelve a instalar el nuevo `.pkg.tar.zst` en cada versión.
 
-## CodeGraff
+## graff
 
-Harness incluye un adaptador de primera clase para
-[CodeGraff](https://github.com/justrach/codegraff). Su icono se diseñó para
-convivir con el logotipo de CodeGraff. Las imágenes de abajo proceden de
-CodeGraff y muestran el lenguaje visual y el flujo de contexto en los que se
-basa graff.
+La app incluye un adaptador de primera clase para
+[graff](https://github.com/justrach/codegraff). Las imágenes de abajo proceden
+de ese proyecto y muestran el lenguaje visual y el flujo de contexto en los que
+se basa graff.
 
 <p align="center">
   <img src="docs/brand/codegraff-emblem.png" width="82" alt="Emblema de CodeGraff">
@@ -103,22 +103,22 @@ basa graff.
   <img src="docs/brand/codegraff-context.png" width="900" alt="Cómo circula el contexto en graff">
 </p>
 
-La app de macOS incluye una CLI `graff` gestionada. Mientras Harness está
-abierto, comprueba la
-[última versión estable de CodeGraff](https://github.com/justrach/codegraff/releases)
+La app de macOS incluye una CLI `graff` gestionada. Mientras la app CodeGraff
+está abierta, comprueba la
+[última versión estable de graff](https://github.com/justrach/codegraff/releases)
 poco después de arrancar y cada seis horas. Solo instala una versión más
 reciente tras verificar la suma SHA-256 del archivo de la versión. También
 puedes actualizar graff en **Settings → Agents**. Elige **Install beta** ahí
-para usar la beta publicada más reciente de CodeGraff en su rama de versión
-actual. Esto actualiza el motor CLI gestionado por Harness para las nuevas
-sesiones de Graff; las sesiones abiertas conservan su motor actual. Vuelve a
+para usar la beta publicada más reciente de graff en su rama de versión
+actual. Esto actualiza el motor CLI gestionado de la app para las nuevas
+sesiones de graff; las sesiones abiertas conservan su motor actual. Vuelve a
 pulsar **Install beta** para obtener una beta más nueva; las comprobaciones
 estables en segundo plano mantienen la beta elegida. La acción **Update**
 vuelve a la versión estable.
 Define `HARNESS_GRAFF_AUTO_UPDATE=0` para desactivar las comprobaciones en
-segundo plano; Harness no toca un `GRAFF_EXECUTABLE` personalizado.
+segundo plano; la app no toca un `GRAFF_EXECUTABLE` personalizado.
 
-Los créditos de las imágenes de CodeGraff están en los
+Los créditos de las imágenes de graff están en los
 [avisos de terceros](THIRD_PARTY_NOTICES.md).
 
 ## Dispositivos y cuentas
@@ -129,7 +129,7 @@ del proceso de la app. `harness headless` ejecuta el motor sin ventana.
 
 En la app de escritorio, abre el menú de la cuenta y elige **Enable sync**.
 Inicia sesión con tu cuenta de CodeGraff y decide si llevas el trabajo local
-existente al espacio sincronizado o empiezas de cero. Harness no sube las
+existente al espacio sincronizado o empiezas de cero. CodeGraff no sube las
 sesiones locales existentes hasta que eliges **Bring my work**. El trabajo
 nuevo en el espacio sincronizado se guarda en `edge.codegraff.com` y aparece
 en tus otros dispositivos con la sesión iniciada.
@@ -142,11 +142,11 @@ harness login
 harness daemon start
 ```
 
-La sincronización de Harness usa OAuth de CodeGraff; iniciar sesión en el
+La sincronización de CodeGraff usa OAuth de CodeGraff; iniciar sesión en el
 agente `graff` es un paso aparte. Los agentes de programación guardan sus
 propias credenciales de proveedor en el dispositivo anfitrión. El contenido de
 los chats sincronizados y los metadatos del espacio de trabajo van al servicio
-edge de Harness. Un dispositivo remoto de confianza puede pedir a un anfitrión
+edge de CodeGraff. Un dispositivo remoto de confianza puede pedir a un anfitrión
 conectado que lea y escriba archivos del espacio de trabajo; **Show ignored
 files** también expone archivos ignorados como `.env`. Inicia sesión solo en
 dispositivos a los que confiarías esos archivos. Para volver al perfil local en
@@ -172,7 +172,7 @@ sus propios avisos de copyright y de licencia; consulta los
 
 **Las empresas necesitan una licencia comercial.** Cada versión posterior a
 v0.2.108 añade una condición. Tu organización, contada junto con sus
-filiales, necesita una licencia comercial para cualquier uso de Harness
+filiales, necesita una licencia comercial para cualquier uso de CodeGraff
 (incluidos sus propios equipos, nube, CI y red) si cumple **cualquiera** de
 estas condiciones:
 
@@ -182,7 +182,7 @@ estas condiciones:
   fiscal o en cualquier periodo de 12 meses.
 
 Una empresa que supere uno de estos umbrales debe contactarnos en un plazo de
-5 días laborables. Las personas físicas siempre usan Harness bajo la AGPL,
+5 días laborables. Las personas físicas siempre usan CodeGraff bajo la AGPL,
 ganen lo que ganen, y lo mismo las organizaciones que no cumplen ninguna de
 estas condiciones. Las versiones hasta la v0.2.108 conservan la licencia con
 la que se publicaron. ¿Tienes dudas? Considera que te afecta y ponte en

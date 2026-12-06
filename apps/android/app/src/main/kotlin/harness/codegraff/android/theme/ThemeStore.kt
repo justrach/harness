@@ -116,11 +116,11 @@ class ThemeStore(
         prefs?.edit()?.putString(key, value)?.apply()
     }
 
-    /** The desktop's fallback rule: an unknown id, or one of the wrong appearance, resolves to Harness. */
+    /** The desktop's fallback rule: an unknown id, or one of the wrong appearance, resolves to CodeGraff. */
     private fun variant(id: String, appearance: ThemeAppearance): ThemeVariant {
         catalog.variant(id)?.takeIf { it.appearance == appearance }?.let { return it }
         val fallback = if (appearance.isDark) FALLBACK_DARK else FALLBACK_LIGHT
-        return checkNotNull(catalog.variant(fallback)) { "the catalog always contains both Harness variants" }
+        return checkNotNull(catalog.variant(fallback)) { "the catalog always contains both CodeGraff variants" }
     }
 
     companion object {

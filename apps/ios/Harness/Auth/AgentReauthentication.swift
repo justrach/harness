@@ -407,7 +407,7 @@ enum ReauthCopy {
         }
     }
 
-    /// Harness has no signal for either case, so this never says one applies, and never suggests
+    /// CodeGraff has no signal for either case, so this never says one applies, and never suggests
     /// turning account security off.
     static let accountSecurityNote = "If you recently reset your password or enrolled in Advanced Account Security (including Daybreak), ChatGPT may ask you to sign in again."
 }

@@ -114,7 +114,7 @@ const LIMIT_REACHED: &[&str] = &[
 
 /// Failures that read like a sign-in or limit but that signing in to the
 /// agent's provider doesn't fix: hosted credit, GitHub's own API, and
-/// Harness's own account.
+/// CodeGraff's own account.
 const NOT_THE_PROVIDER: &[&str] = &[
     "credit",
     "github",
@@ -221,13 +221,13 @@ mod tests {
         for other in [
             "Claude is overloaded right now — try again shortly.",
             "The selected model isn't available.",
-            "Your Codegraff credit is used up. Add credit and try again.",
+            "Your CodeGraff credit is used up. Add credit and try again.",
             "GitHub API rate limit reached",
             "GraphQL: API rate limit exceeded",
             "not signed in — run `harness login` on this machine first",
             "chatgpt-new returned 400 (subscription_sharing_unsupported_capability): Unsupported capability: use an API key instead",
             "Request failed (400): unsupported_capability — check your sign-in method or API key",
-            "Harness exited with status 1",
+            "CodeGraff exited with status 1",
             "Listening on port 4012",
             "",
         ] {

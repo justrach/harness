@@ -92,7 +92,7 @@ fun SettingsSheet(
             onDismissRequest = { confirmDelete = false },
             title = { Text("Delete your account?") },
             text = {
-                Text("This permanently deletes your CodeGraff account and everything Harness keeps for it: chats, sessions, devices, and the agent rooms you made. Your posts in other people's rooms lose their text. This can't be undone.")
+                Text("This permanently deletes your CodeGraff account and everything CodeGraff keeps for it: chats, sessions, devices, and the agent rooms you made. Your posts in other people's rooms lose their text. This can't be undone.")
             },
             confirmButton = { TextButton(onClick = { confirmDelete = false; onDeleteAccount() }) { Text("Delete", color = Theme.palette.danger) } },
             dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancel") } },
@@ -145,7 +145,7 @@ private fun SettingsContent(
         val family = { id: String -> store.catalog.variant(id)?.familyId?.let { fid -> store.catalog.families.firstOrNull { it.id == fid }?.name } }
         val light = family(store.selectedId(harness.codegraff.android.theme.ThemeAppearance.Light))
         val dark = family(store.selectedId(harness.codegraff.android.theme.ThemeAppearance.Dark))
-        val name = if (light == dark) (light ?: "Harness") else (family(store.active(true).id) ?: "Harness")
+        val name = if (light == dark) (light ?: "CodeGraff") else (family(store.active(true).id) ?: "CodeGraff")
         if (store.isMatchingDesktop) "$name · Desktop" else "$name · ${store.mode.label}"
     }
     // Scrolls: with Diagnostics and the delete row the list is taller than a phone's half-height sheet.
@@ -176,7 +176,7 @@ private fun SettingsContent(
                     ActionRow("Delete account…", destructive = true, enabled = !deleting, onClick = onDeleteAccount)
                 }
                 Text(
-                    "Permanently deletes your CodeGraff account and everything Harness keeps for it.",
+                    "Permanently deletes your CodeGraff account and everything CodeGraff keeps for it.",
                     style = sans(12f), color = p.textMuted.opacity(0.7f), modifier = Modifier.padding(horizontal = 16.dp),
                 )
             }

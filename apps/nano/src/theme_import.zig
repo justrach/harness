@@ -1,6 +1,6 @@
 //! VS Code theme import, as the GPUI app's (crates/theme/src/vscode.rs
 //! `compile_source`): a theme file, or an extension package's
-//! `contributes.themes`, made Harness theme variants with a report of what
+//! `contributes.themes`, made CodeGraff theme variants with a report of what
 //! mapped, what fell back and what was repaired. The cases in
 //! apps/parity/vectors/theme-import.json pin it to the Rust compiler, byte
 //! for byte (each variant's asset hash is over its JSON).
@@ -671,7 +671,7 @@ fn hexOf(a: Allocator, c: Rgba) []const u8 {
     return a.dupe(u8, c.hex(&buf)) catch "";
 }
 
-/// The Harness base the import starts from (`harnesser-dark`/`-light`),
+/// The CodeGraff base the import starts from (`harnesser-dark`/`-light`),
 /// from the built-in catalog.
 pub fn base(a: Allocator, dark: bool) !Variant {
     const doc = try json.parseFromSliceLeaky(json.Value, a, @import("themes_json").json, .{});
@@ -744,7 +744,7 @@ fn convert(a: Allocator, io: std.Io, theme: Normalized, options: ImportOptions) 
     out.treatment = "opaque";
     var report: Report = .{};
     for (theme.files.items) |f| try report.source_files.append(a, f);
-    try report.fallbacks.append(a, "surface treatment inferred as opaque because VS Code palettes target solid workbench backgrounds; the user's Harness surface preference can override it");
+    try report.fallbacks.append(a, "surface treatment inferred as opaque because VS Code palettes target solid workbench backgrounds; the user's CodeGraff surface preference can override it");
     const appearance_word = if (options.dark) "dark" else "light";
 
     const Apply = struct {
@@ -796,7 +796,7 @@ fn convert(a: Allocator, io: std.Io, theme: Normalized, options: ImportOptions) 
         const cand = report.accent_candidates.items[0];
         out.accent = Accent.derive(Rgba.css(cand.value).?, options.dark, out.colors.background);
         try report.mappings.append(a, .{ .role = "accent.*", .key = cand.key, .value = cand.value });
-    } else try report.fallbacks.append(a, "accent.* retained the Harness fallback; curate a native accent");
+    } else try report.fallbacks.append(a, "accent.* retained the CodeGraff fallback; curate a native accent");
 
     try ap(a, &theme, &report, appearance_word, "terminal.background", &.{"terminal.background"}, &out.terminal.background);
     try ap(a, &theme, &report, appearance_word, "terminal.foreground", &.{"terminal.foreground"}, &out.terminal.foreground);

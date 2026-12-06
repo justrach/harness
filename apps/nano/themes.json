@@ -220,12 +220,12 @@
     },
     {
       "id": "codegraff",
-      "name": "Codegraff",
+      "name": "CodeGraff",
       "variants": [
         {
           "id": "codegraff-light",
           "familyId": "codegraff",
-          "name": "Codegraff Light",
+          "name": "CodeGraff Light",
           "appearance": "light",
           "recommendedSurfaceTreatment": "frosted",
           "colors": {
@@ -324,14 +324,14 @@
             "format": "native-palette-adaptation; Harp layout reference",
             "url": "https://github.com/justrach/harness/blob/main/crates/theme/src/builtins.rs",
             "revision": "warm-harp-v1; Harp layout bad92b3fee6224941c9de92eaa3968a53e61ae6b",
-            "license": "Harness LICENSE (modified AGPL-3.0)",
-            "assetHash": "sha256:d5ea6bfd12ffe4eda2dbeacfaf52b844da4166dfd5fff6e724181a26d5060a70"
+            "license": "CodeGraff LICENSE (modified AGPL-3.0)",
+            "assetHash": "sha256:c34f34fb11b2bfbd45c17bf86cebf4f0035822b83242b37244ffd470948bdefc"
           }
         },
         {
           "id": "codegraff-dark",
           "familyId": "codegraff",
-          "name": "Codegraff Dark",
+          "name": "CodeGraff Dark",
           "appearance": "dark",
           "recommendedSurfaceTreatment": "frosted",
           "colors": {
@@ -430,8 +430,8 @@
             "format": "native-palette-adaptation; Harp layout reference",
             "url": "https://github.com/justrach/harness/blob/main/crates/theme/src/builtins.rs",
             "revision": "warm-harp-v1; Harp layout bad92b3fee6224941c9de92eaa3968a53e61ae6b",
-            "license": "Harness LICENSE (modified AGPL-3.0)",
-            "assetHash": "sha256:91291537828a314ff4b086d2a65382284bb3caa8966a2c3faef9448e4fbf885a"
+            "license": "CodeGraff LICENSE (modified AGPL-3.0)",
+            "assetHash": "sha256:b8e0de5a9d78b43b8eec9169c341d054610f83bc0646d70e69afa854d71f9268"
           }
         }
       ]
@@ -542,8 +542,8 @@
             "format": "native-palette-adaptation",
             "url": "https://www.dexthemes.com/codex/dark",
             "revision": "opencodex-v1",
-            "license": "Harness LICENSE (modified AGPL-3.0)",
-            "assetHash": "sha256:7a691e150a88f0005e291af3e3063b5c8aed887d4bf951eb7c38d832a737af8f"
+            "license": "CodeGraff LICENSE (modified AGPL-3.0)",
+            "assetHash": "sha256:106c52477e9ebcd9298a2b519359185a3c9104fd801b05eac9cd4e03625ea1c2"
           }
         },
         {
@@ -648,8 +648,8 @@
             "format": "native-palette-adaptation",
             "url": "https://www.dexthemes.com/codex/dark",
             "revision": "opencodex-v1",
-            "license": "Harness LICENSE (modified AGPL-3.0)",
-            "assetHash": "sha256:1e7d7d340135c6595c36bf0c51ec1a486195cba90609c21b769812f022d84cdf"
+            "license": "CodeGraff LICENSE (modified AGPL-3.0)",
+            "assetHash": "sha256:812c2c69f9d33cd458a70ba1e01cb62cb11f6d0d24b8a39b2b67d48596df1d71"
           }
         }
       ]
@@ -3724,8 +3724,8 @@
             "format": "native-palette-adaptation; Harp layout reference",
             "url": "https://github.com/justrach/harness/blob/main/crates/theme/src/builtins.rs",
             "revision": "warm-harp-v1; Harp layout bad92b3fee6224941c9de92eaa3968a53e61ae6b",
-            "license": "Harness LICENSE (modified AGPL-3.0)",
-            "assetHash": "sha256:01fd74bcb52dc10c6253e78df4a550914455b093f78e9ce881f3948cde742ace"
+            "license": "CodeGraff LICENSE (modified AGPL-3.0)",
+            "assetHash": "sha256:ec67c721da4476f9b949f4bd8c576d4a01a46c67b4df593cdf5caf9b583e2d4b"
           }
         },
         {
@@ -3830,8 +3830,8 @@
             "format": "native-palette-adaptation; Harp layout reference",
             "url": "https://github.com/justrach/harness/blob/main/crates/theme/src/builtins.rs",
             "revision": "warm-harp-v1; Harp layout bad92b3fee6224941c9de92eaa3968a53e61ae6b",
-            "license": "Harness LICENSE (modified AGPL-3.0)",
-            "assetHash": "sha256:083135eed943dd38e1ddff0e5408d08adb0d8670e6f741ad69b47aa62a32d6e3"
+            "license": "CodeGraff LICENSE (modified AGPL-3.0)",
+            "assetHash": "sha256:3f2e67457630af02e9370fad0d0745ebc316b1226b629e41aedcef70ded6eb0f"
           }
         }
       ]

@@ -23,7 +23,7 @@ struct Cli {
     #[command(subcommand)]
     command: Option<Command>,
     /// A folder to open as a project (defaults to the current directory when
-    /// run from a terminal), or a Harness conversation URL.
+    /// run from a terminal), or a CodeGraff conversation URL.
     #[arg(value_name = "FOLDER|URL")]
     open_url: Option<String>,
     #[cfg(windows)]
@@ -47,7 +47,7 @@ enum Command {
     #[cfg(target_os = "linux")]
     /// Trigger an Appshot in the running headed instance (desktop shortcut fallback).
     Appshot,
-    /// Serve the Harness MCP (Model Context Protocol) server on stdin/stdout,
+    /// Serve the CodeGraff MCP (Model Context Protocol) server on stdin/stdout,
     /// proxying to the running engine's IPC. Agents use it to create, read,
     /// and message chats. Logs go to stderr; stdout is the protocol.
     Mcp,
@@ -286,7 +286,7 @@ fn main() -> anyhow::Result<()> {
             let sender = std::os::unix::net::UnixDatagram::unbound()
                 .map_err(|e| anyhow::anyhow!("bind appshot sender: {e}"))?;
             sender.send_to(b"capture", &sock).map_err(|e| {
-                anyhow::anyhow!("no running headed Harness at {}: {e}", sock.display())
+                anyhow::anyhow!("no running headed CodeGraff at {}: {e}", sock.display())
             })?;
             Ok(())
         }
@@ -495,7 +495,7 @@ async fn sync_cli(ipc_port: u16) -> anyhow::Result<()> {
     let client = harness_rpc::connect_ws(&format!("ws://127.0.0.1:{ipc_port}"))
         .await
         .map_err(|e| {
-            anyhow::anyhow!("no engine listening on 127.0.0.1:{ipc_port} ({e}) — is Harness running?")
+            anyhow::anyhow!("no engine listening on 127.0.0.1:{ipc_port} ({e}) — is CodeGraff running?")
         })?;
     let status = client
         .call(harness_rpc::methods::SYNC_STATUS, serde_json::json!({}))

@@ -37,13 +37,13 @@ test "settings navigation finds GitHub links and toggles the saved preference fr
         try testing.expectEqual(Section.browsing, h.a.settings.section);
         try testing.expectEqual(@as(usize, 0), h.a.view.settings_search.text().len);
         try testing.expect(h.t.hasText("Settings / General"));
-        try testing.expect(h.t.hasText("Open GitHub links in Harness"));
+        try testing.expect(h.t.hasText("Open GitHub links in CodeGraff"));
         try testing.expect(h.a.settings.get(.open_github_links_in_harness));
         try snap(&h, if (dark) "browsing-dark" else "browsing-light");
-        try h.t.clickText("Open GitHub links in Harness");
+        try h.t.clickText("Open GitHub links in CodeGraff");
         h.t.settle(0.1);
         try testing.expect(!h.a.settings.get(.open_github_links_in_harness));
-        try h.t.clickText("Open GitHub links in Harness");
+        try h.t.clickText("Open GitHub links in CodeGraff");
         h.t.settle(0.1);
         try testing.expect(h.a.settings.get(.open_github_links_in_harness));
         try h.t.clickText("Find a setting");

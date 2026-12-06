@@ -52,7 +52,7 @@ pub fn build(b: *std.Build) void {
         index.addFileArg(linked_math);
         math_index = index;
     }
-    // Harness's bundled fonts (assets/fonts), in a module that embeds them:
+    // CodeGraff's bundled fonts (assets/fonts), in a module that embeds them:
     // Geist isn't installed on most Macs.
     const font_files = b.addWriteFiles();
     _ = font_files.addCopyDirectory(b.path("assets/fonts"), "fonts", .{ .include_extensions = &.{".ttf"} });
@@ -79,7 +79,7 @@ pub fn build(b: *std.Build) void {
         \\
     );
     const fonts = b.createModule(.{ .root_source_file = fonts_root });
-    // Harness's SVGs, rasterized at the screen's density,
+    // CodeGraff's SVGs, rasterized at the screen's density,
     // not a second, pre-rendered copy of the icon set.
     const icon_files = b.addWriteFiles();
     _ = icon_files.addCopyDirectory(b.path("assets/icons"), "icons", .{ .include_extensions = &.{".svg"} });
@@ -102,7 +102,7 @@ pub fn build(b: *std.Build) void {
         \\
     );
     const themes_json = b.createModule(.{ .root_source_file = themes_root });
-    // Harness's version, read directly from `../../Cargo.toml` via WriteFiles
+    // CodeGraff's version, read directly from `../../Cargo.toml` via WriteFiles
     // so Zig's build runner hashes `Cargo.toml` on every build and never
     // reuses a stale cached version string across releases.
     const info_files = b.addWriteFiles();

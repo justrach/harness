@@ -157,7 +157,7 @@ mod tests {
         let apps = tempfile::tempdir().unwrap();
         let installed = apps.path().join(APP);
 
-        // A Harness build without one.
+        // A CodeGraff build without one.
         assert!(!seed(resources.path(), apps.path()).unwrap());
 
         fake_app(resources.path(), "0.302.71");

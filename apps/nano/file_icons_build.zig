@@ -1,4 +1,4 @@
-//! Embed Harness's file-theme artwork and compile its manifest into lookup
+//! Embed CodeGraff's file-theme artwork and compile its manifest into lookup
 //! tables. No JSON parsing in the app. Each SVG is embedded once, deflated
 //! (a sixth of the binary as plain text, light and dark); the app unpacks an
 //! icon the first time it's drawn and derives its dark palette then

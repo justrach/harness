@@ -7,7 +7,7 @@ usage() {
   cat <<'USAGE'
 Usage: GRAFF_BINARY=/absolute/path/to/graff scripts/run-macos-reconciliation.sh [--no-build] [--package-only]
 
-Builds a debug Harness Reconciliation.app with its own bundle ID, data and IPC.
+Builds a debug Harness Reconciliation.app (display name CodeGraff) with its own bundle ID, data and IPC.
 --no-build      Package the candidate's existing target binary.
 --package-only  Prepare and verify the bundle without registering or launching it.
 
@@ -82,7 +82,7 @@ if not 1024 <= port <= 65535 or port in (27664, 49777):
 PY
 
 if pgrep -f -x "$CONTENTS/MacOS/harness" >/dev/null 2>&1; then
-  echo "Quit Harness Reconciliation before replacing its signed bundle." >&2
+  echo "Quit CodeGraff Reconciliation before replacing its signed bundle." >&2
   exit 1
 fi
 
@@ -142,8 +142,8 @@ import pathlib, plistlib, re, sys
 root, contents, data = map(pathlib.Path, sys.argv[1:4])
 version = re.search(r'^version\s*=\s*"([^"]+)"', (root/'Cargo.toml').read_text(), re.M).group(1)
 info = plistlib.loads((root/'dist/macos/Info-dev.plist').read_bytes())
-info.update(CFBundleIdentifier=sys.argv[5], CFBundleDisplayName='Harness Reconciliation',
-            CFBundleName='Harness Reconciliation', CFBundleShortVersionString=version,
+info.update(CFBundleIdentifier=sys.argv[5], CFBundleDisplayName='CodeGraff Reconciliation',
+            CFBundleName='CodeGraff Reconciliation', CFBundleShortVersionString=version,
             CFBundleVersion=version)
 # The normal harness:// handler stays with the installed/reference app.
 info.pop('CFBundleURLTypes', None)

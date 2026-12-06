@@ -1,4 +1,4 @@
-//! Harness's icons (crates/ui/assets/icons: Solar Linear, CC BY 4.0, and the
+//! CodeGraff's icons (crates/ui/assets/icons: Solar Linear, CC BY 4.0, and the
 //! agents' marks), embedded from the GPUI app's original SVG files. Drawn
 //! at the screen's pixel density and tinted with the surrounding text.
 const std = @import("std");
@@ -179,7 +179,7 @@ pub fn namedTool(raw: []const u8) Name {
     return .widget;
 }
 
-test "named tools reuse Harness's semantic SVGs instead of a generic widget" {
+test "named tools reuse CodeGraff's semantic SVGs instead of a generic widget" {
     try std.testing.expectEqual(Name.checklist, namedTool("todo_write"));
     try std.testing.expectEqual(Name.checklist, namedTool("functions.todo_write"));
     try std.testing.expectEqual(Name.@"file-tree", namedTool("workflow"));

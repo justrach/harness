@@ -1,6 +1,6 @@
-# Harness for Android
+# CodeGraff for Android
 
-A native Kotlin and Jetpack Compose viewport onto the Harness sync mesh, the Android counterpart of
+A native Kotlin and Jetpack Compose viewport onto the CodeGraff sync mesh, the Android counterpart of
 [`apps/ios`](../ios). Like the phone app on iOS, it is a **peer device**: no engine runs on the
 handset. Agents run on your desktop hosts and the phone renders their sessions and drives them.
 
@@ -8,7 +8,7 @@ handset. Agents run on your desktop hosts and the phone renders their sessions a
 
 The UI is a port of the SwiftUI app, screen for screen. It runs either on the offline **demo dataset** (the
 same fixtures as the iOS `-demo` mode) or on **live sync** with an edge through the native core (see
-[Live sync](#live-sync)). **Log in to Harness** signs in with CodeGraff (PKCE in the browser, back through
+[Live sync](#live-sync)). **Log in to CodeGraff** signs in with CodeGraff (PKCE in the browser, back through
 `harness://callback`, as on iOS) and opens live sync; **Explore the demo** opens the demo. Debug builds also
 take a launch rig against a dev edge.
 
@@ -108,7 +108,7 @@ emulator on a busy host says little.
 
 The look is the SwiftUI app's: floating glass controls, capsule chips, hairline-separated sheets,
 tracked uppercase labels, muted brand marks. It sits on Material 3 foundations: `MaterialTheme` with
-every color role mapped from the Harness palette (`HarnessPalette.toColorScheme()`), the M3 type scale
+every color role mapped from the CodeGraff palette (`HarnessPalette.toColorScheme()`), the M3 type scale
 in Geist, `ModalBottomSheet`, `DropdownMenu`, `SwipeToDismissBox` and `Switch`, 48dp touch targets,
 content descriptions, edge-to-edge insets and predictive back.
 

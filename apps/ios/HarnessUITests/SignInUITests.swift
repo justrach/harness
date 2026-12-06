@@ -10,7 +10,7 @@ final class SignInUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments += ["-phoneSplit", "off"]
         app.launch()
-        let login = app.buttons["Log in to Harness"]
+        let login = app.buttons["Log in to CodeGraff"]
         guard login.waitForExistence(timeout: 15) else {
             throw XCTSkip("This simulator has a saved sign-in")
         }

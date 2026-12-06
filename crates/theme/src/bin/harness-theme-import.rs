@@ -21,7 +21,7 @@ impl From<AppearanceArg> for Appearance {
     }
 }
 
-/// Convert a VS Code JSON/JSONC color theme into a complete Harness theme draft.
+/// Convert a VS Code JSON/JSONC color theme into a complete CodeGraff theme draft.
 #[derive(Debug, Parser)]
 struct Args {
     #[arg(long)]

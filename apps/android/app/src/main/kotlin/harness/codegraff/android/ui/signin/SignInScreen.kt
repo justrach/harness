@@ -56,7 +56,8 @@ fun SignInScreen(
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(24.dp)) {
                 HarnessMark(72.dp)
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Harness", style = sans(28f, FontWeight.SemiBold).copy(letterSpacing = (-0.5).sp), color = p.text)
+                    Text("CodeGraff", style = sans(28f, FontWeight.SemiBold).copy(letterSpacing = (-0.5).sp), color = p.text)
+                    Text("by Standard Harness", style = sans(13f, FontWeight.Medium), color = p.textMuted)
                     Text(
                         if (ui.orgs.isEmpty()) "Your coding agents, from anywhere" else "Choose a workspace",
                         style = sans(15f), color = p.textMuted,
@@ -81,7 +82,7 @@ fun SignInScreen(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            if (ui.busy) "Signing in…" else "Log in to Harness",
+                            if (ui.busy) "Signing in…" else "Log in to CodeGraff",
                             style = sans(15f, FontWeight.SemiBold), color = p.bg,
                         )
                     }

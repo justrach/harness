@@ -46,7 +46,7 @@ struct CompactionView: View {
         List {
             if hosts.isEmpty {
                 ContentUnavailableView("No computers yet", systemImage: "desktopcomputer",
-                    description: Text("Graff runs on your computers. Open Harness on one and sign in."))
+                    description: Text("Graff runs on your computers. Open CodeGraff on one and sign in."))
             } else {
                 if hosts.count > 1 {
                     Section {
@@ -144,7 +144,7 @@ struct CompactionView: View {
         case .failure(let error):
             let name = model.deviceName(deviceId)
             if case RelayError.rpc(let message) = error, message.contains("unknown method") {
-                return .failed("Update Harness on \(name) to change this from your phone.")
+                return .failed("Update CodeGraff on \(name) to change this from your phone.")
             }
             let reason = describeUserFacingError(error)
             return .failed("Couldn't reach \(name): \(reason)")

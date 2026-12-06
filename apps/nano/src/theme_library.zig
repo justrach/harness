@@ -1,5 +1,5 @@
 //! The custom theme library, as the GPUI app keeps it (crates/theme/src/
-//! library.rs `CustomThemeLibrary`): `theme-library.json` in Harness's data
+//! library.rs `CustomThemeLibrary`): `theme-library.json` in CodeGraff's data
 //! folder, one entry per imported or linked family, written so either app
 //! reads what the other wrote. Entries this app didn't make are kept as
 //! they are.

@@ -326,7 +326,7 @@ final class AppModel {
     var signInBusy = false
     var signInError: String?
 
-    /// CodeGraff browser sign-in → Harness callback → edge exchange with PKCE.
+    /// CodeGraff browser sign-in → CodeGraff callback → edge exchange with PKCE.
     func startSignIn() {
         let pending = PendingSignIn.start()
         pending.save()
@@ -519,7 +519,7 @@ final class AppModel {
                 accountDeletionError = message
             }
         } catch {
-            accountDeletionError = "Couldn't reach Harness. Check your connection and try again."
+            accountDeletionError = "Couldn't reach CodeGraff. Check your connection and try again."
         }
     }
 

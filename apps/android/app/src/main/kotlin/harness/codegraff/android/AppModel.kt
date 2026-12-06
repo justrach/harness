@@ -713,7 +713,7 @@ class AppModel(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            error = "Couldn't reach Harness. Check your connection and try again."
+            error = "Couldn't reach CodeGraff. Check your connection and try again."
         } finally {
             _accountDeletion.value = AccountDeletionState(busy = false, error = error)
         }

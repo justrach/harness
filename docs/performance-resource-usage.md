@@ -12,12 +12,12 @@ existing animation clocks, scrolling behavior and visual effects.
 ## Repeated CPU comparison
 
 With four software-rendering workers, streaming CPU fell **40.3%
-from old Harness**, and **33.3% from the previous optimized build**.
+from old CodeGraff**, and **33.3% from the previous optimized build**.
 The six runs were sequential: old, previous, final, final, previous, old. Each
 cell averages two runs. [Raw results](performance/resource-four-workers.json)
 include every executable hash, reply hash, phase and individual measurement.
 
-| Metric | Old Harness | Previous optimized | Final |
+| Metric | Old CodeGraff | Previous optimized | Final |
 | --- | ---: | ---: | ---: |
 | Idle CPU | 27.41% | 15.75% | 7.49% |
 | Streaming CPU | 265.57% | 237.60% | 158.57% |
@@ -29,7 +29,7 @@ include every executable hash, reply hash, phase and individual measurement.
 The new pipelines add about 1.9 MiB of idle RSS and
 5.6 MiB of streaming RSS compared with the previous optimized build.
 This is a small memory tradeoff for the CPU reduction, with no new image or scene
-cache. Final idle RSS remains 37.7% below old Harness.
+cache. Final idle RSS remains 37.7% below old CodeGraff.
 
 UI + engine totals, foreground 1280×800 window with a focused composer.
 The short workload is identical captured Haiku output: 51,769 bytes of Markdown,
@@ -43,7 +43,7 @@ The one-worker short comparison also averages two runs per build:
 [baseline](performance/resource-baseline.json),
 [final](performance/resource-candidate.json). It uses the same captured output.
 
-| Metric | Old Harness | Final |
+| Metric | Old CodeGraff | Final |
 | --- | ---: | ---: |
 | Idle CPU | 25.45% | 6.93% |
 | Streaming CPU | 113.51% | 100.64% |
@@ -56,7 +56,7 @@ producing a 526,258-byte combined reply. Each build ran it once with one worker:
 [baseline](performance/resource-long-baseline.json),
 [final](performance/resource-long-candidate.json).
 
-| Metric | Old Harness | Final |
+| Metric | Old CodeGraff | Final |
 | --- | ---: | ---: |
 | Streaming CPU | 112.30% | 103.13% |
 | Post-completion CPU, last 10 s | 92.77% | 8.30% |
@@ -183,7 +183,7 @@ integration target ran, or that native Metal performance was measured.
 Requires Node 22+, Rust, Python 3 and Xvfb/xdotool for Linux desktop profiling.
 The [sanitized fixture](../scripts/fixtures/README.md) reproduces the measured
 replay without an API call. Use a dedicated display and fresh output directories;
-the driver requires exactly one Harness window.
+the driver requires exactly one CodeGraff window.
 
 ```sh
 cargo build --release -p harness

@@ -197,7 +197,7 @@ fn user_message(e: &VoiceHostError) -> String {
         VoiceHostError::Unavailable => "Dictation needs the Codex CLI 0.159 or newer.".into(),
         VoiceHostError::RuntimeUnavailable => "Codex's voice runtime would not start.".into(),
         VoiceHostError::DeviceUnavailable => {
-            "The microphone could not be opened. Check that Harness may use it in System Settings."
+            "The microphone could not be opened. Check that CodeGraff may use it in System Settings."
                 .into()
         }
         VoiceHostError::Protocol => "Codex's voice helper stopped responding.".into(),
@@ -301,7 +301,7 @@ async fn session(
             .request(
                 "initialize",
                 json!({
-                    "clientInfo": {"name": "harness-dictation", "title": "Harness", "version": env!("CARGO_PKG_VERSION")},
+                    "clientInfo": {"name": "harness-dictation", "title": "CodeGraff", "version": env!("CARGO_PKG_VERSION")},
                     "capabilities": {"experimentalApi": true},
                 }),
             )

@@ -17,7 +17,7 @@ const phi: f32 = 1.618;
 
 pub fn page(c: *ui.Context, a: *App, k: theme.Colors) void {
     set.header(c, k, "Account", null);
-    set.subtitle(c, k, "Sign in with Harness to sync sessions across devices and unlock your numbered Harness member card.", true);
+    set.subtitle(c, k, "Sign in with CodeGraff to sync sessions across devices and unlock your numbered CodeGraff member card.", true);
     set.space(c, 24);
 
     const wide = set.inner_w >= 560;
@@ -46,7 +46,7 @@ pub fn page(c: *ui.Context, a: *App, k: theme.Colors) void {
             const left = if (wide) ui.div(c).column().grow().w(0).gap(12) else ui.div(c).column().wFull().gap(12);
             defer left.end();
 
-            ui.text(c, "Harness Account", set.st(c, 13, .{ .weight = .semibold, .color = k.text }));
+            ui.text(c, "CodeGraff Account", set.st(c, 13, .{ .weight = .semibold, .color = k.text }));
 
             {
                 const card = ui.div(c).column().wFull().p(1).rounded(12).border(card_edge).borderW(1).bg(card_bg);
@@ -166,13 +166,13 @@ pub fn page(c: *ui.Context, a: *App, k: theme.Colors) void {
             const left = if (wide) ui.div(c).column().grow().w(0).gap(12) else ui.div(c).column().wFull().gap(12);
             defer left.end();
 
-            ui.text(c, "Harness Account", set.st(c, 13, .{ .weight = .semibold, .color = k.text }));
+            ui.text(c, "CodeGraff Account", set.st(c, 13, .{ .weight = .semibold, .color = k.text }));
 
             {
                 const card = ui.div(c).column().wFull().p(1).rounded(12).border(card_edge).borderW(1).bg(card_bg);
                 defer card.end();
 
-                featureRow(c, k, true, .@"user-rounded", "Your name and profile", "Synced display name, avatar, and Harness identity across workspaces.", row_text_w);
+                featureRow(c, k, true, .@"user-rounded", "Your name and profile", "Synced display name, avatar, and CodeGraff identity across workspaces.", row_text_w);
                 featureRow(c, k, false, .tag, "Your member card", "Numbered by when you joined, with 1-of-1 Founder editions.", row_text_w);
                 featureRow(c, k, false, .smartphone, "Your sessions, everywhere", "Pick up chats on macOS, iOS, and cloud sandboxes.", row_text_w);
             }
@@ -315,7 +315,7 @@ test "view_settings_profile renders signed-out preview and signed-in member card
     h.t.advance(0.8);
     try testing.expect(!h.t.ctx.animating);
 
-    try testing.expect(h.t.hasText("Harness Account"));
+    try testing.expect(h.t.hasText("CodeGraff Account"));
     try testing.expect(h.t.hasText("Sign in"));
     try testing.expect(h.t.hasText("Your name and profile"));
     try testing.expect(h.t.hasText("000\u{00b7}000"));

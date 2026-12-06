@@ -1,4 +1,4 @@
-//! Desktop update surfaces for Harness and the managed Codegraff engine
+//! Desktop update surfaces for CodeGraff and the managed graff engine
 //! (`crates/ui/src/shell/app_update.rs` and `crates/ui/src/shell.rs`
 //! `render_graff_notice`):
 //! - `#sidebar-graff-update-row` and `#sidebar-update-row` in the sidebar
@@ -176,13 +176,13 @@ pub fn olderEngineNotice(buf: []u8, app_ver: []const u8, engine_ver: ?[]const u8
     if (engine_ver) |ev| {
         return std.fmt.bufPrint(
             buf,
-            "Harness {s} is connected to an engine that is still running {s}, so some changes won't apply yet. To update it, run `harness daemon stop`, then quit and reopen Harness. Chats that are running will stop.",
+            "CodeGraff {s} is connected to an engine that is still running {s}, so some changes won't apply yet. To update it, run `harness daemon stop`, then quit and reopen CodeGraff. Chats that are running will stop.",
             .{ app_ver, ev },
         ) catch null;
     }
     return std.fmt.bufPrint(
         buf,
-        "Harness {s} is connected to an engine that is still running an older version, so some changes won't apply yet. To update it, run `harness daemon stop`, then quit and reopen Harness. Chats that are running will stop.",
+        "CodeGraff {s} is connected to an engine that is still running an older version, so some changes won't apply yet. To update it, run `harness daemon stop`, then quit and reopen CodeGraff. Chats that are running will stop.",
         .{app_ver},
     ) catch null;
 }
@@ -356,7 +356,7 @@ pub fn updateSummary(buf: []u8, a: *const App, now_ms: i64) UpdateSummary {
     if (a.updates.app_ready) {
         const ver = latest orelse @import("build_info").version;
         return .{
-            .line = std.fmt.bufPrint(buf, "Harness v{s} is installed. Restart when you're ready to use it.", .{ver}) catch "Update installed. Restart when ready.",
+            .line = std.fmt.bufPrint(buf, "CodeGraff v{s} is installed. Restart when you're ready to use it.", .{ver}) catch "Update installed. Restart when ready.",
             .action = .{ .restart = ver },
         };
     }
@@ -380,7 +380,7 @@ pub fn updateSummary(buf: []u8, a: *const App, now_ms: i64) UpdateSummary {
     }
     if (latest) |ver| {
         return .{
-            .line = std.fmt.bufPrint(buf, "Harness v{s} is available.", .{ver}) catch "An update is available.",
+            .line = std.fmt.bufPrint(buf, "CodeGraff v{s} is available.", .{ver}) catch "An update is available.",
             .action = .{ .update = ver },
         };
     }
@@ -605,10 +605,10 @@ pub const UpdateCommandOutcome = union(enum) {
 };
 
 /// Pure classifier for `harness update` process output (ADR 0008). Only a
-/// bundle swap (`"relaunch Harness to finish"`) marks an update ready; a no-op
+/// bundle swap (`"relaunch CodeGraff to finish"`) marks an update ready; a no-op
 /// (`"is up to date"`) must never mark `app_ready` or trigger a relaunch loop.
 pub fn classifyUpdateOutput(exited_zero: bool, stdout: []const u8, stderr: []const u8) UpdateCommandOutcome {
-    if (exited_zero and std.mem.indexOf(u8, stdout, "relaunch Harness to finish") != null) {
+    if (exited_zero and std.mem.indexOf(u8, stdout, "relaunch CodeGraff to finish") != null) {
         return .installed;
     }
     if (exited_zero and std.mem.indexOf(u8, stdout, "is up to date") != null) {
@@ -656,12 +656,12 @@ pub fn restartIntoUpdate(a: *App) void {
             @import("engine_start.zig").stopForUpdate(a);
             std.process.exit(0);
         } else |_| {
-            a.updates.setAppFailed("Couldn't restart Harness. Quit and reopen it manually.");
+            a.updates.setAppFailed("Couldn't restart CodeGraff. Quit and reopen it manually.");
             a.redraw();
         }
     } else {
         // No validated portable relaunch: never stop an engine or quit here.
-        a.updates.setAppFailed("Quit and reopen Harness manually to use the update.");
+        a.updates.setAppFailed("Quit and reopen CodeGraff manually to use the update.");
         a.redraw();
     }
 }
@@ -718,15 +718,15 @@ fn sidebarGraffRow(c: *ui.Context, a: *App, k: theme.Colors) void {
     defer row.end();
     {
         const label = switch (kind) {
-            .updating => c.print("Updating Codegraff to v{s}…", .{to}),
-            .updated => c.print("Codegraff v{s} · What's new", .{to}),
-            .available => c.print("Update Codegraff to v{s}", .{to}),
+            .updating => c.print("Updating graff to v{s}…", .{to}),
+            .updated => c.print("graff v{s} · What's new", .{to}),
+            .available => c.print("Update graff to v{s}", .{to}),
             .none => "",
         };
         const hint = switch (kind) {
-            .updating => "Codegraff is updating in the background; open chats keep their session.",
-            .updated => "Codegraff engine updated. Click to view release highlights.",
-            .available => "A newer Codegraff engine release is available.",
+            .updating => "graff is updating in the background; open chats keep their session.",
+            .updated => "graff engine updated. Click to view release highlights.",
+            .available => "A newer graff engine release is available.",
             .none => "",
         };
         ui.key(c, "sidebar-graff-update-open");
@@ -762,9 +762,9 @@ fn sidebarAppUpdateRow(c: *ui.Context, a: *App, k: theme.Colors, ver: []const u8
     defer row.end();
     {
         const hint = if (ready)
-            c.print("Harness v{s} is ready. Click to restart into it.", .{ver})
+            c.print("CodeGraff v{s} is ready. Click to restart into it.", .{ver})
         else
-            c.print("Harness v{s} is available. {s}", .{ ver, if (a.updates.app_install_checked and !a.updates.app_can_install) "Click to view the release; install manually." else "Click to update." });
+            c.print("CodeGraff v{s} is available. {s}", .{ ver, if (a.updates.app_install_checked and !a.updates.app_can_install) "Click to view the release; install manually." else "Click to update." });
         const label = if (ready)
             "Restart to update"
         else if (a.updates.app_downloading)
@@ -784,7 +784,7 @@ fn sidebarAppUpdateRow(c: *ui.Context, a: *App, k: theme.Colors, ver: []const u8
     {
         ui.key(c, "sidebar-update-dismiss");
         const close_btn = tip.on(ui.div(c).row().size(18, 18).center().rounded(4).hover(k.ink(0.08)), k, .{
-            .text = if (ready) "Not now: use the update when you reopen Harness" else "Dismiss for this version",
+            .text = if (ready) "Not now: use the update when you reopen CodeGraff" else "Dismiss for this version",
             .delay = tip.quick,
         });
         defer close_btn.end();
@@ -819,7 +819,7 @@ pub fn titlebarControl(c: *ui.Context, a: *App, k: theme.Colors) void {
     const label = if (ready)
         c.print("v{s} is ready — click to restart now.", .{ver})
     else
-        c.print("Harness v{s} is available. {s}", .{ ver, if (a.updates.app_install_checked and !a.updates.app_can_install) "Click to view the release; install manually." else "Click to update." });
+        c.print("CodeGraff v{s} is available. {s}", .{ ver, if (a.updates.app_install_checked and !a.updates.app_can_install) "Click to view the release; install manually." else "Click to update." });
     const b = tip.on(ui.div(c).row().size(24, 24).center().rounded(6).hover(k.hover).control(), k, .{ .text = label, .delay = tip.quick });
     defer b.end();
     icons.icon(c, .refresh, 15, k.accent, 0);
@@ -934,7 +934,7 @@ pub fn collectUnifiedRows(a: *const App, alloc: std.mem.Allocator) []const Unifi
                 .kind = .app,
                 .id = "app:harness",
                 .token = app_tok,
-                .title = "Harness",
+                .title = "CodeGraff",
                 .detail = detail,
                 .mark_id = "graff",
                 .busy = a.updates.app_downloading,
@@ -962,7 +962,7 @@ pub fn collectUnifiedRows(a: *const App, alloc: std.mem.Allocator) []const Unifi
                     .kind = .engine,
                     .id = "engine:graff",
                     .token = to,
-                    .title = "Codegraff",
+                    .title = "CodeGraff",
                     .detail = detail,
                     .mark_id = "graff",
                     .busy = busy,
@@ -1477,7 +1477,7 @@ fn graffNoticeCard(c: *ui.Context, a: *App, k: theme.Colors) void {
         {
             const col = ui.div(c).column().grow().w(0).gap(3);
             defer col.end();
-            const title = if (can_update) "Codegraff engine update available" else "Codegraff engine updated";
+            const title = if (can_update) "graff engine update available" else "graff engine updated";
             ui.text(c, title, .{ .size = 13, .line_height = 17, .weight = .semibold, .color = k.text });
             const ver_row = ui.div(c).row().gap(5).itemsCenter();
             defer ver_row.end();
@@ -1578,7 +1578,7 @@ test "native updater resolves only the running bundle never a global CLI" {
         try std.testing.expect(updateCliFor(gpa, exe, .macos) == null);
     }
     try std.testing.expect(updateCliFor(gpa, "/tmp/Harness.app/Contents/MacOS/harness-nano", .linux) == null);
-    try std.testing.expect(updateCliFor(gpa, "C:\\Harness\\harness-nano.exe", .windows) == null);
+    try std.testing.expect(updateCliFor(gpa, "C:\\CodeGraff\\harness-nano.exe", .windows) == null);
     try std.testing.expect(currentBundle("/tmp/Harness.app/Contents/MacOS/harness-nano", .windows) == null);
 }
 
@@ -1710,11 +1710,11 @@ test "restartPlace chooses sidebar row when open and titlebar when collapsed" {
 test "classifyUpdateOutput distinguishes an installed bundle from a no-op (ADR 0008)" {
     try std.testing.expectEqual(
         UpdateCommandOutcome.up_to_date,
-        classifyUpdateOutput(true, "Harness 0.2.178 is up to date (latest: 0.2.178).\n", ""),
+        classifyUpdateOutput(true, "CodeGraff 0.2.178 is up to date (latest: 0.2.178).\n", ""),
     );
     try std.testing.expectEqual(
         UpdateCommandOutcome.installed,
-        classifyUpdateOutput(true, "downloading harness-0.2.178-macos-arm64-app.tar.gz…\nupdated /Applications/Harness.app — relaunch Harness to finish.\n", ""),
+        classifyUpdateOutput(true, "downloading harness-0.2.178-macos-arm64-app.tar.gz…\nupdated /Applications/Harness.app — relaunch CodeGraff to finish.\n", ""),
     );
     switch (classifyUpdateOutput(false, "", "network timeout\n")) {
         .failed => |msg| try std.testing.expectEqualStrings("network timeout", msg),

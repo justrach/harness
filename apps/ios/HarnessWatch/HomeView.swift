@@ -80,7 +80,7 @@ struct HomeView: View {
             HarnessMarkShape()
                 .fill(WatchTheme.accent)
                 .frame(width: 18, height: 18)
-            Text("Harness")
+            Text("CodeGraff")
                 .font(WatchTheme.sans(15, .semibold, relativeTo: .headline))
                 .foregroundStyle(WatchTheme.text)
         }
@@ -170,8 +170,8 @@ struct HomeView: View {
     }
 
     private var notice: String? {
-        guard let context = store.context else { return "Open Harness on your iPhone to see your chats here." }
-        return context.signedIn ? nil : "Sign in to Harness on your iPhone."
+        guard let context = store.context else { return "Open CodeGraff on your iPhone to see your chats here." }
+        return context.signedIn ? nil : "Sign in to CodeGraff on your iPhone."
     }
 
     private func speak() {

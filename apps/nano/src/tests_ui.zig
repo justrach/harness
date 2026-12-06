@@ -190,7 +190,7 @@ test "By status, the default: Needs you above Today above Earlier, under the pro
     try testing.expect(filter.y < needs.y and filter.y < 38 + 26 + 10 + 40);
 }
 
-test "file tool badges preserve Harness identity colors and reuse their cached SVGs" {
+test "file tool badges preserve CodeGraff identity colors and reuse their cached SVGs" {
     for ([_]bool{ false, true }) |dark| {
         var h: Harness = undefined;
         try h.init();
@@ -777,7 +777,7 @@ test "Settings › Appearance: the dark theme's picker lists the dark themes, an
     @import("view_settings.zig").open(&h.a);
     h.a.settings.section = .appearance;
     h.t.settle(1);
-    try h.t.clickText("Codegraff Dark");
+    try h.t.clickText("CodeGraff Dark");
     h.t.settle(1);
     try testing.expectEqual(@as(?bool, true), h.a.view.theme_menu);
     try testing.expect(h.t.containsText("D\u{200A}A\u{200A}R\u{200A}K"));
@@ -998,7 +998,7 @@ test "a session's ⋯ menu pins it after the last pin, and unpins it" {
     try testing.expectEqualStrings("a", h.a.settings.pins.items[0]);
 }
 
-test "Copy › Harness conversation link copies the GPUI app's link; a press outside closes the menu" {
+test "Copy › CodeGraff conversation link copies the GPUI app's link; a press outside closes the menu" {
     var h: Harness = undefined;
     try h.init();
     defer h.deinit();
@@ -1008,13 +1008,13 @@ test "Copy › Harness conversation link copies the GPUI app's link; a press out
     try h.t.clickText("Copy");
     h.t.settle(1);
     try testing.expect(h.t.hasText("Back"));
-    try testing.expect(!h.t.hasText("Harness session ID"));
+    try testing.expect(!h.t.hasText("CodeGraff session ID"));
     h.snap("chat-menu-copy");
-    try h.t.clickText("Harness conversation link");
+    try h.t.clickText("CodeGraff conversation link");
     h.t.settle(1);
     var buf: [512]u8 = undefined;
     try testing.expectEqualStrings(@import("view_chat_menu.zig").conversationLink(&buf, "b", "dev").?, h.t.clipboard.items);
-    try testing.expectEqualStrings("Harness conversation link copied", h.a.noticeText().?);
+    try testing.expectEqualStrings("CodeGraff conversation link copied", h.a.noticeText().?);
     try openRowMenu(&h, "Beta");
     h.t.click(700, 400);
     h.t.settle(1);
@@ -1329,19 +1329,19 @@ test "Settings › GitHub CI: each answer shows its panel" {
     defer h.deinit();
     openGithubCi(&h);
     try githubRunners(&h, "null");
-    try testing.expect(h.t.hasText("Sign in with Codegraff from the account menu to run GitHub Actions on Codegraff."));
+    try testing.expect(h.t.hasText("Sign in with CodeGraff from the account menu to run GitHub Actions on CodeGraff."));
     try testing.expect(!h.t.hasText("Engine not connected"));
     try githubRunners(&h, "{}");
-    try testing.expect(h.t.hasText("GitHub CI isn't available on Codegraff yet. This page fills in once it is."));
+    try testing.expect(h.t.hasText("GitHub CI isn't available on CodeGraff yet. This page fills in once it is."));
     try testing.expect(h.t.hasText("Coming soon"));
     try githubRunners(&h, "{\"available\": true, \"enabled\": false}");
-    try testing.expect(h.t.hasText("GitHub CI is coming soon to your Codegraff account."));
+    try testing.expect(h.t.hasText("GitHub CI is coming soon to your CodeGraff account."));
     try githubRunners(&h, "{\"available\": true, \"enabled\": true}");
-    try testing.expect(h.t.hasText("Codegraff didn't send an install link. Try Refresh."));
+    try testing.expect(h.t.hasText("CodeGraff didn't send an install link. Try Refresh."));
     try githubRunners(&h, "{\"available\": true, \"enabled\": true, \"installUrl\": \"https://github.com/apps/codegraff/installations/new\"}");
-    try testing.expect(h.t.hasText("Run GitHub Actions on Codegraff"));
+    try testing.expect(h.t.hasText("Run GitHub Actions on CodeGraff"));
     try testing.expect(h.t.hasText("Connect GitHub"));
-    try testing.expect(h.t.hasText("In a workflow, run a job on Codegraff:"));
+    try testing.expect(h.t.hasText("In a workflow, run a job on CodeGraff:"));
     try testing.expect(h.t.hasText("    runs-on: codegraff"));
     try testing.expect(!h.t.hasText("Recent jobs"));
     h.snap("github-ci-not-connected");
@@ -1389,7 +1389,7 @@ test "Settings › GitHub CI: a bad budget is refused in place, and nothing is s
     defer h.deinit();
     openGithubCi(&h);
     try githubRunners(&h, "{\"available\": true, \"enabled\": true, \"installations\": [{\"installationId\": \"1\", \"account\": \"studio\"}]}");
-    try testing.expect(h.t.hasText("No repositories yet. Choose them in the Codegraff app's settings on GitHub."));
+    try testing.expect(h.t.hasText("No repositories yet. Choose them in the CodeGraff GitHub app's settings."));
     try testing.expect(h.t.hasText("$0 used this month · no monthly budget"));
     const page = &h.a.view.github_ci;
     page.inputs.items[0].buf.set("twelve");
@@ -1497,8 +1497,8 @@ test "Settings › Agents: each row's blurb, hints and actions, as the GPUI app'
     try agentList(&h, agent_catalog);
     for ([_][]const u8{
         "OpenAI's coding agent, driven through the Codex CLI.",
-        "codegraff's graff agent over ACP (graff CLI).",
-        "Install beta updates the managed Codegraff CLI for new Graff sessions.",
+        "the graff agent over ACP (graff CLI).",
+        "Install beta updates the managed graff CLI for new graff sessions.",
         "Update",
         "Install beta",
         "The pi coding agent (pi CLI).",
@@ -1657,7 +1657,7 @@ const accounts_snapshot =
     \\   "usageWindows": [{"label": "5h", "usedFraction": 0.42, "resetsAt": null}, {"label": "Weekly", "usedFraction": 0.86, "resetsAt": null}]},
     \\  {"id": "c2", "harness": "claude-code", "email": "bea@example.com", "planLabel": "Pro", "active": false, "switchable": true},
     \\  {"id": "c3", "harness": "claude-code", "email": null, "displayName": "Kit", "planLabel": null, "active": false, "switchable": false}],
-    \\ "warnings": [{"harness": "codex", "message": "Keychain didn't let Harness read the Codex login."}]}
+    \\ "warnings": [{"harness": "codex", "message": "Keychain didn't let CodeGraff read the Codex login."}]}
 ;
 
 test "Settings › Accounts: accounts with plans, Active, meters; empty providers; CodeGraff usage; graff's sign-ins" {
@@ -1710,7 +1710,7 @@ test "Settings › Accounts: accounts with plans, Active, meters; empty provider
         "Switch",
         "Kit",
         "Credentials unavailable",
-        "Keychain didn't let Harness read the Codex login.",
+        "Keychain didn't let CodeGraff read the Codex login.",
         "No Codex login detected on this device — sign in with \u{201C}codex\u{201D} or add an account.",
         "Cursor isn't connected on this device — connect it to run Cursor sessions.",
         "Add account",
@@ -1762,7 +1762,7 @@ test "Settings › Accounts: the add-account dialog's paste-code and browser bod
     p.login.flow = .{ .stage = .browser, .harness = .graff, .provider = try testing.allocator.dupe(u8, "xai"), .start = .{ .login_id = "l2", .url = "https://example.com/device", .mode = .browser, .code = "WXYZ-1234" } };
     h.t.settle(1);
     try testing.expect(h.t.hasText("Sign in to xAI"));
-    try testing.expect(h.t.hasText("Finish signing in to xAI in your browser. graff saves the login itself, so nothing is copied into Harness."));
+    try testing.expect(h.t.hasText("Finish signing in to xAI in your browser. graff saves the login itself, so nothing is copied into CodeGraff."));
     try testing.expect(h.t.hasText("Confirm this code on the page"));
     try testing.expect(h.t.hasText("WXYZ-1234"));
     try testing.expect(h.t.hasText("Waiting for the browser…"));
@@ -1799,15 +1799,15 @@ test "Settings › Accounts: cloud sandboxes with each one's buttons, Delete ask
         "Running · 2 vCPU · 4 GB · $0.10/h",
         "Keep running",
         "Half set up",
-        "Running · Harness not set up",
-        "Set up Harness",
+        "Running · CodeGraff not set up",
+        "Set up CodeGraff",
         "Napping box",
         "Paused — memory and files kept",
         "Start",
         "Temporary sandbox",
         "Paused",
         "Copy ID",
-        "Harness cloud",
+        "CodeGraff cloud",
         "Standard",
         "2 vCPU · 4 GB · 40 GB · $0.10/h",
         "Large",
@@ -2245,7 +2245,7 @@ test "Settings Devices and the sidebar footer surface desktop app updates and ho
     @import("view_settings.zig").open(&h.a);
     h.t.settle(1);
     h.snap("settings-devices-update-card");
-    try testing.expect(h.t.hasText("Harness v99.0.0 is available."));
+    try testing.expect(h.t.hasText("CodeGraff v99.0.0 is available."));
     try testing.expect(h.t.hasText("Update to v99.0.0"));
     try testing.expect(h.t.hasText("Automatic update checks"));
     try testing.expect(!h.t.hasText("Restart automatically to install updates"));

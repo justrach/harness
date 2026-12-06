@@ -8,7 +8,7 @@ python3 scripts/run-nano-demo.py
 
 That command builds the real engine and Nano, creates a **fresh synthetic session**,
 then opens a separate **Harness Nano Demo.app**. It never opens or stops the installed
-Harness app. Requirements: Python 3.9+, Node 22+ with built-in `WebSocket`, Apple's
+CodeGraff app. Requirements: Python 3.9+, Node 22+ with built-in `WebSocket`, Apple's
 command-line tools, and the Rust/Zig toolchains used by this checkout. No Python or
 npm packages, account, provider key, GitHub login, or project configuration are needed.
 Compilation is offline too, so the checkout's ordinary Rust/Zig dependencies must

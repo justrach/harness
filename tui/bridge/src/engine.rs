@@ -1,6 +1,6 @@
-//! Engine mode: when a Harness engine is running (the desktop app, or
+//! Engine mode: when a CodeGraff engine is running (the desktop app, or
 //! `harness headless`), the TUI is one more client of it, like the desktop
-//! and phone apps. Threads are Harness chats, turns go through the chat's
+//! and phone apps. Threads are CodeGraff chats, turns go through the chat's
 //! command queue, and transcripts come from the chat docs, so a chat started
 //! in the TUI shows up in the desktop sidebar and on the phone, and the
 //! other way round.
@@ -42,15 +42,15 @@ pub async fn connect() -> Option<Arc<Engine>> {
     let client = Harness::new(format!("ws://127.0.0.1:{port}"), Origin::default());
     match tokio::time::timeout(CONNECT_TIMEOUT, client.local_device_id()).await {
         Ok(Ok(device_id)) => {
-            tracing::info!(port, %device_id, "engine mode: sharing chats with Harness");
+            tracing::info!(port, %device_id, "engine mode: sharing chats with CodeGraff");
             Some(Arc::new(Engine { client, device_id }))
         }
         Ok(Err(error)) => {
-            tracing::info!(port, %error, "no Harness engine; standalone mode");
+            tracing::info!(port, %error, "no CodeGraff engine; standalone mode");
             None
         }
         Err(_) => {
-            tracing::info!(port, "Harness engine did not answer; standalone mode");
+            tracing::info!(port, "CodeGraff engine did not answer; standalone mode");
             None
         }
     }

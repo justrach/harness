@@ -1,4 +1,4 @@
-//! What's left behind when harness-nano dies or hangs, in Harness's logs
+//! What's left behind when harness-nano dies or hangs, in CodeGraff's logs
 //! folder (`~/.harness/logs`), as the GPUI app leaves its own
 //! (crates/ui/src/stall_watch.rs):
 //!
@@ -68,7 +68,7 @@ var log_file: ?std.Io.File = null;
 var global_io: std.Io = undefined;
 
 /// Opens the log, takes stderr into it when nothing reads stderr, and
-/// starts the watchdog. `data_dir` is Harness's (`~/.harness`).
+/// starts the watchdog. `data_dir` is CodeGraff's (`~/.harness`).
 pub fn start(io: std.Io, data_dir: []const u8) void {
     global_io = io;
     logs = std.fmt.bufPrint(&logs_buf, "{s}/logs", .{data_dir}) catch return;

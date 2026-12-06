@@ -4,7 +4,7 @@ const Section = @import("settings.zig").Section;
 
 pub fn description(section: Section) []const u8 {
     return switch (section) {
-        .account => "Harness profile, member card and sync",
+        .account => "CodeGraff profile, member card and sync",
         .appearance => "Themes, text size, sidebar and motion",
         .notifications => "Sounds, alerts and anonymous performance sharing",
         .shortcuts => "Keyboard shortcuts, sending and completion",

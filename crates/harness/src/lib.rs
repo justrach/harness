@@ -62,7 +62,7 @@ pub struct SteerMessage {
     pub attachments: Vec<String>,
 }
 
-/// An MCP server the host adds to a run, over HTTP (Harness's browse relay).
+/// An MCP server the host adds to a run, over HTTP (CodeGraff's browse relay).
 /// Agents that advertise `mcpCapabilities.http` get it at session start.
 #[derive(Clone, PartialEq)]
 pub struct McpServer {
@@ -104,7 +104,7 @@ pub struct RunControls {
     /// Extra MCP servers for this run (empty for most).
     pub mcp_servers: Vec<McpServer>,
     /// The chat this run belongs to. Drivers that can hand the agent MCP
-    /// servers give it Harness's own (`harness mcp`: agent rooms, chat tools)
+    /// servers give it CodeGraff's own (`harness mcp`: agent rooms, chat tools)
     /// speaking for this chat. None for title runs and tests.
     pub origin: Option<RunOrigin>,
 }
@@ -368,7 +368,7 @@ fn composed_path<'a>(
     if let Some(shell_path) = shell_env::login_shell_path() {
         paths.extend(std::env::split_paths(shell_path));
     }
-    // Harness's own tools (codedb, in ~/.harness/tools/bin) come last: one
+    // CodeGraff's own tools (codedb, in ~/.harness/tools/bin) come last: one
     // the user installed wins.
     if let Some(managed) = codedb_bundle::managed_path()
         && let Some(dir) = managed.parent()

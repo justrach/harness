@@ -4,7 +4,7 @@
 //! `<project>/.graff/traces/<run-id>.jsonl`: model requests, token usage, tool
 //! calls, turn outcomes, sub-agents and retries. This crate reads those files
 //! (it never writes them, and sends nothing unless asked to export
-//! OpenTelemetry) and turns them into summaries for a person or a Harness
+//! OpenTelemetry) and turns them into summaries for a person or a CodeGraff
 //! surface:
 //!
 //! - [`discover`] finds runs under project folders; [`find_by_pid`] and

@@ -1,5 +1,5 @@
 // "Bring in your agent" (BringYourAgent.kt on Android): what Home shows while nothing has been started, until one of
-// Graff, Claude Code or OpenAI Codex is ready on a computer that is online. Harness runs the agent on the computer and
+// Graff, Claude Code or OpenAI Codex is ready on a computer that is online. CodeGraff runs the agent on the computer and
 // this app is the remote, so it says what each computer has, what is missing, and, with no computer at all, how to get
 // the download link onto one. The rules are in AgentReadiness; the copy is pinned in apps/parity/ux-contract.json.
 
@@ -44,26 +44,26 @@ struct BringYourAgentView: View {
             Text("Bring in your agent")
                 .font(Theme.sans(22, weight: .semibold))
                 .foregroundStyle(Theme.text)
-            Text("Harness runs your agent on your computer, and this app is the remote. Add one of these there, then start a session from here.")
+            Text("CodeGraff runs your agent on your computer, and this app is the remote. Add one of these there, then start a session from here.")
                 .font(Theme.sans(14))
                 .foregroundStyle(Theme.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
 
-    /// No computer online: the link that gets Harness onto one, ready to AirDrop, message or mail to yourself.
+    /// No computer online: the link that gets CodeGraff onto one, ready to AirDrop, message or mail to yourself.
     private var getHarness: some View {
         SheetCard {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Get Harness on your computer")
+                Text("Get CodeGraff on your computer")
                     .font(Theme.sans(16, weight: .semibold))
                     .foregroundStyle(Theme.text)
-                Text("Open the link on your computer, install Harness, and sign in with the same CodeGraff account. Your computer shows up here once it's online.")
+                Text("Open the link on your computer, install CodeGraff, and sign in with the same CodeGraff account. Your computer shows up here once it's online.")
                     .font(Theme.sans(13))
                     .foregroundStyle(Theme.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 10) {
-                    ShareLink(item: downloadURL, message: Text("Get Harness for your computer")) {
+                    ShareLink(item: downloadURL, message: Text("Get CodeGraff for your computer")) {
                         Label("Send the link to your computer", systemImage: "square.and.arrow.up")
                             .font(Theme.sans(14, weight: .semibold))
                             .foregroundStyle(Theme.bg)

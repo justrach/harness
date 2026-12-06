@@ -6,7 +6,7 @@ enum PerfFileKind: String, CaseIterable {
     case snapshots = "Snapshots"
     case registry = "Registry"
     case models = "Model cache"
-    case harnesses = "Harness cache"
+    case harnesses = "CodeGraff cache"
     case attachments = "Attachments"
 }
 

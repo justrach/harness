@@ -138,14 +138,14 @@ fn meta(c: *ui.Context, a: *App, k: theme.Colors, d: agents.Descriptor, enabled:
     var frags: std.ArrayList(Frag) = .empty;
     frags.append(al, .{ .text = .{ .s = agents.blurb(d.id), .color = quiet } }) catch return;
     if (d.id == .graff) frags.append(al, .compact) catch {};
-    if (d.id == .graff and d.can_install) frags.append(al, .{ .text = .{ .s = "Install beta updates the managed Codegraff CLI for new Graff sessions.", .color = k.muted } }) catch {};
+    if (d.id == .graff and d.can_install) frags.append(al, .{ .text = .{ .s = "Install beta updates the managed graff CLI for new graff sessions.", .color = k.muted } }) catch {};
     if (signing) {
         const s = p.sign_in.?;
         frags.append(al, .{ .working = s.message orelse s.phase.pendingLabel() }) catch {};
     }
     if (failure) |f| frags.append(al, .{ .text = .{ .s = c.print("{s} — {s}", .{ f.phase.failureLabel(), f.message }), .color = k.danger_muted.alpha(0.9) } }) catch {};
     if (p.installing == d.id) {
-        const what = if (p.installing_beta and d.id == .graff) "Installing Codegraff engine beta…" else agents.installLabel(al, d.name) catch "";
+        const what = if (p.installing_beta and d.id == .graff) "Installing graff engine beta…" else agents.installLabel(al, d.name) catch "";
         frags.append(al, .{ .working = what }) catch {};
     }
     if (d.id == .antigravity and d.installed and !signing and failure == null)

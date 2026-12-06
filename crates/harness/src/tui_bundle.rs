@@ -1,6 +1,6 @@
-//! The terminal client (`graff tui`) that matches this Harness build.
+//! The terminal client (`graff tui`) that matches this CodeGraff build.
 //!
-//! Each Harness release attaches `harness-tui-<version>-<os>-<arch>.tar.gz`
+//! Each CodeGraff release attaches `harness-tui-<version>-<os>-<arch>.tar.gz`
 //! with a `.sha256` beside it (`tui/package.sh`). graff never downloads it,
 //! so the app installs the one for its own version into
 //! `~/.harness/tui/<version>`, where `~/.local/bin/graff-tui` points, and

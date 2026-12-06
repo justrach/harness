@@ -61,7 +61,7 @@ impl InstanceLock {
                         let holder = std::fs::read_to_string(&path).unwrap_or_default();
                         let holder = holder.trim();
                         return Err(EngineError::Other(format!(
-                            "another Harness engine is already running on {} (pid {}); \
+                            "another CodeGraff engine is already running on {} (pid {}); \
                              stop it or use a different data dir (HARNESS_DATA_DIR)",
                             data_dir.display(),
                             if holder.is_empty() { "unknown" } else { holder },
@@ -166,7 +166,7 @@ impl InstanceLock {
 #[cfg(windows)]
 fn already_running_error(data_dir: &Path, holder: &str) -> EngineError {
     EngineError::Other(format!(
-        "another Harness engine is already running on {} (pid {}); \
+        "another CodeGraff engine is already running on {} (pid {}); \
          stop it or use a different data dir (HARNESS_DATA_DIR)",
         data_dir.display(),
         if holder.is_empty() { "unknown" } else { holder },

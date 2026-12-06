@@ -1,4 +1,4 @@
-// The Watch complication and Smart Stack widget (#322): the Harness mark,
+// The Watch complication and Smart Stack widget (#322): the CodeGraff mark,
 // one tap from recording a message for a chat.
 
 import SwiftUI
@@ -21,7 +21,7 @@ struct DictateProvider: TimelineProvider {
     }
 }
 
-/// Codegraff Dark's amber, for faces that show full colour.
+/// CodeGraff Dark's amber, for faces that show full colour.
 private let amber = Color(red: 0xE8 / 255, green: 0xA3 / 255, blue: 0x3D / 255)
 
 struct DictateView: View {
@@ -42,7 +42,7 @@ struct DictateView: View {
                     .widgetAccentable()
                     .frame(width: 30, height: 30)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("Harness").font(.headline)
+                    Text("CodeGraff").font(.headline)
                     Label("Speak to a chat", systemImage: "mic.fill")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -50,7 +50,7 @@ struct DictateView: View {
                 Spacer(minLength: 0)
             }
         case .accessoryInline:
-            Label("Speak to Harness", systemImage: "mic.fill")
+            Label("Speak to CodeGraff", systemImage: "mic.fill")
         case .accessoryCorner:
             HarnessMarkShape()
                 .fill(amber)
@@ -75,8 +75,8 @@ struct HarnessWatchWidgets: Widget {
         StaticConfiguration(kind: "harness.dictate", provider: DictateProvider()) { _ in
             DictateView()
         }
-        .configurationDisplayName("Speak to Harness")
-        .description("Opens Harness ready to record a message for a chat.")
+        .configurationDisplayName("Speak to CodeGraff")
+        .description("Opens CodeGraff ready to record a message for a chat.")
         .supportedFamilies([.accessoryCircular, .accessoryRectangular, .accessoryInline, .accessoryCorner])
     }
 }

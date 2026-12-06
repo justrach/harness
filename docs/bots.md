@@ -3,7 +3,7 @@
 A Bot is a standing role you message from any project: one job, its own
 memory, routines it starts by itself, and one standing chat. Bots are graff's
 (codegraff ADR 0333 and 0334). graff keeps them in its home
-(`~/.graff/bots`) and owns the wording of every prompt; Harness runs
+(`~/.graff/bots`) and owns the wording of every prompt; CodeGraff runs
 `graff bot --user …` and keeps nothing itself.
 
 ## Experimental, and off until you turn them on
@@ -58,7 +58,7 @@ Approvals follow the chat. A bot created with `graff bot create --yolo` skips
 approvals in headless `graff bot` runs only; the engine never passes that to
 a chat.
 
-## Routines run only while Harness is open
+## Routines run only while CodeGraff is open
 
 The engine checks routines once a minute for as long as it runs. Nothing
 checks them when it is not running or the machine is asleep.
@@ -82,7 +82,7 @@ main one on that bot's page.
 You ask it for something in any project. It starts that piece of work as an
 ordinary chat in the project it belongs to, tells you in one line what it
 started, and ends its turn. It asks you only when it cannot tell which
-project you mean. It starts work with the Harness tools every graff chat
+project you mean. It starts work with the CodeGraff tools every graff chat
 has (`list_projects`, `create_chat`, `read_chat`, `send_message`).
 
 **It hears back.** When a chat the main bot's thread started finishes a
@@ -128,7 +128,7 @@ asks before running tools asks there, and the catch-up shows it.
 - Bots are on the device whose graff home holds them. A project on another
   device is not offered to a new bot, and there is no queue for a device that
   is offline.
-- The main bot starts work in projects Harness already knows. For a folder
+- The main bot starts work in projects CodeGraff already knows. For a folder
   that is not a project it has to be told the path.
 - Work the main bot started is found under the main bot, not in the
   project's session list.

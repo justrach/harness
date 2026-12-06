@@ -1,5 +1,5 @@
 //! Themed in-app New project form and device/location/folder navigator.
-//! The production reference is Harness v0.2.173 spaces/project_setup.rs.
+//! The production reference is CodeGraff v0.2.173 spaces/project_setup.rs.
 const std = @import("std");
 const ui = @import("nanoui").ui;
 const theme = @import("theme.zig");

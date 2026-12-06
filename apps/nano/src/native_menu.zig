@@ -151,7 +151,7 @@ test "native Cmd+W closes a split pane, then a tab, without closing the app wind
     try std.testing.expect(a.tabs.layout() != null);
     const tabs = a.tabs.items.items.len;
     const items = windowItems(&a);
-    const menu = try nanoui.Menu.create(std.testing.allocator, "Harness", &.{.{ .role = .window_menu, .submenu = &items }});
+    const menu = try nanoui.Menu.create(std.testing.allocator, "CodeGraff", &.{.{ .role = .window_menu, .submenu = &items }});
     defer menu.destroy();
     try std.testing.expect(pressClose(menu));
     // First Cmd+W closes the split pane, leaving the current tab unsplit and

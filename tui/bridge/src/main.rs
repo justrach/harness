@@ -1,7 +1,7 @@
-//! `harness-tui-bridge`: Codex app-server protocol in front, Harness adapters behind.
+//! `harness-tui-bridge`: Codex app-server protocol in front, CodeGraff adapters behind.
 //!
 //! The Codex TUI speaks JSON-RPC over a websocket (`--bridge ws://…` on
-//! `harness-tui`). This process answers it from Harness's `Harness` trait, so
+//! `harness-tui`). This process answers it from CodeGraff's `CodeGraff` trait, so
 //! every agent the GUI can drive (graff, Claude Code, Codex, …) is reachable
 //! from the terminal.
 

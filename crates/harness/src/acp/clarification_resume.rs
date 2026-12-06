@@ -9,7 +9,7 @@ use std::sync::{
     atomic::{AtomicBool, Ordering},
 };
 
-pub(super) const PROMPT: &str = "[Harness recovery] Continue the current task using the answer already supplied in this conversation. Do not repeat the clarification. Check existing progress before doing anything again.";
+pub(super) const PROMPT: &str = "[CodeGraff recovery] Continue the current task using the answer already supplied in this conversation. Do not repeat the clarification. Check existing progress before doing anything again.";
 pub(super) const NOTICE: &str =
     "\n[The agent stopped unexpectedly after your answer; continuing once.]\n";
 

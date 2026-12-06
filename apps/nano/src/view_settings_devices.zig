@@ -73,7 +73,7 @@ fn onRenamed(a: *App, _: u64, r: rpc.Reply) void {
 }
 
 /// An offline device off the list (a finished cloud sandbox, a computer
-/// that's gone); it comes back if that device starts Harness again.
+/// that's gone); it comes back if that device starts CodeGraff again.
 fn forget(a: *App, id: []const u8) void {
     a.call("Mutate", .{ .op = "forgetDevice", .deviceId = id }, .of(App, a, onForgotten));
     a.view.devices.confirm_remove.clearRetainingCapacity();
@@ -168,7 +168,7 @@ pub fn page(c: *ui.Context, a: *App, k: theme.Colors) void {
                 .check, .downloading => 148,
                 .update, .restart, .retry => 156,
             };
-            set.words(c, k, c.print("Harness v{s}", .{@import("build_info").version}), c.print("{s}", .{summary.line}), reserve);
+            set.words(c, k, c.print("CodeGraff v{s}", .{@import("build_info").version}), c.print("{s}", .{summary.line}), reserve);
             switch (summary.action) {
                 .none => {},
                 .check => if (updateButton(c, k, "check-for-updates", "Check for updates", false, false)) upd.checkForUpdates(a),
@@ -187,7 +187,7 @@ pub fn page(c: *ui.Context, a: *App, k: theme.Colors) void {
                 c,
                 k,
                 "Automatic update checks",
-                "Harness checks for new releases every hour, including across sleep. Checks never restart the app or interrupt agents.",
+                "CodeGraff checks for new releases every hour, including across sleep. Checks never restart the app or interrupt agents.",
                 0,
             );
         }
@@ -215,7 +215,7 @@ pub fn page(c: *ui.Context, a: *App, k: theme.Colors) void {
         const r = set.row(c, k, true, false);
         defer r.end();
         set.tile(c, k, .refresh);
-        set.words(c, k, c.print("Harness v{s}", .{@import("build_info").version}), c.print("{s}", .{summary.line}), 0);
+        set.words(c, k, c.print("CodeGraff v{s}", .{@import("build_info").version}), c.print("{s}", .{summary.line}), 0);
     }
     const p = &a.view.devices;
     if (p.failure.items.len > 0) {

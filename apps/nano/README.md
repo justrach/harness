@@ -1,9 +1,9 @@
 # harness-nano
 
-Harness's desktop app on [nanoui](https://github.com/justrach/nanoui), in Zig.
+CodeGraff's desktop app on [nanoui](https://github.com/justrach/nanoui), in Zig.
 
 It's a new window over the same engine the GPUI app runs. The engine (the
-Harness daemon, or `harness headless`) keeps the workspaces, sessions and
+CodeGraff daemon, or `harness headless`) keeps the workspaces, sessions and
 agents; harness-nano talks to it over the engine's local WebSocket RPC
 (`crates/rpc`). Both apps can be open on one engine at once.
 
@@ -72,12 +72,12 @@ The bundler forwards Zig build arguments. When testing a local nanoui fork,
 use the same override for the release app: `sh scripts/bundle.sh --fork=/path/to/nanoui`.
 Otherwise it builds the dependency pinned in `build.zig.zon`.
 
-harness-nano needs an engine. With Harness open, its engine is already
+harness-nano needs an engine. With CodeGraff open, its engine is already
 running, so harness-nano shows your chats. When nothing answers, harness-nano
 starts `harness headless` itself (from `/Applications/Harness.app`,
 `~/Applications/Harness.app`, or `harness` on `PATH`; `HARNESS_NANO_ENGINE_BIN`
 names another), with its own environment, and writes the engine's output to
-`harness-nano-engine.log` in Harness's logs folder. When harness-nano quits it
+`harness-nano-engine.log` in CodeGraff's logs folder. When harness-nano quits it
 stops that engine, and only that one: an engine Harness.app, a daemon or a
 terminal started is never stopped from here. If Harness.app attached to the
 engine harness-nano started, it loses it when harness-nano quits. Set
@@ -139,9 +139,9 @@ bar's buttons, the tab list, the project filter, session rows (status mark,
 agent mark, project monogram, fading title, relative time), the header's
 "project @ device", the transcript column (736 points), folded tool groups
 ("Ran 2 commands"), and the composer pill with its model chip. The icons are
-Harness's own SVGs (`crates/ui/assets/icons`); the interface icons are Solar
+CodeGraff's own SVGs (`crates/ui/assets/icons`); the interface icons are Solar
 Linear by 480 Design (CC BY 4.0). File badges, explorer rows, tabs and diffs
-reuse Harness's Symbols artwork and `crates/ui/src/file-icons.json` manifest,
+reuse CodeGraff's Symbols artwork and `crates/ui/src/file-icons.json` manifest,
 including exact filenames, compound extensions and named folders. The app
 keeps their authored colors and the GPUI dark palette; the manifest is
 compiled at build time rather than parsed into memory on launch.
@@ -156,9 +156,9 @@ compiled at build time rather than parsed into memory on launch.
 | `src/workspace.zig` | Spaces, chats, sessions, agents and models, each list replaced whole. |
 | `src/transcript.zig` | A chat's transcript: resets and deltas, checked as `apply_transcript_frame` checks them. |
 | `src/app.zig` | The state, and the calls the GPUI app makes to open a chat, create one and send. |
-| `src/view*.zig`, `src/theme.zig` | The window: title bar, sidebar, transcript, composer, new-chat canvas, menus and pickers, in Harness's Codegraff Light and Dark roles. |
+| `src/view*.zig`, `src/theme.zig` | The window: title bar, sidebar, transcript, composer, new-chat canvas, menus and pickers, in CodeGraff's CodeGraff Light and Dark roles. |
 | `src/tabs.zig`, `src/rules.zig`, `src/tools.zig` | Tabs; relative times, project monograms and reasoning labels; how tool calls fold and what their groups say. |
-| `src/icons.zig`, `src/icons/` | Harness's icons and agent marks, tinted as drawn. |
+| `src/icons.zig`, `src/icons/` | CodeGraff's icons and agent marks, tinted as drawn. |
 | `src/markdown.zig`, `markdown_html.zig`, `highlight.zig` | nanoterm's Markdown parser and code highlighting, unchanged. |
 | `src/release.zig` | The newest release, over HTTP/2. |
 

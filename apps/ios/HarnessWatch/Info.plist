@@ -39,7 +39,7 @@
 		<string>GeistMono.ttf</string>
 	</array>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Harness records what you say, so your iPhone can send it to a chat as text.</string>
+	<string>CodeGraff records what you say, so your iPhone can send it to a chat as text.</string>
 	<key>WKApplication</key>
 	<true/>
 	<key>WKCompanionAppBundleIdentifier</key>

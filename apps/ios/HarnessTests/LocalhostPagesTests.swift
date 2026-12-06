@@ -125,7 +125,7 @@ final class LocalhostPagesTests: XCTestCase {
 
     func testFailuresSayWhatToDo() {
         XCTAssertEqual(LocalhostPages.failure(RelayError.rpc("unknown method: WatchLocalhostPage"), deviceName: "Studio"),
-                       "Update Harness on Studio to open its pages on your phone.")
+                       "Update CodeGraff on Studio to open its pages on your phone.")
         let noBrowser = "Viewing localhost on your phone needs Google Chrome, Microsoft Edge, Brave or Chromium on Studio."
         XCTAssertEqual(LocalhostPages.failure(RelayError.rpc(noBrowser), deviceName: "Studio"), noBrowser)
         XCTAssertEqual(LocalhostPages.failure(RelayError.hostOffline, deviceName: "Studio"),

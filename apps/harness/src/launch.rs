@@ -58,7 +58,7 @@ pub fn folder_open_link(path: &str) -> String {
 pub fn parse_folder_open_link(url: &str) -> Result<String, &'static str> {
     let query = url
         .strip_prefix("harness://open/folder?")
-        .ok_or("not a Harness folder link")?;
+        .ok_or("not a CodeGraff folder link")?;
     let path = query
         .split('&')
         .find_map(|part| part.strip_prefix("path="))
@@ -320,7 +320,7 @@ fn is_installed_app(bundle: &Path, home: &Path) -> bool {
         .is_some_and(|dir| dir == Path::new("/Applications") || dir == home.join("Applications"))
 }
 
-/// A link is ours when it points into a Harness `.app`, `~/.harness/bin` or
+/// A link is ours when it points into a CodeGraff `.app`, `~/.harness/bin` or
 /// `~/.harness/tui`.
 /// `replace_live` false keeps one of ours whose target still exists.
 fn link_if_ours(link: &Path, target: &Path, replace_live: bool) -> std::io::Result<()> {
@@ -330,7 +330,7 @@ fn link_if_ours(link: &Path, target: &Path, replace_live: bool) -> std::io::Resu
             let live = link.exists();
             let current = current.to_string_lossy();
             let ours = (current.contains(".app/Contents/")
-                && (current.contains("Harness") || current.contains("harness")))
+                && (current.contains("Harness") || current.contains("harness") || current.contains("CodeGraff")))
                 || current.contains("/.harness/bin/")
                 || current.contains("/.harness/tui/");
             if !ours || (live && !replace_live) {

@@ -2,7 +2,7 @@
 
 ## Workspace commands
 
-Every harness gets Harness actions in the `/` picker. Selecting one runs the action
+Every harness gets CodeGraff actions in the `/` picker. Selecting one runs the action
 immediately; it does not create a model turn. Actions that require a conversation
 are shown only in an existing chat.
 
@@ -11,7 +11,7 @@ are shown only in an existing chat.
 | `/model` | Choose agent, model, and reasoning |
 | `/new` | Start a new conversation |
 | `/resume` | Search and open conversations |
-| `/settings` | Open Harness settings |
+| `/settings` | Open CodeGraff settings |
 | `/diff` | Open a changes tab |
 | `/files` | Open project files |
 | `/terminal` | Open a terminal tab |
@@ -19,7 +19,7 @@ are shown only in an existing chat.
 | `/stop` | Interrupt the current run |
 
 Provider commands remain available alongside these actions. When a provider owns
-the same name, its command keeps the name and the Harness action gets a `harness:`
+the same name, its command keeps the name and the CodeGraff action gets a `harness:`
 prefix, for example `/harness:model`. A provider command and a workspace action are
 distinct entries, even when they have the same purpose. `/` completion works at
 any word boundary in the draft, including later lines, just like `@` and `$`.
@@ -31,7 +31,7 @@ commands and skills insert references into the draft and are delivered on Send;
 provider command execution still follows its protocol's leading-command rules.
 Typing an unselected inline `/word` does not execute a local action.
 
-| Harness | Additional provider commands |
+| CodeGraff | Additional provider commands |
 | --- | --- |
 | Codex | Native `/compact` and `/review`; eleven total entries in an existing chat before skills |
 | Claude Code | Project-scoped commands from its initialize catalog |
@@ -42,7 +42,7 @@ Typing an unselected inline `/word` does not execute a local action.
 
 This does not imply that every command in a provider's terminal UI can execute
 through its SDK. Provider-only operations without a corresponding protocol or
-Harness action are not advertised as executable commands.
+CodeGraff action are not advertised as executable commands.
 
 ## Skill preferences
 

@@ -3,7 +3,7 @@
 //! with the graff home this engine signs graff in under and in the project
 //! folder whose `.mcp.json` counts.
 //!
-//! Harness starts a new graff for every run, so nothing here holds an MCP
+//! CodeGraff starts a new graff for every run, so nothing here holds an MCP
 //! connection. A reconnect is a fresh handshake that refreshes the server's
 //! cached tools, which is what the next turn starts from.
 

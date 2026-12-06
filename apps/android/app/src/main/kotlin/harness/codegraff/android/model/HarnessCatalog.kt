@@ -1,6 +1,6 @@
 package harness.codegraff.android.model
 
-// Harness and model catalogs: ports of crates/harness's curated static catalogs
+// CodeGraff and model catalogs: ports of crates/harness's curated static catalogs
 // (HarnessCatalog.swift). Static rows are for demo data and display labels only;
 // runnable choices come from the execution device. Defaults use the first actual
 // catalog row, reasoning high where the ladder has it, else medium/first.
@@ -22,7 +22,7 @@ data class ModelInfo(
     val description: String?,
     /** Unified reasoning ladder, lowercase wire values. Empty means no efforts. */
     val reasoningLevels: List<String>,
-    /** Harness-specific traits such as Codex Standard/Fast. */
+    /** CodeGraff-specific traits such as Codex Standard/Fast. */
     val options: List<ModelOptionInfo> = emptyList(),
 )
 

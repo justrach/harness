@@ -9,7 +9,7 @@
  ],
  "steps": [
   {"clickAt": [18, 762]},
-  {"expect": "Stored on this device"}, {"expect": "Sign in with Codegraff"}, {"expect": "Enable sync"}, {"expect": "Settings"},
+  {"expect": "Stored on this device"}, {"expect": "Sign in with CodeGraff"}, {"expect": "Enable sync"}, {"expect": "Settings"},
   {"snap": "local"}
  ]
 }

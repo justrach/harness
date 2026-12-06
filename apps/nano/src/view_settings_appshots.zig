@@ -2,7 +2,7 @@
 //! on or off, its sound, the global shortcut, where captures go, and the
 //! two permissions macOS asks for. The choices are the GPUI app's own
 //! (`appshotsEnabled`, `appshotSoundEnabled`, `appshotDestination`,
-//! `keymap.captureAppshot`); Harness takes the captures.
+//! `keymap.captureAppshot`); CodeGraff takes the captures.
 const std = @import("std");
 const nanoui = @import("nanoui");
 const ui = nanoui.ui;
@@ -140,7 +140,7 @@ pub fn page(c: *ui.Context, a: *App, k: theme.Colors) void {
         {
             const capture_label = if (a.view.capture_asked) "Open System Settings" else "Allow window capture";
             const capture_act = on and caps.capture == .required;
-            const r = row(c, k, false, "Window capture", "Screen Recording lets Harness capture the frontmost window. macOS may request one restart.", badgeW(c, caps.capture.badge()) + (if (capture_act) 10 + actionW(c, capture_label) else 0));
+            const r = row(c, k, false, "Window capture", "Screen Recording lets CodeGraff capture the frontmost window. macOS may request one restart.", badgeW(c, caps.capture.badge()) + (if (capture_act) 10 + actionW(c, capture_label) else 0));
             defer r.end();
             const ctl = ui.div(c).row().gap(10).itemsCenter();
             defer ctl.end();
@@ -184,7 +184,7 @@ pub fn page(c: *ui.Context, a: *App, k: theme.Colors) void {
     {
         const t = ui.div(c).row().grow().w(0);
         defer t.end();
-        ui.text(c, "Changed a permission? Check again after returning to Harness.", .{ .size = 12, .line_height = 12 * 1.618, .color = k.muted });
+        ui.text(c, "Changed a permission? Check again after returning to CodeGraff.", .{ .size = 12, .line_height = 12 * 1.618, .color = k.muted });
     }
     // Read every frame: Check again only says so.
     _ = action(c, k, "Check again");

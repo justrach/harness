@@ -1,6 +1,6 @@
 //! The streaming helper: a pinned `expo-device-hub` (MIT; it vendors Expo's
 //! serve-sim, Apache-2.0), npm-installed under `<data>/tools` only when the
-//! user sets simulators up, and served by Harness's own host script
+//! user sets simulators up, and served by CodeGraff's own host script
 //! (`helper/harness-sim-host.mjs`) on the user's Node.
 //!
 //! **Install.** `npm ci --ignore-scripts` from a lockfile shipped in the

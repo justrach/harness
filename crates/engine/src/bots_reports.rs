@@ -196,7 +196,7 @@ pub fn report_text(chat: &Chat, project: &str, what: Outcome, step: u32) -> Stri
         Outcome::Failed => "failed",
     };
     let mut text = format!(
-        "[Harness: work you started has stopped. This is not a message from the user.]\n\
+        "[CodeGraff: work you started has stopped. This is not a message from the user.]\n\
          \"{title}\"{place} (chat {}) {happened}.",
         chat.id
     );
@@ -406,7 +406,7 @@ mod tests {
         .unwrap();
         let text = report_text(&chat, "atlas", Outcome::Finished, 1);
         assert!(text.starts_with(
-            "[Harness: work you started has stopped. This is not a message from the user.]"
+            "[CodeGraff: work you started has stopped. This is not a message from the user.]"
         ));
         assert!(text.contains("\"Bump deps\" in atlas (chat w1) finished its turn."));
         assert!(text.contains("Its last words: Bumped two."));

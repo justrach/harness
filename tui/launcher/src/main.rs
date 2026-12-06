@@ -1,4 +1,4 @@
-//! `harness-tui`: Codex's terminal UI, pointed at the Harness bridge.
+//! `harness-tui`: Codex's terminal UI, pointed at the CodeGraff bridge.
 //!
 //! Upstream `codex-tui` only takes a remote endpoint from the full `codex` CLI,
 //! which links Codex's whole agent runtime. This binary depends on the TUI

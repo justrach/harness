@@ -19,7 +19,7 @@ extension AppModel {
             switch self {
             case .noComputer: "None of your computers is online to start a chat."
             case .noAutoModels: ChatMode.unavailableNote
-            case .notCreated: "Couldn't start a chat. Open Harness on your iPhone and try again."
+            case .notCreated: "Couldn't start a chat. Open CodeGraff on your iPhone and try again."
             }
         }
     }

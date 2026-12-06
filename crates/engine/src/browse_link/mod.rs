@@ -1,9 +1,9 @@
-//! Harness as a connected app of browse (justrach/browse#4, protocol
-//! `v1-p256-sig`, browse `docs/connected-apps.md`): agents Harness runs use
+//! CodeGraff as a connected app of browse (justrach/browse#4, protocol
+//! `v1-p256-sig`, browse `docs/connected-apps.md`): agents CodeGraff runs use
 //! the user's own browser, with their sign-ins, limited to the scopes the user
 //! granted in browse.
 //!
-//! - Pairing: `POST /pair` with Harness's public key; both apps show the same
+//! - Pairing: `POST /pair` with CodeGraff's public key; both apps show the same
 //!   six digits; the user confirms in browse; `/pair/status` reports the
 //!   scopes. browse's key is pinned from then on.
 //! - Runs: each run gets a `browse` MCP server that points at a local relay
@@ -11,7 +11,7 @@
 //!   signs each request, tags `tools/call` with the run's page session, checks
 //!   browse's signature on the answer, and closes the run's pages when it ends.
 //! - Without browse running and paired, runs get no browse server and keep
-//!   using Harness's own browser pane.
+//!   using CodeGraff's own browser pane.
 
 mod keystore;
 mod proxy;
@@ -29,7 +29,7 @@ use serde::{Deserialize, Serialize};
 use keystore::KeyStore;
 
 const STATE_FILE: &str = "browse-link.json";
-const APP_NAME: &str = "Harness";
+const APP_NAME: &str = "CodeGraff";
 
 /// Where browse says where it is while Connected apps is on.
 /// `HARNESS_BROWSE_CONNECT` points at a test world's file.
@@ -70,7 +70,7 @@ impl Found {
     }
 }
 
-/// The pairing Harness keeps (`browse-link.json`, 0600). No secret: the key
+/// The pairing CodeGraff keeps (`browse-link.json`, 0600). No secret: the key
 /// is in the [`KeyStore`].
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -92,7 +92,7 @@ pub struct BrowseLinkStatus {
     pub scopes: Vec<String>,
     /// While pairing: the six digits browse should also show.
     pub pairing_code: Option<String>,
-    /// The running browse isn't the one Harness paired with.
+    /// The running browse isn't the one CodeGraff paired with.
     pub key_mismatch: bool,
     pub error: Option<String>,
 }
@@ -147,11 +147,11 @@ impl std::fmt::Display for LinkError {
             ),
             Self::UnknownClient => write!(
                 f,
-                "browse no longer knows Harness; connect again in Settings"
+                "browse no longer knows CodeGraff; connect again in Settings"
             ),
             Self::Untrusted => write!(
                 f,
-                "the answer wasn't signed by the browse Harness paired with"
+                "the answer wasn't signed by the browse CodeGraff paired with"
             ),
             Self::Refused(status, code, body) => {
                 let tool = body.get("tool").and_then(|v| v.as_str());
@@ -162,13 +162,13 @@ impl std::fmt::Display for LinkError {
                     }
                     ("out_of_scope", Some(tool), Some(scope)) => write!(
                         f,
-                        "{tool} needs the {scope} scope, which Harness wasn't given; \
+                        "{tool} needs the {scope} scope, which CodeGraff wasn't given; \
                          the user can allow it in browse › Settings › Agent › Connected apps"
                     ),
                     ("declined", ..) => {
                         write!(
                             f,
-                            "the user didn't allow Harness to use their tabs in browse"
+                            "the user didn't allow CodeGraff to use their tabs in browse"
                         )
                     }
                     ("stale", ..) => write!(
@@ -460,7 +460,7 @@ impl BrowseLink {
         if matches!(result, Err(LinkError::UnknownClient)) {
             self.save(None);
             *self.last_error.lock().unwrap() = Some(
-                "browse no longer knows Harness (revoked, or unused for 30 days). Connect again."
+                "browse no longer knows CodeGraff (revoked, or unused for 30 days). Connect again."
                     .into(),
             );
         }
@@ -468,7 +468,7 @@ impl BrowseLink {
     }
 
     /// Settings' view, brought up to date: the scopes the user has now (they
-    /// can change them in browse) and whether browse still knows Harness (a
+    /// can change them in browse) and whether browse still knows CodeGraff (a
     /// signed `unknown_client` forgets the pairing). Best effort and quick;
     /// without browse it changes nothing.
     pub async fn refresh(&self) {
@@ -495,7 +495,7 @@ impl BrowseLink {
     }
 
     /// The `browse` MCP server for a run starting now, or `None` when browse
-    /// isn't paired and running (the run keeps Harness's own browser pane).
+    /// isn't paired and running (the run keeps CodeGraff's own browser pane).
     pub async fn mcp_server_for_run(self: &Arc<Self>, run_id: &str) -> Option<McpServer> {
         self.target().ok()?;
         let port = {
@@ -622,7 +622,7 @@ async fn signed_post(
         .unwrap_or_default()
         .to_owned();
     // Checked before anything is believed, refusals included: an unsigned
-    // "unknown_client" from whatever holds the port must not unpair Harness.
+    // "unknown_client" from whatever holds the port must not unpair CodeGraff.
     if !wire::answer_is_signed(pinned, &answer, &headers.nonce, signature.as_deref()) {
         return Err(LinkError::Untrusted);
     }

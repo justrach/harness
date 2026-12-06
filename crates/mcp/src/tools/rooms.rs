@@ -2,7 +2,7 @@
 //! (edge `room-actor.ts`). Every call goes through the engine's
 //! `RoomRequest`, so the room sees this chat as a `harness_chat` member on
 //! its host device. A plain post wakes nobody; a DM or exact @mention
-//! returns the members to wake, and each Harness chat among them gets the
+//! returns the members to wake, and each CodeGraff chat among them gets the
 //! post queued (never steered) as advisory peer mail
 //! (`harness_proto::room_delivery`).
 
@@ -266,7 +266,7 @@ impl Tools {
     async fn me(&self) -> anyhow::Result<Me> {
         let Some(chat_id) = self.harness.origin().chat_id.clone() else {
             anyhow::bail!(
-                "room tools speak for a Harness chat; this server has no HARNESS_CHAT_ID"
+                "room tools speak for a CodeGraff chat; this server has no HARNESS_CHAT_ID"
             );
         };
         let chat = self.harness.resolve_chat(&chat_id).await?;

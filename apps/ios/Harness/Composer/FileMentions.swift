@@ -162,7 +162,7 @@ struct MentionIndex: Equatable, Sendable {
         return candidateToken
     }
 
-    /// Replace live `@token` references in `text` with Harness's canonical
+    /// Replace live `@token` references in `text` with CodeGraff's canonical
     /// markdown file-mention links (`crates/proto/src/file_mentions.rs`).
     func encode(_ text: String) -> String {
         guard !entries.isEmpty, text.contains("@") else { return text }

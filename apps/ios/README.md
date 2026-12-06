@@ -1,6 +1,6 @@
-# Harness for iOS
+# CodeGraff for iOS
 
-A native SwiftUI viewport onto the Harness sync mesh. The phone is a **peer
+A native SwiftUI viewport onto the CodeGraff sync mesh. The phone is a **peer
 device**: it joins the same Loro CRDT rooms as every other device (workspace
 doc + per-chat session docs over the edge's Durable Objects), renders the
 mirrors, and drives remote engines through the durable command queue. No
@@ -22,7 +22,7 @@ automatically): [loro-swift 1.13.x](https://github.com/loro-dev/loro-swift)
 (cmark-gfm: tables/strikethrough/tasklists — the same feature set as the
 desktop's pulldown-cmark config).
 
-The Xcode project, scheme, and application use the Harness name.
+The Xcode project and scheme stay Harness; the display name is CodeGraff.
 
 ### Walk through the app after a change
 
@@ -61,7 +61,7 @@ release check does not establish that every layout/UI test passes.
 - Feedback and privacy contact: rach@codegraff.com
 
 The pages are static assets in `apps/landing/public`. Sign-in and Settings link
-to them. `Harness/PrivacyInfo.xcprivacy` is included by the project's synchronized
+to them. `CodeGraff/PrivacyInfo.xcprivacy` is included by the project's synchronized
 app folder and declares app-local UserDefaults (`CA92.1`) and elapsed-time
 measurement (`35F9.1`). Check the built app contains the manifest after changing
 project membership or packaging.
@@ -88,7 +88,7 @@ Never put credentials in this repository. App Store Connect's final privacy
 Publish action also includes an accuracy/compliance agreement; saved draft
 answers and published responses are different states.
 
-The app is **Harness by CodeGraff** (App Store Connect app 6816844026) on
+The app is **CodeGraff by Standard Harness** (App Store Connect app 6816844026) on
 team `WWP9DLJ27P`. The workflow uses the `IOS_AC_API_KEY_P8`,
 `IOS_AC_API_KEY_ID`, and `IOS_AC_API_ISSUER_ID` repository secrets: an App
 Store Connect API key with the Admin role, which automatic signing needs to
@@ -98,8 +98,8 @@ Developer-role `AC_API_KEY_*` secrets the macOS release notarizes with.
 ### Connecting
 
 - **CodeGraff**: the native sign-in button opens CodeGraff OAuth with PKCE.
-  The `harness://callback` response is exchanged at the Harness edge; the
-  account receives a personal sync workspace and short-lived Harness bearer.
+  The `harness://callback` response is exchanged at the CodeGraff edge; the
+  account receives a personal sync workspace and short-lived CodeGraff bearer.
 - **Dev**: against an `AUTH_MODE=dev` edge (e.g. `wrangler dev`), enter a user
   id + org id; the bearer is `userId@orgId`.
 - **Demo mode**: fully offline dataset with a scripted streaming reply —
@@ -185,8 +185,8 @@ Theme/                  theme.rs port: oklch→sRGB converter, exact palette,
 | Archived shelf under the sidebar list (open by default, Show-more paging, hover-swap Unarchive) | Same shelf under Home/space lists; unarchive is swipe-to-unarchive |
 | Status word in the row corner (muted dots; Done keeps its pop; spinner rides bottom-right) | Same, same colors |
 | Composer `white_alpha(0.03)` pill + hairline | Liquid Glass pill (`glassEffect`) + hairline |
-| Harness brand SVG marks (icons.rs) | Same path data via a native SVG path parser (`BrandMarks.swift`) |
-| Harness/model picker popover + curated catalogs | Brand-mark cards + catalog menu + reasoning-ladder chips (`HarnessCatalog.swift`, ported from crates/harness) |
+| CodeGraff brand SVG marks (icons.rs) | Same path data via a native SVG path parser (`BrandMarks.swift`) |
+| CodeGraff/model picker popover + curated catalogs | Brand-mark cards + catalog menu + reasoning-ladder chips (`HarnessCatalog.swift`, ported from crates/harness) |
 | Add-space palette (device + folder browser) | New-space sheet: device tabs + remote folder browser (ListFolders over the device-room relay, git repos badged) |
 | ControlRpc over device-room relay | `DeviceRelayClient` — binary `uleb128(len)+header+payload` frames, `{"s","k","to","from"}` header, ndjson ControlRpc; used for ListFolders + direct-to-host `Mutate {createSpace}` (local doc-write fallback when the host is offline) |
 | Hover timestamps / copy | Always-visible timestamp and whole-message copy footer; prompt context menus remain available |

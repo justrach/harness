@@ -38,7 +38,7 @@ import harness.codegraff.android.ui.components.pressWashClickable
 
 /**
  * "Bring in your agent" (BringYourAgentView.swift): what Home shows while nothing has been started, until one of Graff,
- * Claude Code or OpenAI Codex is ready on a computer that is online. Harness runs the agent on the computer and this
+ * Claude Code or OpenAI Codex is ready on a computer that is online. CodeGraff runs the agent on the computer and this
  * app is the remote, so it says what each computer has, what is missing, and, with no computer at all, how to get the
  * download link onto one. The rules are in [AgentReadiness]; the copy is pinned in apps/parity/ux-contract.json.
  */
@@ -49,7 +49,7 @@ fun BringYourAgent(readiness: AgentReadiness, deviceName: (String) -> String, mo
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Bring in your agent", style = sans(22f, FontWeight.SemiBold), color = p.text)
             Text(
-                "Harness runs your agent on your computer, and this app is the remote. Add one of these there, then start a session from here.",
+                "CodeGraff runs your agent on your computer, and this app is the remote. Add one of these there, then start a session from here.",
                 style = sans(14f), color = p.textMuted,
             )
         }
@@ -70,7 +70,7 @@ private fun Card(content: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth().background(p.ink(0.045f), shape).border(1.dp, p.hairline(0.06f), shape).clip(shape)) { content() }
 }
 
-/** No computer online: the link that gets Harness onto one, ready to send to yourself. */
+/** No computer online: the link that gets CodeGraff onto one, ready to send to yourself. */
 @Composable
 private fun GetHarness() {
     val p = Theme.palette
@@ -78,9 +78,9 @@ private fun GetHarness() {
     val clipboard = LocalClipboardManager.current
     Card {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Get Harness on your computer", style = sans(16f, FontWeight.SemiBold), color = p.text)
+            Text("Get CodeGraff on your computer", style = sans(16f, FontWeight.SemiBold), color = p.text)
             Text(
-                "Open the link on your computer, install Harness, and sign in with the same CodeGraff account. Your computer shows up here once it's online.",
+                "Open the link on your computer, install CodeGraff, and sign in with the same CodeGraff account. Your computer shows up here once it's online.",
                 style = sans(13f), color = p.textMuted,
             )
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -90,7 +90,7 @@ private fun GetHarness() {
                             onClick = {
                                 val send = Intent(Intent.ACTION_SEND).apply {
                                     type = "text/plain"
-                                    putExtra(Intent.EXTRA_TEXT, "Get Harness for your computer" + ": " + AgentReadiness.DOWNLOAD_URL)
+                                    putExtra(Intent.EXTRA_TEXT, "Get CodeGraff for your computer" + ": " + AgentReadiness.DOWNLOAD_URL)
                                 }
                                 context.startActivity(Intent.createChooser(send, "Send the link to your computer"))
                             },

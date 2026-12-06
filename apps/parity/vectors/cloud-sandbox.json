@@ -25,7 +25,7 @@
       "denied": "Sign-in was denied in the browser.",
       "expired": "The sign-in link expired. Try again.",
       "consumed": "This sign-in was already used. Try again.",
-      "not_found": "Codegraff lost this sign-in. Try again."
+      "not_found": "CodeGraff lost this sign-in. Try again."
     }
   },
   "stateWords": {
@@ -45,19 +45,19 @@
   "deviceNames": [
     {
       "id": "cnd_ab12cd34ef56",
-      "name": "Harness cloud ab12"
+      "name": "CodeGraff cloud ab12"
     },
     {
       "id": "cnd_ff00cd34ef56",
-      "name": "Harness cloud ff00"
+      "name": "CodeGraff cloud ff00"
     },
     {
       "id": "odd id!!",
-      "name": "Harness cloud oddi"
+      "name": "CodeGraff cloud oddi"
     },
     {
       "id": "",
-      "name": "Harness cloud"
+      "name": "CodeGraff cloud"
     }
   ],
   "personalSizes": {
@@ -104,7 +104,7 @@
         "body": {
           "provider": "fleet",
           "persistent": true,
-          "name": "Harness cloud",
+          "name": "CodeGraff cloud",
           "autoStopMinutes": 30,
           "keepRunning": true
         }
@@ -128,7 +128,7 @@
         "body": {
           "provider": "fleet",
           "persistent": true,
-          "name": "Harness cloud",
+          "name": "CodeGraff cloud",
           "autoStopMinutes": 30,
           "keepRunning": true,
           "cpu": 4,
@@ -222,11 +222,11 @@
         "provider": "fleet",
         "state": "running",
         "harness": true,
-        "deviceName": "Harness cloud ab12",
+        "deviceName": "CodeGraff cloud ab12",
         "expiresAt": "2026-10-01T12:24:00Z"
       },
-      "title": "Harness cloud ab12",
-      "detail": "Running · Harness ready · pauses in 24 min",
+      "title": "CodeGraff cloud ab12",
+      "detail": "Running · CodeGraff ready · pauses in 24 min",
       "canStart": false,
       "canStop": true,
       "startLabel": null
@@ -237,13 +237,13 @@
         "provider": "fleet",
         "state": "running",
         "harness": true,
-        "deviceName": "Harness cloud ab12",
+        "deviceName": "CodeGraff cloud ab12",
         "expiresAt": "2026-10-01T12:24:00Z",
         "keepRunning": true,
         "renewError": null
       },
-      "title": "Harness cloud ab12",
-      "detail": "Running · Harness ready · keeps running until you turn it off",
+      "title": "CodeGraff cloud ab12",
+      "detail": "Running · CodeGraff ready · keeps running until you turn it off",
       "canStart": false,
       "canStop": true,
       "startLabel": null
@@ -259,7 +259,7 @@
         "renewError": "insufficient_credit"
       },
       "title": "Cloud sandbox",
-      "detail": "Running · Harness ready · Out of credit — pauses in 4 min",
+      "detail": "Running · CodeGraff ready · Out of credit — pauses in 4 min",
       "canStart": false,
       "canStop": true,
       "startLabel": null
@@ -275,7 +275,7 @@
         "renewError": "key_budget"
       },
       "title": "Cloud sandbox",
-      "detail": "Running · Harness ready · Key budget reached — pauses in 4 min",
+      "detail": "Running · CodeGraff ready · Key budget reached — pauses in 4 min",
       "canStart": false,
       "canStop": true,
       "startLabel": null
@@ -291,7 +291,7 @@
         "renewError": "fleet_unavailable"
       },
       "title": "Cloud sandbox",
-      "detail": "Running · Harness ready · Couldn't renew — pauses in 4 min",
+      "detail": "Running · CodeGraff ready · Couldn't renew — pauses in 4 min",
       "canStart": false,
       "canStop": true,
       "startLabel": null
@@ -307,7 +307,7 @@
         "renewError": "something_new"
       },
       "title": "Cloud sandbox",
-      "detail": "Running · Harness ready · Couldn't renew — pauses in 4 min",
+      "detail": "Running · CodeGraff ready · Couldn't renew — pauses in 4 min",
       "canStart": false,
       "canStop": true,
       "startLabel": null
@@ -322,7 +322,7 @@
         "keepRunning": false
       },
       "title": "Cloud sandbox",
-      "detail": "Running · Harness ready · pauses in 24 min",
+      "detail": "Running · CodeGraff ready · pauses in 24 min",
       "canStart": false,
       "canStop": true,
       "startLabel": null
@@ -336,10 +336,10 @@
         "expiresAt": "2026-10-01T14:05:00Z"
       },
       "title": "Cloud sandbox",
-      "detail": "Running · Harness not set up · pauses in 2h 5m",
+      "detail": "Running · CodeGraff not set up · pauses in 2h 5m",
       "canStart": true,
       "canStop": true,
-      "startLabel": "Set up Harness"
+      "startLabel": "Set up CodeGraff"
     },
     {
       "sandbox": {
@@ -350,7 +350,7 @@
         "expiresAt": 1790856600
       },
       "title": "Cloud sandbox",
-      "detail": "Running · Harness ready · pauses in 10 min",
+      "detail": "Running · CodeGraff ready · pauses in 10 min",
       "canStart": false,
       "canStop": true,
       "startLabel": null
@@ -364,7 +364,7 @@
         "expiresAt": 1790856030
       },
       "title": "Cloud sandbox",
-      "detail": "Running · Harness ready · pauses in under a minute",
+      "detail": "Running · CodeGraff ready · pauses in under a minute",
       "canStart": false,
       "canStop": true,
       "startLabel": null
@@ -378,7 +378,7 @@
         "expiresAt": "2026-10-01T11:00:00Z"
       },
       "title": "Cloud sandbox",
-      "detail": "Running · Harness ready · lease ended",
+      "detail": "Running · CodeGraff ready · lease ended",
       "canStart": false,
       "canStop": true,
       "startLabel": null
@@ -392,7 +392,7 @@
         "expiresAt": "soon"
       },
       "title": "Cloud sandbox",
-      "detail": "Running · Harness ready",
+      "detail": "Running · CodeGraff ready",
       "canStart": false,
       "canStop": true,
       "startLabel": null
@@ -403,10 +403,10 @@
         "provider": "fleet",
         "state": "paused",
         "harness": true,
-        "deviceName": "Harness cloud ab12",
+        "deviceName": "CodeGraff cloud ab12",
         "expiresAt": "2026-10-01T12:24:00Z"
       },
-      "title": "Harness cloud ab12",
+      "title": "CodeGraff cloud ab12",
       "detail": "Paused — memory and files kept",
       "canStart": true,
       "canStop": false,
@@ -480,7 +480,7 @@
         "provider": "fleet",
         "state": "running",
         "harness": true,
-        "deviceName": "Harness cloud ab12",
+        "deviceName": "CodeGraff cloud ab12",
         "expiresAt": "2026-10-01T12:24:00Z",
         "keepRunning": true,
         "renewError": null,
@@ -489,7 +489,7 @@
         "diskGiB": 40,
         "pricePerHourMicroUsd": 100000
       },
-      "title": "Harness cloud ab12",
+      "title": "CodeGraff cloud ab12",
       "detail": "Running · 2 vCPU · 4 GB · $0.10/h · keeps running until you turn it off",
       "canStart": false,
       "canStop": true,
@@ -526,10 +526,10 @@
         "pricePerHourMicroUsd": 100000
       },
       "title": "Cloud sandbox",
-      "detail": "Running · Harness not set up · 2 vCPU · 4 GB · $0.10/h · keeps running until you turn it off",
+      "detail": "Running · CodeGraff not set up · 2 vCPU · 4 GB · $0.10/h · keeps running until you turn it off",
       "canStart": true,
       "canStop": true,
-      "startLabel": "Set up Harness"
+      "startLabel": "Set up CodeGraff"
     },
     {
       "sandbox": {
@@ -569,7 +569,7 @@
       "type": "insufficient_credits",
       "message": "x",
       "fallback": "f",
-      "sentence": "Your Codegraff credit is used up. Add credit and try again."
+      "sentence": "Your CodeGraff credit is used up. Add credit and try again."
     },
     {
       "status": 409,
@@ -583,14 +583,14 @@
       "type": "insufficient_scope",
       "message": "x",
       "fallback": "f",
-      "sentence": "This Codegraff sign-in can't manage sandboxes. Sign in again."
+      "sentence": "This CodeGraff sign-in can't manage sandboxes. Sign in again."
     },
     {
       "status": 503,
       "type": "harness_cloud_unavailable",
       "message": "x",
       "fallback": "f",
-      "sentence": "Harness cloud isn't available yet. Try again later."
+      "sentence": "CodeGraff cloud isn't available yet. Try again later."
     },
     {
       "status": 429,
@@ -602,9 +602,9 @@
     {
       "status": 502,
       "type": "harness_start_failed",
-      "message": "Harness could not be installed/started in the sandbox.",
+      "message": "CodeGraff could not be installed/started in the sandbox.",
       "fallback": "f",
-      "sentence": "Harness could not be installed/started in the sandbox."
+      "sentence": "CodeGraff could not be installed/started in the sandbox."
     },
     {
       "status": 500,
@@ -629,7 +629,7 @@
     }
   ],
   "rowsNote": "startLabel is pinned only for rows that can be started; it is null where there is no start button.",
-  "keepRunningNote": "Sandboxes created or woken from Harness keep running: the gateway renews their window (autoStopMinutes long) and bills per second from Codegraff credit until they are turned off (stop, a pause) or a renewal fails. Views may carry keepRunning (missing = false) and renewError (missing = null); a renewError means the sandbox pauses when its current window ends.",
+  "keepRunningNote": "Sandboxes created or woken from CodeGraff keep running: the gateway renews their window (autoStopMinutes long) and bills per second from CodeGraff credit until they are turned off (stop, a pause) or a renewal fails. Views may carry keepRunning (missing = false) and renewError (missing = null); a renewError means the sandbox pauses when its current window ends.",
   "rates": [
     {
       "microUsd": 100000,
@@ -780,5 +780,5 @@
       "tooltip": "Cloud sandbox running · $0.20/h — billed per second"
     }
   ],
-  "ratesNote": "Views may carry cpu, memoryGiB, diskGiB and pricePerHourMicroUsd (all missing on older gateways; a missing price may be filled from the personal size with the same cpu and memory). A running row with a machine or price drops \"Harness ready\" and says \"<cpu> vCPU · <memory> GB · <rate>\". The strip label adds the summed hourly rate of every running or starting sandbox, only when each of them has a price."
+  "ratesNote": "Views may carry cpu, memoryGiB, diskGiB and pricePerHourMicroUsd (all missing on older gateways; a missing price may be filled from the personal size with the same cpu and memory). A running row with a machine or price drops \"CodeGraff ready\" and says \"<cpu> vCPU · <memory> GB · <rate>\". The strip label adds the summed hourly rate of every running or starting sandbox, only when each of them has a price."
 }

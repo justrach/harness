@@ -158,13 +158,13 @@ fn inbox(c: *ui.Context, a: *App, k: theme.Colors) void {
         space(c, 14);
         const banner = ui.div(c).row().wFull().px(14).py(10).rounded(10).bg(k.warning.alpha(0.10));
         defer banner.end();
-        line(c, c.print("{s} Routines run only while Harness is open.", .{gap}), 12.5, k.warning, inner_w - 2 * 14);
+        line(c, c.print("{s} Routines run only while CodeGraff is open.", .{gap}), 12.5, k.warning, inner_w - 2 * 14);
     }
     if (its.len == 0) {
         space(c, 28);
         line(c, "Nothing to look at.", 13, k.muted, inner_w);
         space(c, 4);
-        line(c, "A finished run, a question waiting for you, a failure, and a routine that was due and did not run all show up here. Routines run only while Harness is open.", 12.5, k.muted.alpha(0.65), inner_w);
+        line(c, "A finished run, a question waiting for you, a failure, and a routine that was due and did not run all show up here. Routines run only while CodeGraff is open.", 12.5, k.muted.alpha(0.65), inner_w);
         return;
     }
     for (its) |it| {
@@ -344,7 +344,7 @@ fn botPage(c: *ui.Context, a: *App, k: theme.Colors, bot: bots.Bot) void {
         // Where the person looks: whether anything is checking, and when.
         var t: [8]u8 = undefined;
         const checked = if (b.last_check_ms > 0) c.print("Last checked {s}.", .{bots.clock(&t, b.last_check_ms, offset_s)}) else "Not checked yet.";
-        line(c, c.print("Routines run only while Harness is open. {s} A schedule is a delay (30m, once) or @every and a period; there are no weekday or clock times.", .{checked}), 12, k.muted.alpha(0.65), inner_w);
+        line(c, c.print("Routines run only while CodeGraff is open. {s} A schedule is a delay (30m, once) or @every and a period; there are no weekday or clock times.", .{checked}), 12, k.muted.alpha(0.65), inner_w);
     }
 
     sectionLabel(c, k, "Memory");

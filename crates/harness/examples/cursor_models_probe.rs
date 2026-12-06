@@ -1,5 +1,5 @@
 //! Live probe: real cursor model discovery through the harness path.
-use harness_adapters::{CursorHarness, Harness};
+use harness_adapters::{CursorHarness, CodeGraff};
 
 #[tokio::main]
 async fn main() {

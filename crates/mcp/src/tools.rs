@@ -1,7 +1,7 @@
 //! The tool catalog and its dispatch.
 //!
 //! Every tool is a thin composition of engine reads/writes from
-//! [`Harness`]; the only logic that lives here is argument resolution (chat
+//! [`CodeGraff`]; the only logic that lives here is argument resolution (chat
 //! by prefix, project by path), sender attribution, and the "how do I
 //! deliver a message to a chat in this state" choice the composer makes
 //! for humans.
@@ -159,7 +159,7 @@ fn catalog() -> Vec<ToolDef> {
             input_schema: json!({
                 "type": "object",
                 "properties": {
-                    "harness": { "type": "string", "description": "Harness id, e.g. claude-code or codex." }
+                    "harness": { "type": "string", "description": "CodeGraff id, e.g. claude-code or codex." }
                 },
                 "required": ["harness"]
             }),
@@ -192,7 +192,7 @@ fn catalog() -> Vec<ToolDef> {
                     "project": { "type": "string", "description": "Project id, path, or name. Required unless device is given." },
                     "device": { "type": "string", "description": "Host device (id or name) for a project-less chat; defaults to this device." },
                     "parent": { "type": "string", "description": "Parent chat to record (id, prefix, or title). Defaults to the chat you are speaking from." },
-                    "harness": { "type": "string", "description": "Harness id (see list_harnesses). Defaults to claude-code when available." },
+                    "harness": { "type": "string", "description": "CodeGraff id (see list_harnesses). Defaults to claude-code when available." },
                     "model": { "type": "string", "description": "Model id from list_models. Omit for the harness default." },
                     "reasoning": { "type": "string", "description": "Reasoning level the model supports (e.g. low, medium, high, max)." },
                     "sandbox": { "type": "string", "enum": ["read-only", "workspace-write", "danger-full-access"], "default": "workspace-write" },
@@ -1717,7 +1717,7 @@ mod tests {
         assert_eq!(posted["unreadFrom"]["alpha"], 1);
         // The poster sees what the room rewrote before storing.
         assert_eq!(posted["redacted"]["email"], 1);
-        // Only the Harness chat is queued; the graff peer pulls.
+        // Only the CodeGraff chat is queued; the graff peer pulls.
         assert_eq!(posted["woken"].as_array().unwrap().len(), 1);
 
         let writes = world.writes.lock().unwrap();
@@ -1937,7 +1937,7 @@ mod tests {
         let world = Arc::new(World::default());
         world.queued.lock().unwrap().push(json!({
             "id": "existing",
-            "text": "[Message from Harness chat Beta (chat-bet). Reply to it with Harness.]\n\nEarlier result"
+            "text": "[Message from Harness chat Beta (chat-bet). Reply to it with CodeGraff.]\n\nEarlier result"
         }));
         let peer = tools(
             world.clone(),

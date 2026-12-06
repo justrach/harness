@@ -1,4 +1,4 @@
-//! The same public AppKit material Harness uses: UnderWindowBackground.
+//! The same public AppKit material CodeGraff uses: UnderWindowBackground.
 //! No emulated lens, desktop capture, per-frame blur, or idle timer.
 const std = @import("std");
 const objc = @import("nanoui").objc;

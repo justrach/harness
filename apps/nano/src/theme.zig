@@ -1,4 +1,4 @@
-//! Harness's desktop palettes from crates/theme's exported registry.
+//! CodeGraff's desktop palettes from crates/theme's exported registry.
 //! Surface treatment is resolved separately; the sidebar shares the shell,
 //! while rounded conversation panels use the background writing plane.
 //! System type on macOS (Geist elsewhere), Geist Mono for code.

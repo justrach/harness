@@ -1,4 +1,4 @@
-//! Harness's theme.rs glass recipes, on the original theme-owned roles.
+//! CodeGraff's theme.rs glass recipes, on the original theme-owned roles.
 //! No palette is re-authored for glass; opaque mode is an exact identity.
 const std = @import("std");
 const builtin = @import("builtin");

@@ -1,7 +1,7 @@
 # Theme system
 
-Harness themes are complete, source-neutral `ThemeVariant` values owned by the
-`harness-theme` crate. Runtime components consume only Harness semantic roles. VS
+CodeGraff themes are complete, source-neutral `ThemeVariant` values owned by the
+`harness-theme` crate. Runtime components consume only CodeGraff semantic roles. VS
 Code workbench ids and TextMate selectors stop at the source compiler.
 
 ## Runtime model
@@ -29,7 +29,7 @@ Surface preference affects only surface composition. Theme default preserves
 the variant's recommendation; either override remains active while users move
 between built-in, imported, and linked themes. Forced frost derives window,
 floating, input, card, and hover tints from the variant's mapped shell roles
-instead of fixed Harness greys. Its window tint becomes denser when necessary to
+instead of fixed CodeGraff greys. Its window tint becomes denser when necessary to
 keep primary text at 4.5:1 and muted text at 3:1 against the adverse desktop
 luminance. Floating overlays, settings cards, and inputs run the same
 composited-background check independently; a delicate palette can therefore
@@ -42,11 +42,11 @@ Windows using their in-app renderers. Windows uses the bounded Direct3D
 `BackdropBlur` implementation; native window Acrylic remains independent.
 The preference remains portable even where a particular surface cannot honor blur.
 
-New installs select Codegraff Light and Dark. The built-in registry contains
+New installs select CodeGraff Light and Dark. The built-in registry contains
 33 variants across 20 families:
 
 - OpenCodex Light and Dark (an independently adapted Codex-inspired palette)
-- Codegraff Light and Dark
+- CodeGraff Light and Dark
 - Harness Light and Dark
 - VS Code Light+ and Dark+
 - Catppuccin Latte and Mocha
@@ -92,13 +92,13 @@ the optional mapping review.
 
 The importer records `Opaque` as the variant's recommended surface treatment
 and reports that inference. This preserves the source palette by default while
-still allowing the independent Harness surface preference to force frost.
+still allowing the independent CodeGraff surface preference to force frost.
 
-After source mapping, a deterministic hardening pass checks Harness's shared
+After source mapping, a deterministic hardening pass checks CodeGraff's shared
 roles across every solid surface where they are painted. It keeps VS Code's
 semantic distinctions (`foreground`, `descriptionForeground`,
 `editor.foreground`, and component-specific foregrounds), promotes a stronger
-related source role when the preferred one cannot carry the Harness role, and
+related source role when the preferred one cannot carry the CodeGraff role, and
 only then adjusts the original color toward a contrast-safe anchor. Primary,
 muted, button, terminal, focus/status, and interaction roles are covered.
 Foundational surfaces with alpha are flattened against the resolved theme
@@ -147,7 +147,7 @@ without truncating the advanced mapping review. Structural errors such as
 duplicate ids or incomplete provenance block installation. Contrast findings
 remain reviewable because compiled imports and runtime native-theme resolution
 apply deterministic safeguards rather than rejecting an otherwise valid
-source. Harness does not fetch or execute VSIX packages at runtime; custom
+source. CodeGraff does not fetch or execute VSIX packages at runtime; custom
 sources are local files and folders compiled into resolved data.
 
 ## Acceptance and visual QA

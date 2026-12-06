@@ -34,7 +34,7 @@ pub enum CustomThemeSource {
     LinkedPackage {
         path: PathBuf,
     },
-    /// A native resolved-family file created by Harness for direct editing.
+    /// A native resolved-family file created by CodeGraff for direct editing.
     EditableFile {
         path: PathBuf,
     },

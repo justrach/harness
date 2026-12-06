@@ -52,7 +52,7 @@ struct NotificationsView: View {
             } header: {
                 Text("Sounds")
             } footer: {
-                Text("A short sound when an image lands in the message box, like Harness on your computer.")
+                Text("A short sound when an image lands in the message box, like CodeGraff on your computer.")
             }
             .harnessListRow()
 
@@ -82,7 +82,7 @@ struct NotificationsView: View {
         case .denied:
             return "Notifications are turned off for Harness in iOS Settings."
         default:
-            return "A run finished, a session waiting on you, or a run failed, from any of your computers. Quiet while Harness is open."
+            return "A run finished, a session waiting on you, or a run failed, from any of your computers. Quiet while CodeGraff is open."
         }
     }
 

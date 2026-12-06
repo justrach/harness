@@ -1,5 +1,5 @@
-//! What graff tells the Codegraff gateway about where it runs: the Harness
-//! version that launched it and the name this computer has in Harness. graff
+//! What graff tells the Codegraff gateway about where it runs: the CodeGraff
+//! version that launched it and the name this computer has in CodeGraff. graff
 //! sends them as `X-Codegraff-App` / `X-Codegraff-Device`, so each request in
 //! the usage dashboard shows the build and the machine. Without a name graff
 //! falls back to the hostname; a user's own environment setting wins.
@@ -8,7 +8,7 @@ use std::sync::RwLock;
 
 static DEVICE_NAME: RwLock<Option<String>> = RwLock::new(None);
 
-/// The name this computer shows in Harness (boot, and after a local rename).
+/// The name this computer shows in CodeGraff (boot, and after a local rename).
 pub fn set_device_name(name: &str) {
     let name = name.trim();
     if let Ok(mut slot) = DEVICE_NAME.write() {

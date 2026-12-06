@@ -24,18 +24,36 @@ pub const RestartNotice = enum {
 };
 
 pub fn restartNotice(message: []const u8) ?RestartNotice {
-    if (std.mem.eql(u8, message, "Harness restarted — picking this run back up") or
-        std.mem.eql(u8, message, "Harness restarted — answer the question to pick this run back up")) return .restart;
-    const prefix = "Harness updated to v";
-    const suffix = " — picking this run back up";
-    if (!std.mem.startsWith(u8, message, prefix) or !std.mem.endsWith(u8, message, suffix) or
-        message.len <= prefix.len + suffix.len) return null;
-    const version = message[prefix.len .. message.len - suffix.len];
-    if (!std.ascii.isDigit(version[0])) return null;
-    for (version) |ch| {
-        if (!std.ascii.isAlphanumeric(ch) and ch != '.' and ch != '-' and ch != '+') return null;
+    if (isRestartNote(message)) return .restart;
+    if (updateVersion(message) != null) return .update;
+    return null;
+}
+
+fn isRestartNote(message: []const u8) bool {
+    return std.mem.eql(u8, message, "CodeGraff restarted. Picking this run back up") or
+        std.mem.eql(u8, message, "CodeGraff restarted. Answer the question to pick this run back up") or
+        std.mem.eql(u8, message, "Harness restarted — picking this run back up") or
+        std.mem.eql(u8, message, "Harness restarted — answer the question to pick this run back up");
+}
+
+fn updateVersion(message: []const u8) ?[]const u8 {
+    const pairs = [_][2][]const u8{
+        .{ "CodeGraff updated to v", ". Picking this run back up" },
+        .{ "Harness updated to v", " — picking this run back up" },
+    };
+    for (pairs) |pair| {
+        const prefix = pair[0];
+        const suffix = pair[1];
+        if (!std.mem.startsWith(u8, message, prefix) or !std.mem.endsWith(u8, message, suffix) or
+            message.len <= prefix.len + suffix.len) continue;
+        const version = message[prefix.len .. message.len - suffix.len];
+        if (version.len == 0 or !std.ascii.isDigit(version[0])) continue;
+        const ok = for (version) |ch| {
+            if (!std.ascii.isAlphanumeric(ch) and ch != '.' and ch != '-' and ch != '+') break false;
+        } else true;
+        if (ok) return version;
     }
-    return .update;
+    return null;
 }
 
 /// `ProviderProblem`: a reason a turn couldn't run that signing in fixes.
@@ -126,7 +144,7 @@ const limit_reached = [_][]const u8{
     "too many requests",
 };
 
-/// `NOT_THE_PROVIDER`: hosted credit, GitHub's own API and Harness's own
+/// `NOT_THE_PROVIDER`: hosted credit, GitHub's own API and CodeGraff's own
 /// account read like a sign-in or limit, but signing in doesn't fix them.
 const not_the_provider = [_][]const u8{
     "credit",
@@ -221,7 +239,7 @@ test "reads the errors the adapters and engine write" {
     for ([_][]const u8{
         "Claude is overloaded right now — try again shortly.",
         "The selected model isn't available.",
-        "Your Codegraff credit is used up. Add credit and try again.",
+        "Your CodeGraff credit is used up. Add credit and try again.",
         "GitHub API rate limit reached",
         "GraphQL: API rate limit exceeded",
         "not signed in — run `harness login` on this machine first",

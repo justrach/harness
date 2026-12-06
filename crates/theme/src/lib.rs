@@ -1,4 +1,4 @@
-//! Harness's source-neutral theme domain model.
+//! CodeGraff's source-neutral theme domain model.
 //!
 //! Runtime code consumes complete [`ThemeVariant`] values. Import formats such
 //! as VS Code are deliberately isolated in [`vscode`], so a component never
@@ -298,7 +298,7 @@ impl AccentPreset {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Harness => "Harness",
+            Self::Harness => "CodeGraff",
             Self::Orange => "Orange",
             Self::Amber => "Amber",
             Self::Green => "Green",
@@ -591,7 +591,7 @@ impl ThemeRegistry {
                     "harnesser-light"
                 })
             })
-            .expect("the built-in registry always contains both Harness variants")
+            .expect("the built-in registry always contains both CodeGraff variants")
     }
 
     pub fn validate(&self) -> Vec<ValidationIssue> {

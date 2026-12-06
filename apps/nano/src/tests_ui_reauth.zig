@@ -100,19 +100,19 @@ test "restart notices: historical update error parts are neutral while failures 
     try h.init();
     defer h.deinit();
     try h.show("graff-here", failed(
-        \\{"kind":"error","id":"e","message":"Harness updated to v0.2.190 — picking this run back up"}
+        \\{"kind":"error","id":"e","message":"CodeGraff updated to v0.2.190 — picking this run back up"}
     ));
     h.snap("restart-update-before-or-after");
     try h.expectText("Update");
     try testing.expect(!h.t.hasText("Error"));
     try testing.expect(!h.t.hasText("Log in"));
     try h.show("graff-here", failed(
-        \\{"kind":"error","id":"e","message":"Harness restarted — picking this run back up"}
+        \\{"kind":"error","id":"e","message":"CodeGraff restarted — picking this run back up"}
     ));
     try h.expectText("Restart");
     try testing.expect(!h.t.hasText("Error"));
     try h.show("graff-here", failed(
-        \\{"kind":"error","id":"e","message":"Harness restarted — answer the question to pick this run back up"}
+        \\{"kind":"error","id":"e","message":"CodeGraff restarted — answer the question to pick this run back up"}
     ));
     try h.expectText("Restart");
     try testing.expect(!h.t.hasText("Error"));
@@ -203,7 +203,7 @@ test "an error signing in doesn't fix keeps its plain chip, with no Log in" {
             \\{"kind":"error","id":"e","message":"Claude is overloaded right now — try again shortly."}
         ),
         failed(
-            \\{"kind":"error","id":"e","message":"Your Codegraff credit is used up. Add credit and try again."}
+            \\{"kind":"error","id":"e","message":"Your CodeGraff credit is used up. Add credit and try again."}
         ),
         failed(
             \\{"kind":"error","id":"e","message":"ChatGPT plan usage limit reached for this period."}
@@ -250,7 +250,7 @@ test "the reconnect card: Offer, a start with no engine, Starting and Cancel, Wa
     try h.t.clickText("Continue with ChatGPT");
     h.t.settle(1);
     try h.expectText("Couldn't reconnect ChatGPT");
-    try h.expectText("Harness's engine isn't connected.");
+    try h.expectText("CodeGraff's engine isn't connected.");
     try h.expectText("Continue with ChatGPT");
     h.snap("reauth-failed");
     // Starting: the spinner's line and Cancel, which goes back to Offer.
@@ -310,7 +310,7 @@ test "the reconnect card: an unsupported start, then Reconnected with Resume, bu
         driver.onStart(&h.a, 3, .{ .ok = p.value });
     }
     h.t.settle(0.1);
-    try h.expectText("Update Harness on the chat's computer to reconnect from here.");
+    try h.expectText("Update CodeGraff on the chat's computer to reconnect from here.");
     // The host verified the renewed sign-in: the card leads, the chip goes.
     _ = try h.a.reauth.rec.request(key("here"), row);
     try h.a.reauth.rec.set(key("here"), .reconnected);
@@ -401,7 +401,7 @@ test "a relayed ChatGPT sign-in: the browser's redirect, caught here, fills the 
     h.a.settings.section = .agents;
     h.a.view.accounts.login.flow = .{ .stage = .paste, .harness = .graff, .provider = try testing.allocator.dupe(u8, "chatgpt-new"), .start = .{ .login_id = "l1", .url = url, .mode = .relay_browser } };
     h.t.settle(1);
-    try h.expectText("Harness catches the page it returns to");
+    try h.expectText("CodeGraff catches the page it returns to");
     const old_hop = login.hop;
     login.hop = Held.hold;
     defer login.hop = old_hop;

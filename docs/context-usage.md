@@ -9,7 +9,7 @@ zero is displayed as 0%.
 
 The host normalizes context occupancy separately from billing `Usage` events:
 
-| Harness | Measurement |
+| CodeGraff | Measurement |
 | --- | --- |
 | Claude Code | Latest parent assistant message's input plus cache-read/cache-creation tokens; capacity from that model's result metadata. Aggregate result billing and child agents are excluded. |
 | Codex | Latest model call (`tokenUsage.last`), with `modelContextWindow`; never the cumulative thread total. |

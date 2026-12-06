@@ -2,7 +2,7 @@
 
 A read-only observer for graff runs, outside the graff binary.
 
-graff writes one JSONL trace per process to `<project>/.graff/traces/<run-id>.jsonl`, whether it runs in its TUI, with `-p`, or over ACP inside Harness. This crate reads those files and reports what each run did. It never writes to them. It sends nothing anywhere unless you run `otel` with an endpoint.
+graff writes one JSONL trace per process to `<project>/.graff/traces/<run-id>.jsonl`, whether it runs in its TUI, with `-p`, or over ACP inside CodeGraff. This crate reads those files and reports what each run did. It never writes to them. It sends nothing anywhere unless you run `otel` with an endpoint.
 
 ## Command line
 

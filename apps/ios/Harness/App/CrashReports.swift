@@ -1,8 +1,8 @@
 // Crash and hang reports from iOS (MetricKit). iOS hands the app a report on
 // a later launch (usually the next one) for each crash, hang, CPU or disk-write
 // overuse, and slow launch it saw. They're kept on this iPhone, newest 50, and
-// each is sent once to the Harness edge (POST /diagnostics/crash-reports) while
-// signed in, unless "Send to Harness" is off in Settings → Crash reports. The
+// each is sent once to the CodeGraff edge (POST /diagnostics/crash-reports) while
+// signed in, unless "Send to CodeGraff" is off in Settings → Crash reports. The
 // stacks hold code addresses only; `scripts/symbolicate-metrickit.py` turns
 // them into function names with the build's dSYMs (kept by testflight.yml).
 
@@ -51,9 +51,9 @@ final class CrashReports: NSObject, MXMetricManagerSubscriber, @unchecked Sendab
         uploadPending()
     }
 
-    // MARK: Sending reports to Harness
+    // MARK: Sending reports to CodeGraff
 
-    /// Settings → Crash reports → "Send to Harness". On unless turned off.
+    /// Settings → Crash reports → "Send to CodeGraff". On unless turned off.
     static let sendKey = "crashReports.send"
     /// One upload: the edge takes at most 10 reports and 1 MiB per request.
     static let batchCount = 10

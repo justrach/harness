@@ -307,7 +307,7 @@ impl CodegraffAuth {
             .map(drop)
             .map_err(|failure| {
                 if missing(failure.status) && generic_message(failure.body.as_ref()) {
-                    "GitHub CI isn't available on Codegraff yet.".to_string()
+                    "GitHub CI isn't available on CodeGraff yet.".to_string()
                 } else {
                     failure.sentence(fallback)
                 }
@@ -569,7 +569,7 @@ mod tests {
             })
             .await
             .unwrap_err();
-        assert_eq!(error, "GitHub CI isn't available on Codegraff yet.");
+        assert_eq!(error, "GitHub CI isn't available on CodeGraff yet.");
     }
 
     #[tokio::test]

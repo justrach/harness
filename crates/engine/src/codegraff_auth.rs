@@ -351,7 +351,7 @@ impl CodegraffAuth {
     pub async fn cancel_job(&self, id: &str) -> Result<(), String> {
         let key = self
             .current_key()
-            .ok_or_else(|| "Sign in with Codegraff first".to_string())?;
+            .ok_or_else(|| "Sign in with CodeGraff first".to_string())?;
         crate::auth::validate_secure_url("CodeGraff gateway", &self.gateway)?;
         let response = http()
             .post(format!("{}/v1/jobs/{}/cancel", self.gateway, urlencode(id)))
@@ -413,7 +413,7 @@ impl CodegraffAuth {
             .await
             .map_err(|e| format!("couldn't reach Codegraff: {e}"))?
             .error_for_status()
-            .map_err(|e| format!("Codegraff refused the sign-in: {e}"))?
+            .map_err(|e| format!("CodeGraff refused the sign-in: {e}"))?
             .json()
             .await
             .map_err(|e| format!("unexpected Codegraff response: {e}"))?;
@@ -460,7 +460,7 @@ impl CodegraffAuth {
                 "denied" => return Err("Sign-in was denied in the browser.".into()),
                 "expired" => return Err("The sign-in link expired. Try again.".into()),
                 "consumed" => return Err("This sign-in was already used. Try again.".into()),
-                "not_found" => return Err("Codegraff lost this sign-in. Try again.".into()),
+                "not_found" => return Err("CodeGraff lost this sign-in. Try again.".into()),
                 _ => {}
             }
         }
@@ -472,7 +472,7 @@ impl CodegraffAuth {
         self.current_key().is_some()
     }
 
-    /// Adopt the graff key a Harness sign-in minted for this device, so one
+    /// Adopt the graff key a CodeGraff sign-in minted for this device, so one
     /// sign-in covers the app and `graff` in the terminal. A key graff
     /// already has is never replaced.
     pub async fn adopt_sign_in_key(&self, key: &str, email: String) -> Result<(), String> {

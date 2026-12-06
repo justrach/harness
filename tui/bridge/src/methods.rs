@@ -1,4 +1,4 @@
-//! Request handlers: Codex app-server methods answered from Harness.
+//! Request handlers: Codex app-server methods answered from CodeGraff.
 //!
 //! Only the methods the TUI needs to boot and run a text turn are implemented;
 //! anything else answers `-32601` and is logged, so the log is the work list.
@@ -27,7 +27,7 @@ fn wrap(result: Result<Value, RpcError>) -> Reply {
 }
 
 pub async fn handle(conn: &std::sync::Arc<Conn>, method: &str, params: Value) -> Reply {
-    // Engine mode: threads are Harness chats (see engine.rs).
+    // Engine mode: threads are CodeGraff chats (see engine.rs).
     if let Some(engine) = conn.engine.clone()
         && let Some(reply) = crate::engine_threads::handle(conn, &engine, method, &params).await
     {
@@ -42,11 +42,11 @@ pub async fn handle(conn: &std::sync::Arc<Conn>, method: &str, params: Value) ->
             "platformFamily": std::env::consts::FAMILY,
             "platformOs": std::env::consts::OS,
         })),
-        // No OpenAI account: each agent owns its own sign-in in Harness.
+        // No OpenAI account: each agent owns its own sign-in in CodeGraff.
         "account/read" => ok(json!({ "account": null, "requiresOpenaiAuth": false })),
         "configRequirements/read" => ok(json!({ "requirements": null })),
         "collaborationMode/list" => ok(json!({ "data": [] })),
-        // Codex-side config, hooks, skills and plugins have no Harness counterpart yet.
+        // Codex-side config, hooks, skills and plugins have no CodeGraff counterpart yet.
         "config/read" => ok(json!({ "config": crate::config::read(), "origins": {} })),
         "config/batchWrite" => match crate::config::batch_write(&params) {
             Ok(response) => ok(response),
