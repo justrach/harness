@@ -11,12 +11,13 @@ import UserNotifications
 /// One session as the Live Activity sees it.
 struct LiveActivitySnapshot: Hashable {
     var attributes: SessionActivityAttributes
-    /// nil: the session is idle (nothing to show).
+    /// nil: the session has no status to show.
     var phase: SessionActivityAttributes.ContentState.Phase?
     var startedAt: Date
     var detail: String?
     var tasks: [TaskItem]?
     var voiceState: SessionActivityAttributes.ContentState.VoiceState? = nil
+    var completionBaseline: SessionActivityAttributes.ContentState.CompletionBaseline? = nil
 
     var effectivePhase: SessionActivityAttributes.ContentState.Phase? {
         if voiceState != nil {
@@ -33,7 +34,7 @@ struct LiveActivitySnapshot: Hashable {
                      task: list.first { !$0.done }?.text,
                      tasksDone: list.isEmpty ? nil : list.filter(\.done).count,
                      tasksTotal: list.isEmpty ? nil : list.count,
-                     voiceState: voiceState)
+                     voiceState: voiceState, completionBaseline: completionBaseline)
     }
 }
 
@@ -47,7 +48,7 @@ enum LiveActivityPlan {
         case update(chatId: String)
         /// Settle on the final state and leave it up for a while.
         case finish(chatId: String)
-        /// The session went idle (seen, or gone): take it down now.
+        /// There is no confirmed result to show: take it down now.
         case remove(chatId: String)
     }
 
@@ -74,13 +75,13 @@ enum LiveActivityPlan {
         return line.count > 140 ? String(line.prefix(139)) + "…" : line
     }
 
-    static func phase(for indicator: ChatIndicator) -> SessionActivityAttributes.ContentState.Phase? {
-        switch indicator {
+    static func phase(for row: SessionRow?, unseen: Bool, now: Int64) -> SessionActivityAttributes.ContentState.Phase? {
+        switch effectiveStatus(row, now: now) {
         case .working: return .working
         case .awaitingInput: return .waiting
-        case .completed: return .done
-        case .errored: return .failed
-        case .idle: return nil
+        case .idle: return unseen && row?.lastCompletedTurn != nil ? .done : nil
+        case .errored: return unseen ? .failed : nil
+        case nil: return nil
         }
     }
 
@@ -97,7 +98,16 @@ enum LiveActivityPlan {
                 steps.append(.remove(chatId: chatId))
                 continue
             }
-            if next.phase == .done || next.phase == .failed {
+            if next.phase == .done {
+                // Idle alone can mean a stop or timeout. Only a new marker
+                // since the last active sample confirms a completed turn.
+                if let baseline = shown.completionBaseline,
+                   let completed = next.completionBaseline?.turn, completed != baseline.turn {
+                    steps.append(.finish(chatId: chatId))
+                } else {
+                    steps.append(.remove(chatId: chatId))
+                }
+            } else if next.phase == .failed {
                 steps.append(.finish(chatId: chatId))
             } else if next != shown {
                 steps.append(.update(chatId: chatId))
@@ -121,7 +131,10 @@ enum LiveActivityPlan {
 
 @MainActor
 final class LiveActivities {
-    private var activities: [String: Activity<SessionActivityAttributes>] = [:]
+    // Plan against the last submitted state rather than waiting for the async
+    // ActivityKit update to reflect the latest completion baseline.
+    private var activities: [String: (activity: Activity<SessionActivityAttributes>,
+                                      state: SessionActivityAttributes.ContentState)] = [:]
     /// Last push to each activity. A streaming reply changes the latest line
     /// many times a second; those land at most every few seconds.
     private var lastUpdate: [String: Date] = [:]
@@ -151,13 +164,13 @@ final class LiveActivities {
         // Adopt activities from an earlier launch instead of doubling them.
         for activity in Activity<SessionActivityAttributes>.activities
         where activity.activityState == .active || activity.activityState == .stale {
-            activities[activity.attributes.chatId] = activity
+            activities[activity.attributes.chatId] = (activity, activity.content.state)
         }
     }
 
     func sync(_ sessions: [LiveActivitySnapshot]) {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
-        let showing = activities.mapValues { $0.content.state }
+        let showing = activities.mapValues { $0.state }
         let byId = Dictionary(sessions.map { ($0.attributes.chatId, $0) },
                               uniquingKeysWith: { first, _ in first })
         for step in LiveActivityPlan.steps(showing: showing, sessions: sessions) {
@@ -168,21 +181,22 @@ final class LiveActivities {
                 guard let session = byId[chatId], let state = session.state else { continue }
                 if let activity = try? Activity.request(attributes: session.attributes,
                                                         content: Self.content(state), pushType: nil) {
-                    activities[chatId] = activity
+                    activities[chatId] = (activity, state)
                     lastUpdate[chatId] = .now
                 }
             case .update(let chatId):
-                guard let activity = activities[chatId], let state = byId[chatId]?.state else { continue }
-                let shown = activity.content.state
-                let onlyDetail = shown.phase == state.phase && shown.startedAt == state.startedAt && shown.voiceState == state.voiceState
+                guard let (activity, shown) = activities[chatId], let state = byId[chatId]?.state else { continue }
+                let onlyDetail = shown.phase == state.phase && shown.startedAt == state.startedAt
+                    && shown.voiceState == state.voiceState && shown.completionBaseline == state.completionBaseline
                 if onlyDetail, let last = lastUpdate[chatId],
                    Date.now.timeIntervalSince(last) < Self.detailInterval {
                     continue
                 }
                 lastUpdate[chatId] = .now
+                activities[chatId] = (activity, state)
                 Task { await activity.update(Self.content(state)) }
             case .finish(let chatId):
-                guard let activity = activities.removeValue(forKey: chatId),
+                guard let activity = activities.removeValue(forKey: chatId)?.activity,
                       let state = byId[chatId]?.state else { continue }
                 lastUpdate[chatId] = nil
                 Task {
@@ -190,7 +204,7 @@ final class LiveActivities {
                                        dismissalPolicy: .after(.now.addingTimeInterval(20 * 60)))
                 }
             case .remove(let chatId):
-                guard let activity = activities.removeValue(forKey: chatId) else { continue }
+                guard let activity = activities.removeValue(forKey: chatId)?.activity else { continue }
                 lastUpdate[chatId] = nil
                 Task { await activity.end(nil, dismissalPolicy: .immediate) }
             }

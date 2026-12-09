@@ -133,6 +133,7 @@ struct SessionRow: Hashable {
     var status: SessionStatus
     var startedAt: Int64?
     var updatedAt: Int64
+    var lastCompletedTurn: String? = nil
 }
 
 // MARK: - Checkout change requests

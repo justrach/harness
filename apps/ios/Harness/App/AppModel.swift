@@ -620,9 +620,10 @@ final class AppModel {
     /// only thing that can matter is a session starting, which `untilSessionsChange` waits for.
     var liveActivitiesNeedSampling: Bool {
         if liveActivities.isShowing { return true }
+        let now = nowMs()
         return overviewChats.contains { chat in
-            let phase = LiveActivityPlan.phase(for: indicator(for: chat))
-            return phase == .working || phase == .waiting
+            let status = effectiveStatus(demo?.sessions[chat.id] ?? workspace?.sessions[chat.id], now: now)
+            return status == .working || status == .awaitingInput
         }
     }
 
@@ -646,10 +647,11 @@ final class AppModel {
     }
 
     var liveActivitySnapshots: [LiveActivitySnapshot] {
-        overviewChats.map { chat in
+        let now = nowMs()
+        return overviewChats.map { chat in
             let row = demo?.sessions[chat.id] ?? workspace?.sessions[chat.id]
             let started = row?.startedAt ?? row?.updatedAt ?? chat.createdAt
-            let phase = LiveActivityPlan.phase(for: indicator(for: chat))
+            let phase = LiveActivityPlan.phase(for: row, unseen: chat.unseen, now: now)
             // Only live runs read the transcript (it changes every token).
             let tasks = (phase == .working || phase == .waiting)
                 ? sessionStores[chat.id].flatMap { LiveActivityPlan.tasks(in: $0.entries) } : nil
@@ -668,7 +670,8 @@ final class AppModel {
                 startedAt: Date(timeIntervalSince1970: Double(started) / 1000),
                 detail: SessionVoiceRegistry.shared.detailOverride(for: chat.id) ?? LiveActivityPlan.detail(chat.lastMessagePreview),
                 tasks: tasks,
-                voiceState: SessionVoiceRegistry.shared.activeVoiceState(for: chat.id))
+                voiceState: SessionVoiceRegistry.shared.activeVoiceState(for: chat.id),
+                completionBaseline: row.map { .init(turn: $0.lastCompletedTurn) })
         }
     }
 

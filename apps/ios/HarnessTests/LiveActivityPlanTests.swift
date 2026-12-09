@@ -4,24 +4,73 @@ import XCTest
 final class LiveActivityPlanTests: XCTestCase {
     private typealias Phase = SessionActivityAttributes.ContentState.Phase
 
-    private func session(_ id: String, _ phase: Phase?, startedAt: TimeInterval = 0) -> LiveActivitySnapshot {
+    private func session(_ id: String, _ phase: Phase?, startedAt: TimeInterval = 0,
+                         completedTurn: String? = nil) -> LiveActivitySnapshot {
         LiveActivitySnapshot(
             attributes: SessionActivityAttributes(chatId: id, title: id, project: "harness", device: "mac",
                                                   projectTint: 0, harness: "claude-code"),
             phase: phase,
-            startedAt: Date(timeIntervalSince1970: startedAt))
+            startedAt: Date(timeIntervalSince1970: startedAt),
+            completionBaseline: .init(turn: completedTurn))
     }
 
     private func shown(_ phase: Phase, startedAt: TimeInterval = 0) -> SessionActivityAttributes.ContentState {
-        .init(phase: phase, startedAt: Date(timeIntervalSince1970: startedAt), detail: nil)
+        .init(phase: phase, startedAt: Date(timeIntervalSince1970: startedAt), detail: nil,
+              completionBaseline: .init(turn: nil))
     }
 
-    func testIndicatorsMapToPhases() {
-        XCTAssertEqual(LiveActivityPlan.phase(for: .working), .working)
-        XCTAssertEqual(LiveActivityPlan.phase(for: .awaitingInput), .waiting)
-        XCTAssertEqual(LiveActivityPlan.phase(for: .completed), .done)
-        XCTAssertEqual(LiveActivityPlan.phase(for: .errored), .failed)
-        XCTAssertNil(LiveActivityPlan.phase(for: .idle))
+    func testLiveActivityUsesSessionStatusNotUnreadState() {
+        let now: Int64 = 60_000
+        var row = SessionRow(chatId: "sample", deviceId: "host", status: .working, updatedAt: now)
+        XCTAssertEqual(LiveActivityPlan.phase(for: row, unseen: false, now: now), .working)
+        row.status = .awaitingInput
+        XCTAssertEqual(LiveActivityPlan.phase(for: row, unseen: false, now: now), .waiting)
+        row.status = .errored
+        XCTAssertEqual(LiveActivityPlan.phase(for: row, unseen: true, now: now), .failed)
+        XCTAssertNil(LiveActivityPlan.phase(for: nil, unseen: true, now: now))
+        row.status = .idle
+        XCTAssertNil(LiveActivityPlan.phase(for: row, unseen: true, now: now))
+        row.lastCompletedTurn = "finished-turn"
+        XCTAssertEqual(LiveActivityPlan.phase(for: row, unseen: true, now: now), .done)
+        XCTAssertNil(LiveActivityPlan.phase(for: row, unseen: false, now: now))
+    }
+
+    @MainActor
+    func testStaleUnreadWorkingSessionDoesNotFinishItsLiveActivity() throws {
+        let now = nowMs()
+        let chat = Chat(id: "sample", deviceId: "host", title: "Sample session", archived: false,
+                        lastMessageAt: now - 1_000, createdAt: now - 120_000, lastPromptAt: now - 90_000)
+        let row = SessionRow(chatId: chat.id, deviceId: chat.deviceId, status: .working,
+                             startedAt: now - 90_000, updatedAt: now)
+        let model = AppModel()
+        let demo = DemoDataset(devices: [], spaces: [], chats: [chat], sessions: [chat.id: row])
+        model.demo = demo
+
+        let working = try XCTUnwrap(model.liveActivitySnapshots.first?.state)
+        XCTAssertEqual(working.phase, .working)
+
+        demo.sessions[chat.id]?.updatedAt = now - sessionStaleMs - 1
+        XCTAssertEqual(LiveActivityPlan.steps(showing: [chat.id: working], sessions: model.liveActivitySnapshots),
+                       [.remove(chatId: chat.id)])
+
+        demo.sessions[chat.id]?.updatedAt = nowMs()
+        XCTAssertEqual(LiveActivityPlan.steps(showing: [:], sessions: model.liveActivitySnapshots),
+                       [.start(chatId: chat.id)])
+
+        let resumed = try XCTUnwrap(model.liveActivitySnapshots.first?.state)
+        demo.sessions[chat.id]?.status = .idle
+        demo.sessions[chat.id]?.lastCompletedTurn = "original-turn"
+        XCTAssertEqual(LiveActivityPlan.steps(showing: [chat.id: resumed], sessions: model.liveActivitySnapshots),
+                       [.finish(chatId: chat.id)])
+    }
+
+    func testCompletionObservedWhileWorkingDoesNotFinishAnInterruptedFollowUp() throws {
+        let nextRun = session("sample", .working, completedTurn: "older-turn")
+        XCTAssertEqual(LiveActivityPlan.steps(showing: ["sample": shown(.working)], sessions: [nextRun]),
+                       [.update(chatId: "sample")])
+        let interrupted = session("sample", .done, completedTurn: "older-turn")
+        XCTAssertEqual(LiveActivityPlan.steps(showing: ["sample": try XCTUnwrap(nextRun.state)], sessions: [interrupted]),
+                       [.remove(chatId: "sample")])
     }
 
     func testStartsOnlyRunningOrWaitingSessionsNewestFirstUpToTheCap() {
@@ -57,7 +106,7 @@ final class LiveActivityPlanTests: XCTestCase {
     func testFinishedActivitiesFreeTheirSlotForNewRuns() {
         let showing = ["a": shown(.working), "b": shown(.working), "c": shown(.working)]
         let sessions = [
-            session("a", .working), session("b", .working), session("c", .done),
+            session("a", .working), session("b", .working), session("c", .done, completedTurn: "finished-turn"),
             session("d", .working, startedAt: 10),
         ]
         XCTAssertEqual(LiveActivityPlan.steps(showing: showing, sessions: sessions),

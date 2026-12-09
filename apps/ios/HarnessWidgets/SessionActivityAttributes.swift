@@ -28,6 +28,13 @@ struct SessionActivityAttributes: ActivityAttributes, Hashable {
         var tasksTotal: Int?
         /// Non-nil while hands-free Voice Mode is active for this session.
         var voiceState: VoiceState? = nil
+        /// Captured while active so an adopted activity can still tell a new
+        /// completion from one that preceded it. Nil on older activities.
+        var completionBaseline: CompletionBaseline? = nil
+
+        struct CompletionBaseline: Codable, Hashable {
+            var turn: String?
+        }
 
         var hasTasks: Bool { (tasksTotal ?? 0) > 0 }
     }

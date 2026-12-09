@@ -486,7 +486,8 @@ final class WorkspaceStore {
                   let status = SessionStatus(rawValue: statusStr) else { continue }
             rows[chatId] = SessionRow(chatId: chatId, deviceId: deviceId, status: status,
                                       startedAt: f["startedAt"]?.int64Value,
-                                      updatedAt: f["updatedAt"]?.int64Value ?? 0)
+                                      updatedAt: f["updatedAt"]?.int64Value ?? 0,
+                                      lastCompletedTurn: f["lastCompletedTurn"]?.stringValue)
         }
         sessions = rows
 
