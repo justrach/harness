@@ -378,6 +378,11 @@ final class DemoDataset {
         store.enqueueMessage(text: "Check the narrow layout." + context, attachments: paths)
         store.enqueueMessage(text: "Then review keyboard navigation.")
         store.hostDeviceId = "dev-mac"
+        if ProcessInfo.processInfo.arguments.contains("-demo-queue-steering") {
+            let now = nowMs()
+            sessions[store.chatId] = SessionRow(chatId: store.chatId, deviceId: "dev-mac", status: .working,
+                                                startedAt: now, updatedAt: now)
+        }
     }
 
     // MARK: Scripted transcripts

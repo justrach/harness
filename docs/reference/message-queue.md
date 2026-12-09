@@ -30,10 +30,12 @@ mutex serializes drains, explicit delivery, removal and protected edits.
 | Queue paused after Cancel or snapshot recovery | Wait for a successful explicit prompt or queue delivery. |
 
 Explicit steering never interrupts. **Stop and send** interrupts the active
-turn before dispatching the selected row. Desktop exposes these as separate
-actions; iOS currently exposes only **Send now** (interrupt). Steering requires
-host-advertised step-boundary support and a text-only row without an edit or
-review gate. Unknown capabilities leave steering unavailable.
+turn before dispatching the selected row. Desktop and iOS expose these as
+separate actions. On iOS, the lightning bolt steers and the up-arrow stops
+and sends; the three-dot menu holds Attachments, Move up, Move down, and
+Delete. Steering requires host-advertised step-boundary support and a
+text-only row without an edit or review gate. Unknown capabilities leave
+steering unavailable.
 
 Dispatch retains the queue ID as the user-message ID. Failed dispatch restores
 the row. An acknowledged removal cannot subsequently be consumed by this host.

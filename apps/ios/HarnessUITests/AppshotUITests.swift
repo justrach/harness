@@ -48,12 +48,80 @@ final class AppshotUITests: XCTestCase {
 
     // MARK: Queued message attachments (#187, #493)
 
-    private func launchQueue() -> XCUIApplication {
+    private func launchQueue(steering: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-demo", "-phoneSplit", "off", "-route", "chat:chat-tabs", "-appshots"]
+        if steering { app.launchArguments.append("-demo-queue-steering") }
         XCUIDevice.shared.orientation = .portrait
         app.launch()
         return app
+    }
+
+    func testQueueKeepsDeliveryActionsOutOfTheOverflow() {
+        let app = launchQueue(steering: true)
+        let actions = ["Edit", "Steer into active turn", "Stop and send", "More queue actions"]
+            .map { app.buttons.matching(identifier: $0) }
+        let more = actions[3]
+        XCTAssertTrue(more.element(boundBy: 1).waitForExistence(timeout: 10))
+        for action in actions {
+            XCTAssertEqual(action.count, 2, "both rows show all four controls")
+        }
+        let steering = actions[1]
+        guard steering.count == 2 else { return }
+        XCTAssertTrue(steering.element(boundBy: 1).isEnabled)
+        let thumbnail = app.buttons["Preview image, 2 more attachments"]
+        XCTAssertTrue(thumbnail.exists)
+        let firstNumber = app.staticTexts["1"].frame
+        let glyphPitch = actions[2].firstMatch.frame.midX - steering.firstMatch.frame.midX
+        XCTAssertLessThan(glyphPitch, 44, "the glyphs use the compact row spacing")
+        XCTAssertEqual(thumbnail.frame.minX - firstNumber.midX, glyphPitch / 2, accuracy: 1)
+        for row in 0..<2 {
+            let buttons = actions.map { $0.element(boundBy: row) }
+            let number = app.staticTexts["\(row + 1)"].frame
+            XCTAssertEqual(number.midX, firstNumber.midX, accuracy: 1)
+            XCTAssertEqual(number.midY, buttons[0].frame.midY, accuracy: 1)
+            for (left, right) in zip(buttons, buttons.dropFirst()) {
+                XCTAssertEqual(right.frame.midX - left.frame.midX, glyphPitch, accuracy: 1)
+            }
+        }
+        XCTAssertFalse(app.buttons["Attachments"].exists, "attachments belong in the menu, not on the row")
+        capture("queue-controls")
+        // The first row cannot move up. The action stays visible but disabled.
+        more.firstMatch.tap()
+        let moveUp = app.buttons["Move up"]
+        XCTAssertTrue(moveUp.waitForExistence(timeout: 5))
+        XCTAssertFalse(moveUp.isEnabled)
+        capture("queue-overflow")
+        XCTAssertTrue(app.buttons["Move down"].isEnabled)
+        XCTAssertTrue(app.buttons["Delete"].isEnabled)
+        XCTAssertTrue(app.buttons["Attachments"].isEnabled)
+        // The inline Steer action must not be duplicated in the menu.
+        XCTAssertLessThanOrEqual(steering.count, 2)
+    }
+
+    func testSteerWithAnImageExplainsWhyItStaysQueued() {
+        let app = launchQueue(steering: true)
+        let steer = app.buttons.matching(identifier: "Steer into active turn").firstMatch
+        XCTAssertTrue(steer.waitForExistence(timeout: 10))
+        let message = app.staticTexts["Can’t steer a message with attachments. Remove them or let the message stay queued."]
+        XCTAssertFalse(message.exists)
+        steer.tap()
+        guard message.waitForExistence(timeout: 5) else {
+            XCTFail("tapping Steer on an image row should explain why the message stays queued")
+            return
+        }
+        let queue = app.staticTexts["2 QUEUED"]
+        XCTAssertTrue(queue.exists)
+        XCTAssertLessThanOrEqual(message.frame.maxY, queue.frame.minY)
+        XCTAssertTrue(app.buttons["Preview image, 2 more attachments"].exists)
+        XCTAssertEqual(app.buttons["composer-send"].label, "Stop response", "the active turn keeps running")
+        capture("queue-steer-attachment-error")
+
+        XCTAssertFalse(message.waitForNonExistence(timeout: 6), "the warning should stay readable")
+        steer.tap()
+        XCTAssertFalse(message.waitForNonExistence(timeout: 6), "a second tap restarts the timeout")
+        XCTAssertTrue(message.waitForNonExistence(timeout: 6), "the warning should dismiss after ten seconds")
+        XCTAssertTrue(queue.exists, "dismissing the warning should not change the queue")
     }
 
     /// Retyping a queued message in the composer can attach images to it.
@@ -88,9 +156,9 @@ final class AppshotUITests: XCTestCase {
 
     /// Open Attachments on the second, text-only queued message.
     private func openAttachments(_ app: XCUIApplication) {
-        let more = app.buttons.matching(identifier: "More queue actions")
-        XCTAssertTrue(more.element(boundBy: 1).waitForExistence(timeout: 10))
-        more.element(boundBy: 1).tap()
+        let more = app.buttons.matching(identifier: "More queue actions").element(boundBy: 1)
+        XCTAssertTrue(more.waitForExistence(timeout: 10))
+        more.tap()
         let attachments = app.buttons["Attachments"]
         XCTAssertTrue(attachments.waitForExistence(timeout: 5))
         attachments.tap()

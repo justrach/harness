@@ -268,7 +268,7 @@ extension SessionStore {
                             call: ((String, [String: String]) async throws -> QueueActionReply)? = nil) async -> Bool {
         guard let row = queue.first(where: { $0.id == id }),
               !queueActionsPending.contains(id) else { return false }
-        guard action == .remove || row.deliveryGate == nil else { return false }
+        guard action.canApply(to: row) else { return false }
         queueActionsPending.insert(id)
         queueActionError = nil
         defer { queueActionsPending.remove(id) }

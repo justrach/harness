@@ -2,8 +2,8 @@
 //
 // Everything typed while the agent is busy waits here (crates/doc/src/queue.rs)
 // until the host sends it. Rows can be reordered by dragging or with the
-// arrows, retyped in the composer, given images (QueuedImageEditor), sent
-// immediately (which stops the turn to do it), or dropped.
+// arrows, retyped in the composer, given images (QueuedImageEditor), steered
+// into a live turn, sent immediately by stopping the turn, or dropped.
 
 import SwiftUI
 import UniformTypeIdentifiers
@@ -15,15 +15,31 @@ struct QueuePanel: View {
     var onEdit: (QueuedMessage) -> Void
     var onCancelEdit: () -> Void
     var supportsActions: Bool
+    var supportsSteering: Bool
     var onAction: (QueuedMessage, QueueAction) -> Void
     /// Open the Attachments editor on a row; nil hides the action.
     var onAttachments: ((QueuedMessage) -> Void)? = nil
 
     @State private var dragging: String?
+    @State private var attachmentSteerNotice: AttachmentSteerNotice?
+
+    private struct AttachmentSteerNotice: Equatable {
+        let rowId: String
+        // A second tap on the same row starts a fresh timeout.
+        let generation = UUID()
+    }
+    /// Match the action spacing to the leading gutter that centers the row number.
+    private let columnWidth: CGFloat = 32
+    private let actionHeight: CGFloat = 44
 
     var body: some View {
         let queue = store.queue
+        let notice = attachmentSteerNotice
         VStack(alignment: .leading, spacing: 6) {
+            if notice != nil {
+                ComposerErrorNotice(message: "Can’t steer a message with attachments. Remove them or let the message stay queued.")
+                    .padding(.horizontal, 8)
+            }
             if let label = MessageQueue.label(queue.count) {
                 Text(label.uppercased())
                     .font(Theme.sans(10, weight: .medium))
@@ -42,6 +58,22 @@ struct QueuePanel: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 16)
+        .task(id: notice) {
+            guard let notice else { return }
+            do {
+                try await Task.sleep(for: .seconds(10))
+            } catch {
+                return
+            }
+            guard !Task.isCancelled, attachmentSteerNotice == notice else { return }
+            attachmentSteerNotice = nil
+        }
+        .onChange(of: queue) { _, rows in
+            if let id = attachmentSteerNotice?.rowId,
+               !rows.contains(where: { $0.id == id && !$0.attachments.isEmpty }) {
+                attachmentSteerNotice = nil
+            }
+        }
         .motionAnimation(Motion.resize, value: queue.map(\.id))
     }
 
@@ -61,29 +93,33 @@ struct QueuePanel: View {
         }()
         let sources = AppshotContext.presentations(item.text)
         let sourceNames = item.attachments.map { sources[$0].map { "\($0.appName) Appshot" } ?? "Image" }
-        let content = HStack(spacing: 6) {
+        let content = HStack(spacing: 0) {
             Text("\(index + 1)")
                 .font(Theme.mono(10))
                 .foregroundStyle(Theme.textFaint)
-                .frame(minWidth: 12, alignment: .trailing)
-            if let path = item.attachments.first, !editing {
-                QueueAttachmentPreview(deviceId: store.hostDeviceId ?? store.deviceId,
-                                       path: path, paths: item.attachments)
-            }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(displayText)
-                    .font(Theme.sans(12.5))
-                    .foregroundStyle(editing ? Theme.textMuted : Theme.text)
-                    .lineLimit(1)
-                if !sourceNames.isEmpty && !editing {
-                    Text(sourceNames.joined(separator: " · "))
-                        .font(Theme.sans(10.5)).foregroundStyle(Theme.textMuted).lineLimit(1)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .frame(width: columnWidth)
+            HStack(spacing: 6) {
+                if let path = item.attachments.first, !editing {
+                    QueueAttachmentPreview(deviceId: store.hostDeviceId ?? store.deviceId,
+                                           path: path, paths: item.attachments)
                 }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(displayText)
+                        .font(Theme.sans(12.5))
+                        .foregroundStyle(editing ? Theme.textMuted : Theme.text)
+                        .lineLimit(1)
+                    if !sourceNames.isEmpty && !editing {
+                        Text(sourceNames.joined(separator: " · "))
+                            .font(Theme.sans(10.5)).foregroundStyle(Theme.textMuted).lineLimit(1)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                controls(item, index: index, count: count, editing: editing)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            controls(item, index: index, count: count, editing: editing)
         }
-        .padding(.horizontal, 10)
+        .padding(.trailing, 10)
         .padding(.vertical, 6)
         .background(ink(dragging == item.id ? 0.10 : 0.04),
                     in: RoundedRectangle(cornerRadius: 10))
@@ -127,52 +163,76 @@ struct QueuePanel: View {
         let gated = item.deliveryGate != nil || pending
         let primary = MessageQueue.primaryAction(for: item,
                                                  supportsActions: supportsActions, pending: pending)
+        let canSteer = MessageQueue.canSteer(item, supportsActions: supportsActions,
+                                             supportsSteering: supportsSteering && editingId == nil,
+                                             pending: pending)
+        let explainsSteerBlock = !item.attachments.isEmpty
         let lockedByOther: Bool = {
             if case .editing = item.deliveryGate { return !editing }
             return false
         }()
         return HStack(spacing: 0) {
-            iconButton(editing ? "xmark" : "pencil",
+            iconButton(editing ? Image(systemName: "xmark") : glyph("queue-edit"),
                        label: editing ? "Stop editing" : "Edit",
                        enabled: !lockedByOther && !pending) {
+                attachmentSteerNotice = nil
                 if editing { onCancelEdit() } else { onEdit(item) }
             }
-            iconButton("arrow.right", label: "Send now, interrupting the response",
-                       enabled: primary != nil) {
+            iconButton(glyph("queue-steer"), label: "Steer into active turn",
+                       enabled: canSteer || explainsSteerBlock,
+                       tone: canSteer ? Theme.accent : Theme.textMuted.opacity(0.55)) {
+                if explainsSteerBlock {
+                    attachmentSteerNotice = AttachmentSteerNotice(rowId: item.id)
+                } else if canSteer {
+                    attachmentSteerNotice = nil
+                    onAction(item, .steer)
+                }
+            }
+            iconButton(glyph("queue-send-now"), label: "Stop and send", enabled: primary != nil) {
+                attachmentSteerNotice = nil
                 if let primary { onAction(item, primary) }
             }
             Menu {
                 if let onAttachments {
-                    Button("Attachments", systemImage: "photo.badge.plus") { onAttachments(item) }
-                        .disabled(gated || editingId != nil)
+                    Button("Attachments", systemImage: "photo.badge.plus") {
+                        attachmentSteerNotice = nil
+                        onAttachments(item)
+                    }
+                    .disabled(gated || editingId != nil)
                 }
                 Button("Move up", systemImage: "chevron.up") { store.moveQueued(id: item.id, by: -1) }
                     .disabled(index == 0 || gated)
                 Button("Move down", systemImage: "chevron.down") { store.moveQueued(id: item.id, by: 1) }
                     .disabled(index >= count - 1 || gated)
-                Button("Remove", systemImage: "trash", role: .destructive) { onAction(item, .remove) }
+                Button("Delete", systemImage: "trash", role: .destructive) { onAction(item, .remove) }
                     .disabled(!supportsActions || pending)
             } label: {
                 Image(systemName: "ellipsis").font(.system(size: 13))
-                    .foregroundStyle(Theme.textMuted).frame(width: 44, height: 44)
+                    .foregroundStyle(Theme.textMuted).frame(width: columnWidth, height: actionHeight)
                     .contentShape(Rectangle())
             }
             .accessibilityLabel("More queue actions")
         }
     }
 
-    private func iconButton(
-        _ symbol: String,
+    private func glyph(_ name: String) -> Image {
+        Image(name).renderingMode(.template).resizable()
+    }
+
+    private func iconButton<Glyph: View>(
+        _ glyph: Glyph,
         label: String,
         enabled: Bool = true,
         tone: Color = Theme.textMuted,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            Image(systemName: symbol)
+            glyph
+                .aspectRatio(contentMode: .fit)
                 .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(enabled ? tone : Theme.textFaint.opacity(0.4))
-                .frame(width: 44, height: 44)
+                .frame(width: 16, height: 16)
+                .foregroundStyle(enabled ? tone : Theme.textMuted.opacity(0.55))
+                .frame(width: columnWidth, height: actionHeight)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

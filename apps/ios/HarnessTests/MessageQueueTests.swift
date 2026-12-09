@@ -163,6 +163,53 @@ final class MessageQueueTests: XCTestCase {
         XCTAssertNotNil(store.queueActionError)
     }
 
+    func testSteerUsesOnlyItsHostMethodAndNeverFallsBackToInterrupt() async throws {
+        let store = store()
+        let id = try XCTUnwrap(store.enqueueMessage(text: "Use the shorter example"))
+        var methods: [String] = []
+        let rejected = await store.performQueueAction(id: id, action: .steer) { method, params in
+            methods.append(method)
+            XCTAssertEqual(params, ["chatId": "chat-1", "id": id])
+            return QueueActionReply(sent: false)
+        }
+        XCTAssertFalse(rejected)
+        XCTAssertEqual(methods, ["SteerQueuedMessageNow"])
+        XCTAssertEqual(store.queue.map(\.id), [id], "a rejected steer leaves the message queued")
+        XCTAssertNotNil(store.queueActionError)
+
+        let accepted = await store.performQueueAction(id: id, action: .steer) { method, _ in
+            XCTAssertEqual(method, "SteerQueuedMessageNow")
+            return QueueActionReply(sent: true)
+        }
+        XCTAssertTrue(accepted)
+        XCTAssertEqual(store.queue.map(\.id), [id], "the host owns the updated projection")
+        XCTAssertNil(store.queueActionError)
+    }
+
+    func testSteerEligibilityAndStoreGuard() async throws {
+        let store = store()
+        let id = try XCTUnwrap(store.enqueueMessage(text: "Review the diagram", attachments: ["uploads/diagram.png"]))
+        var row = try XCTUnwrap(store.queue.first)
+        func canSteer(actions: Bool = true, steering: Bool = true, pending: Bool = false) -> Bool {
+            MessageQueue.canSteer(row, supportsActions: actions, supportsSteering: steering, pending: pending)
+        }
+        XCTAssertFalse(canSteer())
+        let rejected = await store.performQueueAction(id: id, action: .steer) { _, _ in
+            XCTFail("a row with attachments must never send a steer request")
+            return QueueActionReply(sent: true)
+        }
+        XCTAssertFalse(rejected)
+        row.attachments = []
+        XCTAssertTrue(canSteer())
+        XCTAssertFalse(canSteer(actions: false))
+        XCTAssertFalse(canSteer(steering: false))
+        XCTAssertFalse(canSteer(pending: true))
+        row.deliveryGate = .editing(ownerDeviceId: "mac", expiresAtMs: 60_000)
+        XCTAssertFalse(canSteer())
+        row.deliveryGate = .reviewRequired(ownerDeviceId: "mac")
+        XCTAssertFalse(canSteer())
+    }
+
     func testPrimaryActionRespectsCapabilitiesAttachmentsAndDeliveryGates() {
         var item = QueuedMessage(id: "q", text: "hello")
         func action(supported: Bool = true, pending: Bool = false) -> QueueAction? {

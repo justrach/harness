@@ -144,18 +144,26 @@ enum MessageQueue {
 }
 
 enum QueueAction: Equatable {
-    case sendNow, remove
+    case steer, sendNow, remove
     var method: String {
         switch self {
+        case .steer: return "SteerQueuedMessageNow"
         case .sendNow: return "SendQueuedMessageNow"
         case .remove: return "RemoveQueuedMessage"
         }
     }
     var label: String {
         switch self {
+        case .steer: return "Steer into the active turn"
         case .sendNow: return "Send now"
         case .remove: return "Remove"
         }
+    }
+
+    func canApply(to item: QueuedMessage) -> Bool {
+        if self == .remove { return true }
+        guard item.deliveryGate == nil else { return false }
+        return self != .steer || item.attachments.isEmpty
     }
 }
 
@@ -168,9 +176,14 @@ struct QueueActionReply: Decodable {
 }
 
 extension MessageQueue {
+    static func canSteer(_ item: QueuedMessage, supportsActions: Bool,
+                         supportsSteering: Bool, pending: Bool) -> Bool {
+        supportsActions && supportsSteering && !pending && QueueAction.steer.canApply(to: item)
+    }
+
     static func primaryAction(for item: QueuedMessage,
                               supportsActions: Bool, pending: Bool) -> QueueAction? {
-        guard supportsActions, !pending, item.deliveryGate == nil else { return nil }
+        guard supportsActions, !pending, QueueAction.sendNow.canApply(to: item) else { return nil }
         return .sendNow
     }
 }
